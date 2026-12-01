@@ -309,7 +309,7 @@ class LocalWorkspace:
                 s = get_settings()
                 return GeminiLLM(api_key, s.llm_model, s.fast_llm_model, s.llm_temperature,
                                  timeout=s.llm_timeout_seconds,
-                                 fallback_to_fast=s.llm_fallback_to_fast), GEMINI_MODE
+                                 max_rpm=s.llm_max_rpm, fallback_to_fast=s.llm_fallback_to_fast), GEMINI_MODE
             except Exception as exc:  # noqa: BLE001 — paket yok/anahtar geçersiz: demo yine çalışsın
                 logger.warning("Gemini başlatılamadı, çevrimdışı moda geçiliyor: %s", exc)
         return OfflineSummarizer(), OFFLINE_MODE

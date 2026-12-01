@@ -73,6 +73,8 @@ class Settings(BaseSettings):
     # kullanıcının erişebildiği kapsam) yazım hatası düzeltir, belirsiz soruda 2–3 niyet önerir. Net soruda model
     # çağrılmaz. Yanıt hazır olduğunda öneri hâlâ gelmediyse en çok `suggestion_wait_seconds` beklenir.
     query_suggestions: bool = Field(default=True, alias="QUERY_SUGGESTIONS")
+    # Süreç genelinde LLM dakikalık istek tavanı (429 önleme; 0 = kapalı). Ücretsiz Gemini katmanında ~10–15 önerilir.
+    llm_max_rpm: int = Field(default=0, ge=0, le=10_000, alias="LLM_MAX_RPM")
     suggestion_wait_seconds: float = Field(default=1.5, ge=0.0, le=30.0, alias="SUGGESTION_WAIT_SECONDS")
     history_turns: int = Field(default=4, ge=0, le=20, alias="HISTORY_TURNS")
 

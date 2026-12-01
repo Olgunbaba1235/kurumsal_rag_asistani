@@ -77,6 +77,9 @@ class ApiClient:
                 detail = r.json().get("detail", r.text)
             except ValueError:
                 detail = r.text
+            if r.status_code == 429:  # istek sınırı: ham kod yerine sade, anlaşılır uyarı
+                wait = r.headers.get("Retry-After")
+                raise ApiError(f"⏳ {detail}" + (f" (yaklaşık {wait} sn)" if wait else ""))
             raise ApiError(f"HTTP {r.status_code}: {detail}")
         return r.json() if r.content else None
 

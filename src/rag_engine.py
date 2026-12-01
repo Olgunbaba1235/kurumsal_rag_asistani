@@ -461,7 +461,7 @@ class RAGEngine:
         s = settings or get_settings()
         s.ensure_dirs()
         llm = GeminiLLM(s.api_key, s.llm_model, s.fast_llm_model, s.llm_temperature,
-                        timeout=s.llm_timeout_seconds, fallback_to_fast=s.llm_fallback_to_fast)
+                        timeout=s.llm_timeout_seconds, max_rpm=s.llm_max_rpm, fallback_to_fast=s.llm_fallback_to_fast)
         store = VectorStore(GeminiEmbedder(s.api_key, s.embedding_model, s.embedding_dimension,
                                            timeout=s.llm_timeout_seconds), s)
         reranker = LLMReranker(llm) if s.use_llm_reranker else LexicalReranker()

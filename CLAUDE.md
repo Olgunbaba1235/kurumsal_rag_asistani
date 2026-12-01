@@ -143,6 +143,21 @@ Doğrulanmamış / bilinen açıklar:
   `tests/test_deployment.py`). `landing/index.html` statik tanıtım sayfası (CONFIG: demo URL + iletişim e-postası),
   `pazarlama/` lansman metinleri.
 
+- 429 koruması (2026-12-01):
+  - `src/rate_guard.py` `RATE_GUARD` (süreç geneli): `LLM_MAX_RPM` kayan pencere tavanı (0 = kapalı, bekleme en çok
+    20 sn) + 429 sonrası ortak soğuma (`note_rate_limited(backoff)`; temel gecikme 0 → soğuma yok). `call_with_retry`
+    ve `_stream_model` her denemeden önce `acquire()` çağırır. Testlerde `tests/conftest.py` autouse ile sıfırlanır.
+  - Öneri: model şu durumlarda atlanır ve sezgisel yönteme düşülür (sonuç önbelleğe alınmaz): soğuma sürüyorsa
+    (`heuristic:throttled`), soru ≥60 karakter + kurumsal terim + belirsiz değil (`heuristic:long`), aynı kapsamda
+    son 10 sn'de Jaccard ≥0,6 benzer soru için model çağrıldıysa (`heuristic:recent`).
+  - Vitrin: `pace_llm` Gemini modunda ardışık sorular (demo + elle) arasında en az `llm_min_gap` (2,5 sn) ve soğuma
+    süresi kadar bekler (en çok 30 sn, "⏳" notu); çevrimdışı modda bekleme yok.
+  - API: `RAGService` üretimde 429'u `UpstreamRateLimited` yapar; orkestratör bunu yutmaz, yeniden yükseltir.
+    `/chat/query` ve `/agent/query` `with_rate_limit_retry` ile `UPSTREAM_RETRY_ATTEMPTS` (2) kez üstel bekler
+    (`UPSTREAM_RETRY_BASE_SECONDS` 2 → 2, 4 sn); yine olmazsa 429 + `Retry-After` + Türkçe `detail`,
+    `code="upstream_rate_limited"`. B2B arayüz bunu "⏳ …" uyarısı olarak gösterir.
+  - Testler: `tests/test_rate_limit.py`, `tests/agent/test_rate_limit_endpoints.py`.
+
 ## Faz 2 – kimlik ve yetki (dal `faz2/kimlik-rbac`; CI tam yeşil olduktan sonra 2026-11-28'de main'e fast-forward)
 
 - Teknik plan ve 8 güvenlik kontrolü: Claude Docs "Kurumsal RAG Pro – Faz 2 Teknik Denetim ve Uygulama Planı".

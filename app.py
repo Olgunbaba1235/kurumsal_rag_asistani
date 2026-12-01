@@ -77,6 +77,7 @@ for _attempt in range(3):
         from src.config import get_settings
         from src.document_loader import DocumentProcessingError
         from src.local_engine import OFFLINE_MODE, AnswerInsight, LocalWorkspace
+        from src.rate_guard import RATE_GUARD
         from src.rag_engine import RAGResponse
         from src.suggestions import NO_SUGGESTION, QuerySuggestion
         from ui import showcase_charts as charts
@@ -128,6 +129,9 @@ def _state():  # noqa: ANN202
     ss.setdefault(FILTER_KEY, [])     # departman filtresi: varsayılan boş = tüm departmanlar
     ss.setdefault("stream_delay", 0.012)  # yazma efekti (sn/kelime); testlerde 0
     ss.setdefault("demo_delay", 0.6)
+    # Gemini modunda ardışık iki soru (demo veya hızlı gönderim) arasında en az bu kadar sn: dakikalık istek
+    # sınırına (RPM, 429) girmemek için. Çevrimdışı modda uygulanmaz; testlerde 0'a çekilebilir.
+    ss.setdefault("llm_min_gap", 2.5)
     ss.setdefault("auditor_on", True)  # Yüksek Doğruluk (Denetçi Modu) varsayılan açık
     # Yanıt bittikten sonra hâlâ hazır olmayan öneri için en çok bu kadar beklenir (sn); öneri yanıtı geciktirmez
     ss.setdefault("suggest_wait", get_settings().suggestion_wait_seconds)
@@ -506,6 +510,26 @@ def render_answer(msg: dict, *, key: str, delay: float = 0.0, latest: bool = Tru
             render_retrieval_facts(resp, insight)
 
 
+MAX_PACE_WAIT = 30.0  # sn; 429 soğuması uzasa bile kullanıcı en çok bu kadar bekletilir
+
+
+def pace_llm(ws: LocalWorkspace, status) -> float:  # noqa: ANN001
+    """429 koruması: Gemini modunda bir önceki sorudan bu yana `llm_min_gap` sn geçmediyse veya bir 429
+    sonrası ortak soğuma sürüyorsa kısa bir "bekleniyor" notuyla bekler. Beklenen süreyi döndürür."""
+    ss = st.session_state
+    if ws.mode == OFFLINE_MODE:
+        return 0.0
+    now = time.monotonic()
+    gap_left = float(ss.llm_min_gap) - (now - float(ss.get("last_llm_query_at", 0.0)))
+    wait = min(MAX_PACE_WAIT, max(gap_left, RATE_GUARD.cooldown_remaining(), 0.0))
+    if wait > 0.05:
+        status.markdown(f'<div class="meta">⏳ Yapay zekâ servisinin istek sınırını korumak için '
+                        f'{wait:.0f} sn bekleniyor…</div>', unsafe_allow_html=True)
+        time.sleep(wait)
+    ss.last_llm_query_at = time.monotonic()
+    return max(wait, 0.0)
+
+
 def process_submission(tenant: str, ws: LocalWorkspace, question: str, departments: list[str], *,
                        on_recorded, animate: bool = True, accepted: bool = False) -> None:  # noqa: ANN001
     """Yanıtı token token akıtır; akış bitince Denetçi çalışır, sonuç **çizimden önce** tam bir kez kaydedilir,
@@ -518,6 +542,7 @@ def process_submission(tenant: str, ws: LocalWorkspace, question: str, departmen
     with st.chat_message("assistant", avatar="🧠"):
         auditing = bool(ss.auditor_on)
         status = st.empty()
+        pace_llm(ws, status)  # demo ve hızlı ardışık gönderimlerde RPM koruması (çevrimdışı modda yok)
         # "Bunu mu sormak istediniz?": ana aramayla EŞZAMANLI (ayrı iş parçacığı); öneriden/örnekten gelen soru
         # temiz kabul edilir. Kutu yanıtın üstündeki yuvaya hazır olduğu anda çizilir.
         suggestion_future = None if accepted else _start_suggestion(ws, question, departments)

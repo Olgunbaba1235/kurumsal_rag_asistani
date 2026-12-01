@@ -25,7 +25,8 @@ import hashlib
 import logging
 import re
 import threading
-from collections import Counter, OrderedDict
+import time
+from collections import Counter, OrderedDict, deque
 from collections.abc import Hashable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
@@ -33,6 +34,7 @@ from typing import Any
 from pydantic import Field
 
 from src.llm import LLM, LLMError, StructuredOutput
+from src.rate_guard import RATE_GUARD, RateGuard
 from src.search_types import SearchResult
 from src.text_utils import STOPWORDS, fold, tokenize, turkish_lower
 
@@ -45,6 +47,12 @@ MAX_DOCUMENTS = 30
 MAX_TOPICS = 60
 MAX_HINT_CHARS = 2000
 FUZZY_CUTOFF = 0.8
+# Akıllı atlama (429 önleme): bu uzunluktaki, kurumsal terim içeren sorularda model çağrılmaz; varsa yazım
+# düzeltmesi sezgisel yapılır. Aynı kapsamda son RECENT_SECONDS içinde benzer bir soru için model zaten
+# çağrıldıysa yenisi için çağrılmaz.
+LONG_QUESTION_CHARS = 60
+RECENT_SECONDS = 10.0
+RECENT_SIMILARITY = 0.6
 
 _WORD_RE = re.compile(r"[^\W\d_]+", re.UNICODE)
 # Soru sözcükleri: kesme işaretinden sonraki ek ayrı sözcük sayılmaz ("Mars'taki" → "mars")
@@ -488,15 +496,45 @@ def _from_llm(out: _QuerySuggestionOut, question: str, hint: CorpusHint) -> Quer
 
 
 # =============================================================== motor
-class QuerySuggester:
-    """İş parçacığı güvenli öneri motoru. Her kapsam (tenant + departmanlar) için ayrı önbellek anahtarı kullanır."""
+def _similar(a: frozenset[str], b: frozenset[str]) -> bool:
+    return bool(a and b) and len(a & b) / len(a | b) >= RECENT_SIMILARITY
 
-    def __init__(self, llm: LLM | None, *, enabled: bool = True, cache_size: int = 512):
+
+class QuerySuggester:
+    """İş parçacığı güvenli öneri motoru. Her kapsam (tenant + departmanlar) için ayrı önbellek anahtarı kullanır.
+
+    Model (ek hızlı LLM çağrısı) yalnızca gerçekten gerektiğinde çağrılır; şu durumlarda sezgisel yönteme düşülür:
+    uzun ve kurumsal terim içeren soru, aynı kapsamda son 10 sn içinde benzer soru için model zaten çağrılmışsa,
+    ya da bir 429 sonrası ortak soğuma sürüyorsa (``RateGuard.in_cooldown``)."""
+
+    def __init__(self, llm: LLM | None, *, enabled: bool = True, cache_size: int = 512,
+                 clock=time.monotonic, guard: RateGuard | None = None):  # noqa: ANN001
         self.llm = llm
         self.enabled = enabled
         self.cache_size = cache_size
+        self.clock = clock
+        self.guard = guard or RATE_GUARD
         self._cache: OrderedDict[tuple, QuerySuggestion] = OrderedDict()
+        self._recent: deque[tuple[float, Hashable, frozenset[str]]] = deque(maxlen=64)
         self._lock = threading.Lock()
+        self.llm_calls = 0  # gözlem/test
+
+    def _llm_skip_reason(self, question: str, analysis: QueryAnalysis, scope: Hashable) -> str | None:
+        """Model çağrısını atlamak için neden (yoksa None). Atlanan sorularda sonuç önbelleğe alınmaz."""
+        if self.guard.in_cooldown():
+            return "throttled"
+        known = [w for w in analysis.content if w not in analysis.unknown]
+        if len(question) >= LONG_QUESTION_CHARS and known and not analysis.ambiguous:
+            return "long"  # uzun, net, kurumsal terimli: yazım düzeltmesi sezgisel yeter
+        terms = frozenset(analysis.content)
+        now = self.clock()
+        with self._lock:
+            for t, sc, words in reversed(self._recent):
+                if now - t > RECENT_SECONDS:
+                    break
+                if sc == scope and _similar(words, terms):
+                    return "recent"
+        return None
 
     def suggest(self, question: str, hint: CorpusHint, *, scope: Hashable = ()) -> QuerySuggestion:
         try:
@@ -524,11 +562,21 @@ class QuerySuggester:
                                        cached.kind, "cache")
 
         result, cacheable = None, True
+        skip = self._llm_skip_reason(question, analysis, scope) if self.llm is not None else None
+        if skip is not None:
+            logger.debug("Öneri için model atlandı (%s); sezgisel yöntem kullanılıyor.", skip)
+            hint_result = heuristic_suggestion(question, hint, analysis)
+            return QuerySuggestion(hint_result.has_suggestion, hint_result.suggested_query,
+                                   hint_result.alternatives, hint_result.kind, f"heuristic:{skip}")
         if self.llm is not None:
+            with self._lock:
+                self.llm_calls += 1
             try:
                 out = self.llm.generate_json(_prompt(question, hint, analysis), _QuerySuggestionOut,
                                              system=_SUGGEST_SYSTEM, fast=True)
                 result = _from_llm(out, question, hint)
+                with self._lock:  # yalnızca başarılı çağrı "yakın zamanda soruldu" sayılır
+                    self._recent.append((self.clock(), scope, frozenset(analysis.content)))
             except Exception as exc:  # noqa: BLE001 — LLMError, şema/JSON hatası, beklenmeyen SDK hatası
                 level = logging.INFO if isinstance(exc, (LLMError, ValueError)) else logging.WARNING
                 logger.log(level, "Soru önerisi modelden alınamadı (%s); sezgisel yönteme düşülüyor.", exc)

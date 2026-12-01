@@ -20,6 +20,7 @@ from typing import Any
 
 from pydantic import Field
 
+from app.services.resilience import UpstreamRateLimited
 from app.schemas.agent import Intent
 from app.services.analytics_service import data_confidence, heuristic_route
 from app.services.rag_service import RAGService
@@ -190,6 +191,9 @@ class MultiAgentOrchestrator:
         if intent in (Intent.SQL_ONLY, Intent.HYBRID):
             tasks["data"] = run_sql()
         outcomes = await asyncio.gather(*tasks.values(), return_exceptions=True)
+        for outcome in outcomes:
+            if isinstance(outcome, UpstreamRateLimited):
+                raise outcome  # uç nokta tüm isteği üstel beklemeyle yeniden dener
 
         docs: RAGResponse | None = None
         data: SQLAnswer | None = None

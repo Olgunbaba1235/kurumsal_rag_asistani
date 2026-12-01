@@ -5,6 +5,7 @@ import contextlib
 
 from fastapi import APIRouter, HTTPException, status
 
+from app.services.resilience import with_rate_limit_retry
 from app.api.deps import Container, CurrentTenant
 from app.schemas.chat import ChatQuery, ChatResponse
 from app.schemas.common import ErrorResponse
@@ -45,12 +46,17 @@ async def query(body: ChatQuery, tenant: CurrentTenant, container: Container) ->
         asyncio.create_task(container.rag.suggest(tenant, body.question, departments)) if body.suggest else None
     )
     try:
-        result = await container.rag.ask(
-            tenant,
-            body.question,
-            departments,
-            [(t.role, t.content) for t in body.history],
-            top_k=body.top_k,
+        result = await with_rate_limit_retry(
+            lambda: container.rag.ask(
+                tenant,
+                body.question,
+                departments,
+                [(t.role, t.content) for t in body.history],
+                top_k=body.top_k,
+            ),
+            attempts=container.settings.upstream_retry_attempts,
+            base_delay=container.settings.upstream_retry_base_seconds,
+            what=f"[{tenant.slug}] /chat/query",
         )
     except BaseException:
         if suggestion_task is not None:

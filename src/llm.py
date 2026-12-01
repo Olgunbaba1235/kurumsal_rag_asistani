@@ -22,6 +22,8 @@ from typing import Protocol, TypeVar, runtime_checkable
 
 from pydantic import BaseModel, ConfigDict
 
+from src.rate_guard import RATE_GUARD
+
 logger = logging.getLogger(__name__)
 
 T = TypeVar("T")
@@ -176,15 +178,19 @@ def call_with_retry(fn: Callable[[], T], *, attempts: int = 3, base_delay: float
     from google.genai import errors
 
     for attempt in range(1, attempts + 1):
+        RATE_GUARD.acquire()  # dakikalık tavan + 429 sonrası ortak soğuma (bkz. src/rate_guard.py)
         try:
             return fn()
         except Exception as exc:
             if not _is_llm_failure(exc, errors.APIError):
                 raise _unexpected(exc, what) from exc
             failure = _classify(exc, f"{what} hatası")
+        delay = backoff_delay(attempt, base_delay)
+        if failure.code == 429:
+            # Aynı anda çalışan diğer çağrılar (öneri, yeniden yazma, Denetçi) da bu süre boyunca bekler
+            RATE_GUARD.note_rate_limited(delay)
         if not failure.retryable or attempt == attempts or (failure.timed_out and fail_fast_on_timeout):
             raise failure
-        delay = backoff_delay(attempt, base_delay)
         logger.warning("%s geçici hata (%s), %.1fs sonra tekrar (%d/%d)…", what, failure.code, delay,
                        attempt, attempts - 1)
         time.sleep(delay)
@@ -225,9 +231,11 @@ class GeminiLLM:
         *,
         timeout: float = 30.0,
         fallback_to_fast: bool = True,
+        max_rpm: int = 0,
     ):
         if not api_key:
             raise LLMError("GOOGLE_API_KEY tanımlı değil.")
+        RATE_GUARD.configure(max_rpm)  # LLM_MAX_RPM: süreç genelinde dakikalık istek tavanı (0 = kapalı)
         from google import genai
         from google.genai import types
 
@@ -314,6 +322,7 @@ class GeminiLLM:
 
         fail_fast = self.fallback_to_fast and model != self.fast_model
         for attempt in range(1, self.retry_attempts + 1):
+            RATE_GUARD.acquire()
             try:
                 for chunk in self._client.models.generate_content_stream(
                     model=model, contents=contents, config=config
@@ -326,10 +335,12 @@ class GeminiLLM:
                 if not _is_llm_failure(exc, errors.APIError):
                     raise _unexpected(exc, "Yanıt üretilemedi") from exc
                 failure = _classify(exc, "Yanıt üretilemedi")
+            delay = backoff_delay(attempt, self.retry_base_delay)
+            if failure.code == 429:
+                RATE_GUARD.note_rate_limited(delay)
             if (state["started"] or not failure.retryable or attempt == self.retry_attempts
                     or (failure.timed_out and fail_fast)):
                 raise failure
-            delay = backoff_delay(attempt, self.retry_base_delay)
             logger.warning("LLM akışı geçici hata (%s), %.1fs sonra tekrar…", failure.code, delay)
             time.sleep(delay)
 

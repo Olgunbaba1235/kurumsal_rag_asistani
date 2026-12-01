@@ -17,6 +17,7 @@ from collections.abc import Sequence
 
 from app.core.config import ApiSettings
 from app.core.db import Database
+from app.services.resilience import UpstreamRateLimited
 from app.services.retrieval_service import PgHybridRetriever
 from app.services.tenant_service import TenantContext
 from src.llm import LLM, LLMError, Message
@@ -120,6 +121,9 @@ class RAGService:
                     lambda: "".join(self.llm.stream(messages, system=GROUNDED_SYSTEM_PROMPT))
                 )
             except LLMError as exc:
+                if exc.code == 429:
+                    # Uç nokta isteği üstel beklemeyle yeniden dener; çözülmezse kullanıcıya şık 429 uyarısı döner
+                    raise UpstreamRateLimited() from exc
                 ctx["llm_error"] = True
                 ctx["warnings"].append(f"Yanıt üretilemedi: {exc}")
                 raw_answer = "Yanıt üretilirken bir hata oluştu. Lütfen tekrar deneyin."
