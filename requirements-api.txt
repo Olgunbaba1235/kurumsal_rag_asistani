@@ -2,6 +2,9 @@
 
 # --- Web ---
 fastapi>=0.115
+# FastAPI'nin yerleşik telemetrisi opentelemetry-api 1.46.0 ile çalışmıyor (get_logger imzası değişti; 2026-12-04'te
+# her istek TypeError ile düştü). Uyumlu sürüm çıkana kadar sabit.
+opentelemetry-api>=1.44,<1.46
 uvicorn[standard]>=0.30
 python-multipart>=0.0.9
 
