@@ -92,6 +92,8 @@ class GeminiEmbedder:
                     config=types.EmbedContentConfig(task_type=task_type, output_dimensionality=self.dimension),
                 ),
                 attempts=attempts, what="Embedding API",
+                # Embedding kotası sohbet modellerinden ayrıdır: LLM_MAX_RPM penceresini doldurmasın
+                rate_limited=False,
             )
         except LLMError as exc:
             raise EmbeddingError(exc.user_message) from exc

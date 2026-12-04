@@ -63,3 +63,16 @@ def test_compose_has_no_default_passwords_and_db_is_internal():
     assert "@db:5432/rag" in compose and "redis://redis:6379/0" in compose
     dev = (Path(__file__).resolve().parents[2] / "docker-compose.dev.yml").read_text(encoding="utf-8")
     assert '"127.0.0.1:${POSTGRES_PORT:-55432}:5432"' in dev and '"127.0.0.1:${REDIS_PORT:-56379}:6379"' in dev
+
+
+def test_json_responses_declare_utf8_charset(agent_app):
+    """Başlıkta charset yoksa Windows PowerShell 5.1 Türkçe karakterleri bozuyordu (Docker e2e'de görüldü)."""
+    for r in (
+        agent_app.client.get("/"),
+        agent_app.client.get("/openapi.json"),
+        agent_app.post({"question": "Yıllık izin kaç gün?"}),
+        agent_app.client.post("/api/v1/agent/query", json={"question": "x"}),  # 401: anahtar yok
+    ):
+        assert r.headers["content-type"] == "application/json; charset=utf-8", r.headers["content-type"]
+    body = agent_app.post({"question": "Yıllık izin kaç gün?"}).content
+    assert body.decode("utf-8")  # gövde gerçekten UTF-8

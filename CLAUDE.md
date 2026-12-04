@@ -162,6 +162,13 @@ Doğrulanmamış / bilinen açıklar:
     ortak soğuma başlatmaz, ana model yerine `fast_llm_model`'e geçilir (kota model başına). İkisi de doluysa
     `/chat/query` ve `/agent/query` beklemeden 429 + `DAILY_QUOTA_MESSAGE` + sağlayıcının `Retry-After`'ı döner.
     Ham sağlayıcı hatası (kota JSON'u) artık yanıt uyarılarına yazılmaz (`exc.user_message`), yalnızca log'a.
+  - Dolu kotayı hatırlama: `RATE_GUARD.mark_exhausted(model, retry_after)` (yoksa 1 sa, en çok 24 sa); `GeminiLLM._route`
+    kotası dolu ana modeli hiç çağırmadan `fast_llm_model`'e yönlendirir; ikisi de doluysa API'ye gitmeden aynı Türkçe
+    `LLMError` (soru başına boşuna 429 çağrısı yok). `reset()` hafızayı da temizler.
+  - Embedding çağrıları `call_with_retry(rate_limited=False)`: `LLM_MAX_RPM` penceresine girmez ve ortak soğuma başlatmaz
+    (kota sohbet modellerinden ayrı; e2e'de soru başına 3 embedding pencereyi doldurup 10–25 sn bekletiyordu).
+  - JSON yanıtlar `Content-Type: application/json; charset=utf-8` (middleware): PowerShell 5.1 charset'siz gövdeyi
+    ISO-8859-1 okuyup Türkçe karakterleri bozuyordu.
 - Docker: `db` ve `redis` hosta port açmaz (makinedeki başka PostgreSQL 5432 ile çakışma `db` DNS kaydını bozup API'de
   `socket.gaierror` yapıyordu). Yerel erişim: `docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d`
   (127.0.0.1:55432 / 56379). Uçtan uca Docker testi 2026-12-04'te kullanıcının Windows 11 + Docker Desktop'unda

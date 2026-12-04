@@ -223,3 +223,63 @@ def test_daily_quota_in_structured_calls_falls_back(fake_genai):
     llm, calls = _llm([_APIError(429, DAILY_429), '{"ok": true}'])
     assert llm.generate_json("p", Out, fast=False).ok is True
     assert calls["json"] == 2 and calls["models"][0] != calls["models"][1]
+
+
+# ====================================================================== dolu kotayı hatırlama
+def test_exhausted_main_model_is_skipped_on_next_calls(fake_genai):
+    llm, calls = _llm([[_APIError(429, DAILY_429)], ["bir"], ["iki"], ["üç"]])
+    main, fast = llm.model, llm.fast_model
+    for expected in ("bir", "iki", "üç"):
+        assert "".join(llm.stream([("user", "soru")])) == expected
+    assert calls["models"] == [main, fast, fast, fast]  # ana model yalnızca bir kez denendi
+    assert RATE_GUARD.is_exhausted(main) and not RATE_GUARD.is_exhausted(fast)
+
+
+def test_both_models_exhausted_fail_without_api_calls(fake_genai):
+    from src.llm import DAILY_QUOTA_MESSAGE, LLMError
+
+    llm, calls = _llm([[_APIError(429, DAILY_429)], [_APIError(429, DAILY_429)], ["olmamalı"]])
+    with pytest.raises(LLMError):
+        list(llm.stream([("user", "soru")]))
+    with pytest.raises(LLMError) as info:
+        list(llm.stream([("user", "soru")]))
+    assert calls["stream"] == 2  # ikinci soru Google'a hiç gitmedi
+    assert info.value.quota_exhausted and info.value.user_message == DAILY_QUOTA_MESSAGE
+
+
+def test_exhausted_memory_expires_with_provider_delay(fake_genai, monkeypatch):
+    c = FakeClock()
+    monkeypatch.setattr(RATE_GUARD, "clock", c)
+    llm, calls = _llm([[_APIError(429, DAILY_429.replace("75188s", "120s"))], ["yedek"], ["ana"]])
+    main = llm.model
+    "".join(llm.stream([("user", "soru")]))
+    assert RATE_GUARD.is_exhausted(main) and RATE_GUARD.exhausted_remaining(main) == pytest.approx(120.0)
+    c.t += 121
+    assert "".join(llm.stream([("user", "soru")])) == "ana" and calls["models"][-1] == main
+
+
+def test_exhausted_memory_defaults_and_caps():
+    c = FakeClock()
+    g = RateGuard(clock=c, sleep=c.sleep)
+    g.mark_exhausted("m", None)
+    assert g.exhausted_remaining("m") == pytest.approx(3600.0)
+    g.mark_exhausted("m", 10 * 24 * 3600)
+    assert g.exhausted_remaining("m") == pytest.approx(24 * 3600.0)
+    g.reset()
+    assert not g.is_exhausted("m")
+
+
+# ====================================================================== embedding RPM tavanına girmez
+def test_embedding_calls_bypass_rpm_cap(fake_genai, monkeypatch):
+    from src.llm import call_with_retry
+
+    c = FakeClock()
+    monkeypatch.setattr(RATE_GUARD, "clock", c)
+    monkeypatch.setattr(RATE_GUARD, "sleep", c.sleep)
+    RATE_GUARD.max_rpm = 1
+    for _ in range(5):
+        call_with_retry(lambda: "vektör", what="Embedding API", rate_limited=False)
+    assert c.slept == []  # tavan dolu olsa da embedding beklemedi
+    call_with_retry(lambda: "ok", what="LLM")
+    call_with_retry(lambda: "ok", what="LLM")
+    assert c.slept  # sohbet modeli çağrıları tavana tabi

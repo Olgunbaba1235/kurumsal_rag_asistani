@@ -22,6 +22,8 @@ from collections.abc import Callable
 WINDOW_SECONDS = 60.0
 DEFAULT_COOLDOWN = 5.0
 MAX_COOLDOWN = 60.0
+DEFAULT_EXHAUSTED_SECONDS = 3600.0
+MAX_EXHAUSTED_SECONDS = 24 * 3600.0
 
 
 class RateGuard:
@@ -39,6 +41,7 @@ class RateGuard:
         self.sleep = sleep
         self._calls: deque[float] = deque()
         self._cooldown_until = 0.0
+        self._exhausted: dict[str, float] = {}  # model → günlük kotanın yenileneceği an (monotonic)
         self.limited_count = 0  # alınan 429 sayısı (gözlem)
         self._lock = threading.Lock()
 
@@ -89,11 +92,34 @@ class RateGuard:
         with self._lock:
             return max(0.0, self._cooldown_until - self.clock())
 
+    # ------------------------------------------------------------ günlük kota hafızası (model başına)
+    def mark_exhausted(self, model: str, retry_after: float | None) -> None:
+        """Modelin günlük kotası doldu: sağlayıcının verdiği süre (yoksa 1 sa, en çok 24 sa) boyunca o model
+        hiç çağrılmaz; çağıran doğrudan yedek modele geçer."""
+        seconds = min(MAX_EXHAUSTED_SECONDS, retry_after if retry_after and retry_after > 0 else DEFAULT_EXHAUSTED_SECONDS)
+        with self._lock:
+            self._exhausted[model] = self.clock() + seconds
+
+    def is_exhausted(self, model: str) -> bool:
+        with self._lock:
+            until = self._exhausted.get(model)
+            if until is None:
+                return False
+            if self.clock() >= until:
+                del self._exhausted[model]
+                return False
+            return True
+
+    def exhausted_remaining(self, model: str) -> float:
+        with self._lock:
+            return max(0.0, self._exhausted.get(model, 0.0) - self.clock())
+
     def reset(self) -> None:
         with self._lock:
             self._calls.clear()
             self._cooldown_until = 0.0
             self.limited_count = 0
+            self._exhausted.clear()
 
 
 # Süreç genelinde tek koruyucu: vitrinde tüm oturumlar, API'de tüm istekler aynı Gemini kotasını paylaşır

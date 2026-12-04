@@ -117,6 +117,11 @@ def create_app(settings: ApiSettings | None = None, container_factory: Container
                 status_code=500, content={"detail": "Beklenmeyen bir hata oluştu.", "request_id": request_id}
             )
         elapsed = (time.perf_counter() - t0) * 1000
+        # JSON yanıtlar karakter setini açıkça bildirir: başlıkta charset yoksa bazı istemciler (ör. Windows
+        # PowerShell 5.1 Invoke-RestMethod) gövdeyi ISO-8859-1 sanıp Türkçe karakterleri bozuyor
+        if response.headers.get("content-type", "").split(";")[0].strip() == "application/json" and \
+                "charset" not in response.headers.get("content-type", ""):
+            response.headers["content-type"] = "application/json; charset=utf-8"
         response.headers["X-Request-ID"] = request_id
         response.headers["X-Process-Time-Ms"] = f"{elapsed:.1f}"
         logger.info("%s %s → %s (%.0f ms) [%s]", request.method, request.url.path, response.status_code, elapsed, request_id)

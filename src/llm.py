@@ -205,7 +205,7 @@ def _unexpected(exc: Exception, what: str) -> LLMError:
 
 
 def call_with_retry(fn: Callable[[], T], *, attempts: int = 3, base_delay: float = 1.0, what: str = "LLM",
-                    fail_fast_on_timeout: bool = False) -> T:
+                    fail_fast_on_timeout: bool = False, rate_limited: bool = True) -> T:
     """Geçici hatalarda (429/5xx/ağ) üstel bekleme + rastgele sapmayla tekrar dener.
 
     Kalıcı hatalar (400/401/403/404) beklemeden `LLMError` olarak yükselir. `fail_fast_on_timeout=True`
@@ -214,7 +214,8 @@ def call_with_retry(fn: Callable[[], T], *, attempts: int = 3, base_delay: float
     from google.genai import errors
 
     for attempt in range(1, attempts + 1):
-        RATE_GUARD.acquire()  # dakikalık tavan + 429 sonrası ortak soğuma (bkz. src/rate_guard.py)
+        if rate_limited:  # dakikalık tavan + 429 sonrası ortak soğuma; embedding'in kotası ayrı → False
+            RATE_GUARD.acquire()
         try:
             return fn()
         except Exception as exc:
@@ -222,7 +223,7 @@ def call_with_retry(fn: Callable[[], T], *, attempts: int = 3, base_delay: float
                 raise _unexpected(exc, what) from exc
             failure = _classify(exc, f"{what} hatası")
         delay = backoff_delay(attempt, base_delay)
-        if failure.code == 429 and failure.retryable:
+        if failure.code == 429 and failure.retryable and rate_limited:
             # Aynı anda çalışan diğer çağrılar (öneri, yeniden yazma, Denetçi) da bu süre boyunca bekler.
             # Günlük kota dolduysa ortak soğuma yok: kota model başına, diğer modeller çalışabilir.
             RATE_GUARD.note_rate_limited(delay)
@@ -292,6 +293,21 @@ class GeminiLLM:
         return call_with_retry(fn, attempts=self.retry_attempts, base_delay=self.retry_base_delay,
                                fail_fast_on_timeout=fail_fast_on_timeout)
 
+    def _exhausted_error(self, model: str) -> LLMError:
+        """Günlük kotası dolduğu bilinen model: API'ye gitmeden aynı Türkçe hatayı üretir."""
+        return LLMError(f"{model}: günlük kota doldu (hatırlanan)", code=429, quota_exhausted=True,
+                        retry_after=RATE_GUARD.exhausted_remaining(model) or None)
+
+    def _route(self, model: str) -> str:
+        """Kotası dolu olduğu bilinen ana model yerine doğrudan yedek model (boşuna 429 çağrısı yok)."""
+        if model != self.fast_model and self.fallback_to_fast and RATE_GUARD.is_exhausted(model):
+            return self.fast_model
+        return model
+
+    def _remember(self, model: str, failure: LLMError) -> None:
+        if failure.quota_exhausted:
+            RATE_GUARD.mark_exhausted(model, failure.retry_after)
+
     def _fallback_for(self, model: str, failure: LLMError) -> str | None:
         """Ana model yoğun/zaman aşımındaysa fast_model'e geçilir (zaten fast_model ise geçiş yok)."""
         if self.fallback_to_fast and model != self.fast_model and failure.should_fallback:
@@ -300,17 +316,27 @@ class GeminiLLM:
 
     def _call_with_fallback(self, op: Callable[[str], T], model: str) -> T:
         """`op(model)`'i tekrar denemelerle çağırır; başarısız olursa uygun durumda fast_model'e geçer."""
+        model = self._route(model)
+        if RATE_GUARD.is_exhausted(model):
+            raise self._exhausted_error(model)
         can_fallback = self.fallback_to_fast and model != self.fast_model
         try:
             result = self._retry(lambda: op(model), fail_fast_on_timeout=can_fallback)
             self.last_model = model
             return result
         except LLMError as failure:
+            self._remember(model, failure)
             fallback = self._fallback_for(model, failure)
             if fallback is None:
                 raise
             logger.warning("%s kullanılamıyor (%s); yedek model %s ile deneniyor.", model, _reason(failure), fallback)
-        result = self._retry(lambda: op(fallback))
+        if RATE_GUARD.is_exhausted(fallback):
+            raise self._exhausted_error(fallback)
+        try:
+            result = self._retry(lambda: op(fallback))
+        except LLMError as failure:
+            self._remember(fallback, failure)
+            raise
         self.last_model = fallback
         return result
 
@@ -340,17 +366,27 @@ class GeminiLLM:
         )
         contents = self._contents(messages)
         state = {"started": False}
+        model = self._route(self.model)
+        if RATE_GUARD.is_exhausted(model):
+            raise self._exhausted_error(model)
         try:
-            yield from self._stream_model(self.model, contents, config, state)
-            self.last_model = self.model
+            yield from self._stream_model(model, contents, config, state)
+            self.last_model = model
             return
         except LLMError as failure:
-            fallback = None if state["started"] else self._fallback_for(self.model, failure)
+            self._remember(model, failure)
+            fallback = None if state["started"] else self._fallback_for(model, failure)
             if fallback is None:
                 raise
-            logger.warning("%s akışı kullanılamıyor (%s); yedek model %s ile deneniyor.", self.model,
+            logger.warning("%s akışı kullanılamıyor (%s); yedek model %s ile deneniyor.", model,
                            _reason(failure), fallback)
-        yield from self._stream_model(fallback, contents, config, state)
+        if RATE_GUARD.is_exhausted(fallback):
+            raise self._exhausted_error(fallback)
+        try:
+            yield from self._stream_model(fallback, contents, config, state)
+        except LLMError as failure:
+            self._remember(fallback, failure)
+            raise
         self.last_model = fallback
 
     def _stream_model(self, model: str, contents, config, state: dict) -> Iterator[str]:
