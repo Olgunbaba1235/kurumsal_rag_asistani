@@ -10,6 +10,7 @@ import pytest
 from pydantic import SecretStr
 
 from app.api.v1.endpoints import whatsapp as endpoint
+from app.services.resilience import UpstreamRateLimited
 from tests.api.conftest import create_tenant, upload
 
 URL = "/api/v1/whatsapp/webhook"
@@ -65,6 +66,7 @@ def sent(container, wa_tenant, monkeypatch) -> list[tuple[str, str, str | None]]
         "whatsapp_phone_number_id": "PNID",
         "whatsapp_tenant_api_key": SecretStr(wa_tenant["api_key"]),
         "whatsapp_departments": ["Genel"],
+        "upstream_retry_base_seconds": 0.0,
     }))
     return out
 
@@ -136,6 +138,19 @@ def test_redelivered_message_is_answered_once(client, container, sent, monkeypat
     for _ in range(2):
         assert post(client, msg("wamid.6", "Ürün iade süresi kaç gün?")).status_code == 200
     assert len(sent) == 1
+
+
+def test_model_quota_is_retried_then_user_is_told(client, container, sent, monkeypatch):
+    calls = []
+
+    async def limited(*args, **kwargs):
+        calls.append(1)
+        raise UpstreamRateLimited()
+
+    monkeypatch.setattr(container.rag, "ask", limited)
+    assert post(client, msg("wamid.7", "Ürün iade süresi kaç gün?")).status_code == 200
+    assert len(calls) == container.settings.upstream_retry_attempts + 1
+    assert [s[1] for s in sent] == [endpoint._BUSY_REPLY]
 
 
 def test_sender_rate_limit(client, container, sent, monkeypatch):

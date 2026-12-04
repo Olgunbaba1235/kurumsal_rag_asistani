@@ -79,9 +79,9 @@ Doğrulanmamış / bilinen açıklar:
   .venv'inde de kurulu değil → testler Vega-Lite yolunu çalıştırır, Plotly yolu `tests/test_ux_fixes.py`'de taklitle).
 - Yükleme alanının Türkçeleştirilmesi Streamlit 1.67 DOM'una (data-testid) dayalı CSS'tir; Streamlit sürümü
   değişirse `ui/showcase_theme.uploader_css` gözden geçirilmeli.
-- Tam pytest paketi en son kullanıcının Windows .venv'inde 285 testle geçti (Denetçi katmanından sonra).
-  `tests/test_ux_fixes.py` (31 test) eklendikten sonra tam paket orada yeniden çalıştırılmadı; geliştirme
-  ortamında API (PGlite/asyncpg) testleri ve pyarrow isteyen `tests/test_ui_app.py` dışındaki tüm paket geçti.
+- Tam pytest paketi en son 2026-12-04'te kullanıcının Windows .venv'inde, main + `faz3/entegrasyonlar` birleşik kodda geçti:
+  647 geçti, 2 atlandı (`reportlab` kurulu değil; CI'da çalışır). `tests/conftest.py` `.env`'deki gerçek anahtarı testlerde
+  boşaltır (yoksa vitrin testleri gerçek Gemini'ye gidip 429 alır ve takılır).
 - `/agent/query` `MAX_QUESTION_CHARS` ayarını kontrol etmiyor (yalnızca şema sınırı 2000); orkestratör istisnası
   yakalanmıyor → middleware genel 500 döner (ayrıntı sızmaz, testli).
 - Arka plan ingestion süreç içi (BackgroundTasks); BM25 önbelleği worker başına.
@@ -199,6 +199,7 @@ kimliği ve kurallar: **ECOSYSTEM.md** (kanonik kopya bu depoda). `POST /api/v1/
   (iki farklı kimlik aynı ada düşüp birbirinin belgesini silmesin). Yetki: `docs_upload` + departman erişimi.
 - WhatsApp (`app/integrations/whatsapp.py`, `/api/v1/whatsapp/webhook`): `WHATSAPP_ENABLED=true` iken eksik ayar açılışı
   durdurur; boş `WHATSAPP_DEPARTMENTS` reddedilir (boş = tüm departmanlar demekti). Numarayı bilen herkes soru sorabilir →
-  yalnızca herkese açık departmanlar verilmeli. Tekrar teslim ve gönderen sınırı Redis ister. Sohbet geçmişi yok.
+  yalnızca herkese açık departmanlar verilmeli. Tekrar teslim ve gönderen sınırı Redis ister. Model kotası (429) `/chat/query` gibi
+  yeniden denenir; yine olmazsa kullanıcıya "yoğunuz" yanıtı gider. Sohbet geçmişi yok.
 - Paraşüt (`app/integrations/parasut.py`): yalnızca istemci; hiçbir uç nokta veya zamanlayıcı kullanmıyor, `PARASUT_*` okunmuyor.
 - Gerçek Meta/Paraşüt hesabıyla hiç denenmedi; testler sahte HTTP/istemci ile.

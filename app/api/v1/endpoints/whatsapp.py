@@ -11,11 +11,13 @@ from app.api.deps import Container
 from app.core.security import constant_time_equals
 from app.integrations.whatsapp import WhatsAppClient, format_reply, parse_incoming, verify_signature
 from app.services.container import ServiceContainer
+from app.services.resilience import UpstreamRateLimited, with_rate_limit_retry
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
 _DEDUPE_SECONDS = 24 * 3600
+_BUSY_REPLY = "Şu anda yoğunluk nedeniyle yanıt veremiyoruz. Lütfen birkaç dakika sonra tekrar yazın."
 
 
 def _secret(value) -> str:  # noqa: ANN001
@@ -104,8 +106,17 @@ async def _answer(container: ServiceContainer, sender: str, text: str, message_i
             return
     departments = tenant.resolve_departments(s.whatsapp_departments)
     # Bağlam daraltılır: departman RLS'i de yalnızca WhatsApp'a açılan departmanları gösterir
-    result = await container.rag.ask(tenant.scoped(departments), text[: s.max_question_chars], departments)
-    reply = format_reply(result.answer, list(dict.fromkeys(c.source for c in result.citations))[:3])
+    scoped = tenant.scoped(departments)
+    try:
+        result = await with_rate_limit_retry(
+            lambda: container.rag.ask(scoped, text[: s.max_question_chars], departments),
+            attempts=s.upstream_retry_attempts,
+            base_delay=s.upstream_retry_base_seconds,
+            what=f"[{tenant.slug}] WhatsApp",
+        )
+        reply = format_reply(result.answer, list(dict.fromkeys(c.source for c in result.citations))[:3])
+    except UpstreamRateLimited:  # model kotası dolu: kullanıcı sessizce yanıtsız kalmasın
+        reply = _BUSY_REPLY
     wa = client or WhatsAppClient(_secret(s.whatsapp_access_token), s.whatsapp_phone_number_id or "",
                                   api_version=s.whatsapp_api_version)
     try:
