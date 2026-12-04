@@ -71,3 +71,18 @@ def store() -> ChromaVectorStore:
 def pipeline(settings, store) -> RAGPipeline:
     settings.ensure_dirs()
     return RAGPipeline(settings, store.embedder, FakeChatModel(), store)
+
+
+@pytest.fixture(autouse=True)
+def _reset_rate_guard():
+    """Süreç genelindeki LLM hız koruyucusu testler arasında durum taşımasın (soğuma/pencere)."""
+    try:
+        from src.rate_guard import RATE_GUARD
+    except ImportError:  # pragma: no cover
+        yield
+        return
+    RATE_GUARD.reset()
+    max_rpm = RATE_GUARD.max_rpm
+    yield
+    RATE_GUARD.reset()
+    RATE_GUARD.max_rpm = max_rpm

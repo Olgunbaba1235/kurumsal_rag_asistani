@@ -33,6 +33,7 @@ from src.hybrid_retriever import HybridRetriever, LexicalReranker
 from src.llm import GeminiLLM, LLMError, Message
 from src.rag_engine import RAGEngine, RAGResponse, citation_coverage, rewrite_query
 from src.search_types import SearchResult
+from src.suggestions import QuerySuggester, QuerySuggestion
 from src.text_utils import fold, tokenize
 
 logger = logging.getLogger(__name__)
@@ -294,6 +295,9 @@ class LocalWorkspace:
         if self.mode == OFFLINE_MODE:
             self.settings = self.settings.model_copy(update={"query_rewriting": False})
         self.engine = RAGEngine(HybridRetriever(self.store, LexicalReranker(), self.settings), self.llm, self.settings)
+        if self.mode == OFFLINE_MODE:
+            # Çevrimdışı özetleyicide yapısal çıktı yok: öneriler yalnızca sezgisel (yazım + başlık niyetleri)
+            self.engine.suggester = QuerySuggester(None, enabled=self.settings.query_suggestions)
         # Denetçi: Gemini modunda hızlı Flash modeliyle, aksi halde çevrimdışı kural tabanlı
         self.auditor = GeminiAuditor(self.llm) if self.mode == GEMINI_MODE else RuleBasedAuditor()
         self.history: list[QueryLog] = []
@@ -303,7 +307,9 @@ class LocalWorkspace:
         if api_key:
             try:
                 s = get_settings()
-                return GeminiLLM(api_key, s.llm_model, s.fast_llm_model, s.llm_temperature), GEMINI_MODE
+                return GeminiLLM(api_key, s.llm_model, s.fast_llm_model, s.llm_temperature,
+                                 timeout=s.llm_timeout_seconds,
+                                 max_rpm=s.llm_max_rpm, fallback_to_fast=s.llm_fallback_to_fast), GEMINI_MODE
             except Exception as exc:  # noqa: BLE001 — paket yok/anahtar geçersiz: demo yine çalışsın
                 logger.warning("Gemini başlatılamadı, çevrimdışı moda geçiliyor: %s", exc)
         return OfflineSummarizer(), OFFLINE_MODE
@@ -336,6 +342,11 @@ class LocalWorkspace:
         return sorted(self.store.documents.values(), key=lambda d: d.added_at)
 
     # ------------------------------------------------------------ soru-cevap
+    def suggest(self, question: str, departments: Sequence[str] | None = None) -> QuerySuggestion:
+        """"Bunu mu sormak istediniz?" önerisi; yalnızca `departments` kapsamındaki belgelerden ipucu alır.
+        Ana aramayla paralel (ayrı iş parçacığında) çağrılabilir; hiçbir hata yükseltmez."""
+        return self.engine.suggest(question, list(departments or []) or None)
+
     def start(self, question: str, history: Sequence[Message] = (),
               departments: Sequence[str] | None = None, *, audit: bool = True) -> PendingTurn:
         """Yanıtı akışlı başlatır. Tek parçalı ve alaka kapısını geçen soruda model çıktısı token token akar;

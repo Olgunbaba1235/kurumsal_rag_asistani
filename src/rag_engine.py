@@ -20,11 +20,18 @@ from collections.abc import Iterator, Sequence
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import Field
 
 from src.config import Settings, get_settings
 from src.hybrid_retriever import HybridRetriever, LexicalReranker, LLMReranker, RetrievedChunk
-from src.llm import LLM, LLMError, Message
+from src.llm import LLM, LLMError, Message, StructuredOutput
+from src.suggestions import (  # noqa: F401 — geriye uyumlu dışa aktarım
+    NO_SUGGESTION,
+    QuerySuggester,
+    QuerySuggestion,
+    hint_from_index,
+    suggest_query,
+)
 from src.text_utils import fold, tokenize
 
 logger = logging.getLogger(__name__)
@@ -47,7 +54,7 @@ class RewrittenQuery:
         return list(dict.fromkeys([self.standalone, *self.variants]))
 
 
-class _QueryRewrite(BaseModel):
+class _QueryRewrite(StructuredOutput):
     standalone_query: str = Field(description="Sohbet geçmişi olmadan anlaşılabilen, bağımsız arama sorgusu")
     search_variants: list[str] = Field(
         default_factory=list, description="Aynı bilgi ihtiyacını farklı/resmî terimlerle ifade eden en fazla 2 sorgu"
@@ -112,7 +119,7 @@ def rewrite_query(
     prompt = f"SOHBET GEÇMİŞİ:\n{history_text}\n\nSON SORU: {question}"
     try:
         out = llm.generate_json(prompt, _QueryRewrite, system=_REWRITE_SYSTEM, fast=True)
-    except LLMError as exc:
+    except (LLMError, ValueError) as exc:  # ValueError: şema doğrulaması (ör. eksik alan) — arama yine sürer
         logger.warning("Sorgu yeniden yazma başarısız (%s); sezgisel yönteme düşülüyor.", exc)
         return _heuristic_rewrite(question, history)
 
@@ -441,6 +448,8 @@ class RAGEngine:
         self.retriever = retriever
         self.llm = llm
         self.settings = settings or retriever.settings or get_settings()
+        # "Bunu mu sormak istediniz?" motoru: fast_model (LLM yoksa yalnızca sezgisel) + kapsam anahtarlı önbellek
+        self.suggester = QuerySuggester(llm, enabled=self.settings.query_suggestions)
 
     @classmethod
     def from_settings(cls, settings: Settings | None = None) -> RAGEngine:
@@ -451,8 +460,10 @@ class RAGEngine:
 
         s = settings or get_settings()
         s.ensure_dirs()
-        llm = GeminiLLM(s.api_key, s.llm_model, s.fast_llm_model, s.llm_temperature)
-        store = VectorStore(GeminiEmbedder(s.api_key, s.embedding_model, s.embedding_dimension), s)
+        llm = GeminiLLM(s.api_key, s.llm_model, s.fast_llm_model, s.llm_temperature,
+                        timeout=s.llm_timeout_seconds, max_rpm=s.llm_max_rpm, fallback_to_fast=s.llm_fallback_to_fast)
+        store = VectorStore(GeminiEmbedder(s.api_key, s.embedding_model, s.embedding_dimension,
+                                           timeout=s.llm_timeout_seconds), s)
         reranker = LLMReranker(llm) if s.use_llm_reranker else LexicalReranker()
         return cls(HybridRetriever(store, reranker, s), llm, s)
 
@@ -503,6 +514,14 @@ class RAGEngine:
         )
 
     # ------------------------------------------------------------ genel API
+    def suggest(self, question: str, departments: Sequence[str] | None = None) -> QuerySuggestion:
+        """"Bunu mu sormak istediniz?" önerisi. Ana aramadan bağımsızdır (paralel çağrılabilir, iş parçacığı
+        güvenli). İpucu yalnızca `departments` kapsamındaki parçalardan kurulur; önbellek anahtarı da bu kapsamı
+        içerir. Hiçbir hata yükseltmez."""
+        index = self.retriever.index_for(departments)
+        scope = tuple(sorted(departments)) if departments else ("*",)
+        return self.suggester.suggest(question, hint_from_index(index), scope=scope)
+
     def ask_stream(
         self,
         question: str,

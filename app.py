@@ -21,6 +21,8 @@ import logging
 import sys
 import time
 import uuid
+from concurrent.futures import Future, ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeout
 from pathlib import Path
 
 # Proje kökü import yolunun başında: `src.*` ve `ui.*` hangi dizinden/başlatıcıdan çalıştırılırsa çalıştırılsın
@@ -75,7 +77,9 @@ for _attempt in range(3):
         from src.config import get_settings
         from src.document_loader import DocumentProcessingError
         from src.local_engine import OFFLINE_MODE, AnswerInsight, LocalWorkspace
+        from src.rate_guard import RATE_GUARD
         from src.rag_engine import RAGResponse
+        from src.suggestions import NO_SUGGESTION, QuerySuggestion
         from ui import showcase_charts as charts
         from ui import showcase_theme as theme
         from ui.citations import number_citations, streaming_view
@@ -109,6 +113,7 @@ CONTRACT_QUESTION = "Bakım sözleşmesinde P1 çözüm süresi aşılırsa hizm
 DEMO_SCRIPT = [*SAMPLE_QUESTIONS, CONTRACT_QUESTION,
                "Şirketin Mars'taki ofisinin adresi nedir?"]  # son soru: halüsinasyon koruması
 FILTER_KEY = "dept_filter"
+MAX_QUESTION_CHARS = 2000  # API ile aynı sınır; çok uzun metin modele/aramaya gönderilmez
 CHAT_KEY = "chat_box"
 ALL_DEPARTMENTS = "Tüm departmanlar"
 
@@ -124,7 +129,12 @@ def _state():  # noqa: ANN202
     ss.setdefault(FILTER_KEY, [])     # departman filtresi: varsayılan boş = tüm departmanlar
     ss.setdefault("stream_delay", 0.012)  # yazma efekti (sn/kelime); testlerde 0
     ss.setdefault("demo_delay", 0.6)
+    # Gemini modunda ardışık iki soru (demo veya hızlı gönderim) arasında en az bu kadar sn: dakikalık istek
+    # sınırına (RPM, 429) girmemek için. Çevrimdışı modda uygulanmaz; testlerde 0'a çekilebilir.
+    ss.setdefault("llm_min_gap", 2.5)
     ss.setdefault("auditor_on", True)  # Yüksek Doğruluk (Denetçi Modu) varsayılan açık
+    # Yanıt bittikten sonra hâlâ hazır olmayan öneri için en çok bu kadar beklenir (sn); öneri yanıtı geciktirmez
+    ss.setdefault("suggest_wait", get_settings().suggestion_wait_seconds)
     return ss
 
 
@@ -164,13 +174,16 @@ def messages(tenant: str) -> list[dict]:
 
 
 # ====================================================================== callback'ler (gövdeden önce çalışır)
-def _submit(text: str, departments: list[str] | None = None) -> None:
-    """Soruyu gelen kutusuna yazar. `departments=None` → işlendiği andaki aktif filtre kullanılır."""
+def _submit(text: str, departments: list[str] | None = None, *, accepted: bool = False) -> None:
+    """Soruyu gelen kutusuna yazar. `departments=None` → işlendiği andaki aktif filtre kullanılır.
+
+    `accepted=True`: soru bir öneriden/örnekten geldi ve temiz kabul edilir → "Bunu mu sormak istediniz?"
+    tekrar çalıştırılmaz (öneri → yeni öneri döngüsü oluşmaz)."""
     text = (text or "").strip()
     if text:
         ss = st.session_state
         ss.inbox.append({"id": uuid.uuid4().hex, "tenant": ss.tenant, "text": text,
-                         "departments": departments})
+                         "departments": departments, "accepted": accepted})
 
 
 def _on_chat_submit() -> None:
@@ -360,8 +373,73 @@ def render_audit_report(audit: AuditResult, resp: RAGResponse, insight: AnswerIn
                 st.markdown(theme.audit_row(c.text, c.reason, c.supported), unsafe_allow_html=True)
 
 
+_MD_SPECIAL = str.maketrans({c: "\\" + c for c in "\\`*_{}[]()<>#+-.!|$~"})
+
+
+def _md(text: str) -> str:
+    """Model/ipucu çıktısı markdown olarak yorumlanmasın."""
+    return (text or "").translate(_MD_SPECIAL)
+
+
+@st.cache_resource(show_spinner=False)
+def _suggest_pool() -> ThreadPoolExecutor:
+    """Öneriler ana aramayla eşzamanlı çalışır; havuz sunucu başına tektir (oturumlar paylaşır)."""
+    return ThreadPoolExecutor(max_workers=4, thread_name_prefix="oneri")
+
+
+def _start_suggestion(ws: LocalWorkspace, question: str, departments: list[str]) -> Future | None:
+    try:
+        return _suggest_pool().submit(ws.suggest, question, list(departments or []))
+    except RuntimeError:  # havuz kapatılmış (sıcak yenileme) → öneri yok
+        return None
+
+
+def _collect_suggestion(future: Future | None, wait: float) -> QuerySuggestion:
+    if future is None:
+        return NO_SUGGESTION
+    try:
+        return future.result(timeout=max(0.0, wait))
+    except FutureTimeout:
+        return NO_SUGGESTION  # yanıtı bekletmeyiz; geç gelen öneri gösterilmez
+    except Exception:  # öneri hiçbir koşulda sohbeti bozmamalı
+        logging.getLogger(__name__).exception("Öneri alınamadı")
+        return NO_SUGGESTION
+
+
+def _suggestion_options(suggestion: object) -> list[str]:
+    """Seçenekler (sıcak yenilemeden kalmış eski öneri nesneleri de tolere edilir)."""
+    if suggestion is None or not getattr(suggestion, "has_suggestion", False):
+        return []
+    options = list(getattr(suggestion, "options", None) or [])
+    return options or [getattr(suggestion, "suggested_query", "")]
+
+
+def render_suggestion(suggestion: QuerySuggestion | None, *, key: str, latest: bool = True) -> None:
+    """"Bunu mu sormak istediniz?" kutusu (cevabın hemen üstünde). Tek öneride düzeltilmiş soru + buton; belirsiz
+    soruda 2–3 tıklanabilir niyet. Butonla gelen soru temiz kabul edilir (yeniden öneri döngüsü yok)."""
+    options = [o for o in _suggestion_options(suggestion) if o]
+    if not options:
+        return
+    if len(options) == 1:
+        # Sondaki "?" kalıba eklenir (çift soru işareti olmasın)
+        st.info(f"Bunu mu sormak istediniz: **{_md(options[0].rstrip(' ?'))}**?", icon="💡")
+        if latest:
+            st.button("🔁 Önerilen soruyla sor", key=f"suggest_{key}_0", on_click=_submit, args=(options[0],),
+                      kwargs={"accepted": True}, help=options[0])
+        return
+    listed = "" if latest else "  \n" + "  \n".join(f"• {_md(o)}" for o in options)
+    st.info("**Bunu mu sormak istediniz?** Sorunuz birden fazla konuya karşılık gelebilir; birini seçin." + listed,
+            icon="🧭")
+    if latest:
+        for i, (col, option) in enumerate(zip(st.columns(len(options)), options, strict=True)):
+            col.button(option, key=f"suggest_{key}_{i}", on_click=_submit, args=(option,),
+                       kwargs={"accepted": True}, width="stretch", help=option)
+
+
 def render_answer(msg: dict, *, key: str, delay: float = 0.0, latest: bool = True, text_slot=None) -> None:  # noqa: ANN001
     """Yanıt metni (Denetçi kararıyla) + rozet + meta satırı + filtre nedeni + kaynak kartları + rapor."""
+    if text_slot is None:  # canlı akışta öneri kutusu zaten yanıt yuvasının üstüne çizildi
+        render_suggestion(msg.get("suggestion"), key=key, latest=latest)
     resp: RAGResponse = msg["response"]
     audit: AuditResult | None = msg.get("audit")
     insight: AnswerInsight | None = msg.get("insight")
@@ -432,8 +510,28 @@ def render_answer(msg: dict, *, key: str, delay: float = 0.0, latest: bool = Tru
             render_retrieval_facts(resp, insight)
 
 
+MAX_PACE_WAIT = 30.0  # sn; 429 soğuması uzasa bile kullanıcı en çok bu kadar bekletilir
+
+
+def pace_llm(ws: LocalWorkspace, status) -> float:  # noqa: ANN001
+    """429 koruması: Gemini modunda bir önceki sorudan bu yana `llm_min_gap` sn geçmediyse veya bir 429
+    sonrası ortak soğuma sürüyorsa kısa bir "bekleniyor" notuyla bekler. Beklenen süreyi döndürür."""
+    ss = st.session_state
+    if ws.mode == OFFLINE_MODE:
+        return 0.0
+    now = time.monotonic()
+    gap_left = float(ss.llm_min_gap) - (now - float(ss.get("last_llm_query_at", 0.0)))
+    wait = min(MAX_PACE_WAIT, max(gap_left, RATE_GUARD.cooldown_remaining(), 0.0))
+    if wait > 0.05:
+        status.markdown(f'<div class="meta">⏳ Yapay zekâ servisinin istek sınırını korumak için '
+                        f'{wait:.0f} sn bekleniyor…</div>', unsafe_allow_html=True)
+        time.sleep(wait)
+    ss.last_llm_query_at = time.monotonic()
+    return max(wait, 0.0)
+
+
 def process_submission(tenant: str, ws: LocalWorkspace, question: str, departments: list[str], *,
-                       on_recorded, animate: bool = True) -> None:  # noqa: ANN001
+                       on_recorded, animate: bool = True, accepted: bool = False) -> None:  # noqa: ANN001
     """Yanıtı token token akıtır; akış bitince Denetçi çalışır, sonuç **çizimden önce** tam bir kez kaydedilir,
     ardından rozet, güven ve kaynak kartları akışın altına eklenir."""
     ss = st.session_state
@@ -444,12 +542,29 @@ def process_submission(tenant: str, ws: LocalWorkspace, question: str, departmen
     with st.chat_message("assistant", avatar="🧠"):
         auditing = bool(ss.auditor_on)
         status = st.empty()
+        pace_llm(ws, status)  # demo ve hızlı ardışık gönderimlerde RPM koruması (çevrimdışı modda yok)
+        # "Bunu mu sormak istediniz?": ana aramayla EŞZAMANLI (ayrı iş parçacığı); öneriden/örnekten gelen soru
+        # temiz kabul edilir. Kutu yanıtın üstündeki yuvaya hazır olduğu anda çizilir.
+        suggestion_future = None if accepted else _start_suggestion(ws, question, departments)
+        suggestion_slot = st.empty()
+        suggestion_key = str(len(msgs) + 1)  # kayıttan sonra yanıtın sohbet indeksi
+        suggestion: QuerySuggestion | None = None
+
+        def show_suggestion_if_ready(wait: float = 0.0) -> None:
+            nonlocal suggestion
+            if suggestion is None and (suggestion_future is None or suggestion_future.done() or wait > 0):
+                suggestion = _collect_suggestion(suggestion_future, wait)
+                if suggestion.has_suggestion:
+                    with suggestion_slot.container():
+                        render_suggestion(suggestion, key=suggestion_key)
+
         text_slot = st.empty()
         status.markdown('<div class="meta">🔎 Kaynaklar aranıyor…</div>', unsafe_allow_html=True)
         pending = ws.start(question, history, departments, audit=auditing)
         delay = ss.stream_delay if animate else 0.0
         shown = ""
         for chunk in pending.tokens:
+            show_suggestion_if_ready()
             if not shown:
                 status.markdown('<div class="meta">✍️ Araştırmacı yanıtı yazıyor…</div>', unsafe_allow_html=True)
             # Model parçaları zaten akar; tek parça gelen (çevrimdışı) yanıtta yazma efekti için kelimelere böl
@@ -463,10 +578,12 @@ def process_submission(tenant: str, ws: LocalWorkspace, question: str, departmen
             status.markdown('<div class="meta">🛡️ Denetçi her iddiayı kaynaklarla karşılaştırıyor…</div>',
                             unsafe_allow_html=True)
         turn = pending.finish()
+        show_suggestion_if_ready(wait=float(ss.suggest_wait))  # öneri hâlâ yoksa kısa bekle, sonra vazgeç
         # Kayıt: finish() ile bu satırlar arasında Streamlit çağrısı yok → rerun burayı bölemez
         msgs.append({"role": "user", "content": question})
         msgs.append({"role": "assistant", "content": turn.audit.answer, "question": question,
-                     "response": turn.response, "audit": turn.audit, "insight": turn.insight})
+                     "response": turn.response, "audit": turn.audit, "insight": turn.insight,
+                     "suggestion": suggestion or NO_SUGGESTION})
         on_recorded()
         status.empty()
         render_answer(msgs[-1], key=str(len(msgs) - 1), text_slot=text_slot)
@@ -483,7 +600,8 @@ def tab_assistant(tenant: str, ws: LocalWorkspace, departments: list[str], kpis:
         st.markdown('<div class="section-title">💡 Hızlı başlangıç — örnek sorular</div>', unsafe_allow_html=True)
         cols = st.columns(len(SAMPLE_QUESTIONS))
         for i, (col, label, q) in enumerate(zip(cols, SAMPLE_LABELS, SAMPLE_QUESTIONS, strict=True)):
-            col.button(label, key=f"sample_{i}", width="stretch", help=q, on_click=_submit, args=(q,))
+            col.button(label, key=f"sample_{i}", width="stretch", help=q, on_click=_submit, args=(q,),
+                       kwargs={"accepted": True})
         if not ws.documents:
             st.info("Bu tenant'ın bilgi tabanı boş. Kenar çubuğundan belge yükleyin veya "
                     f"**{SAMPLE_TENANT}** tenant'ını seçin.", icon="📭")
@@ -499,13 +617,13 @@ def tab_assistant(tenant: str, ws: LocalWorkspace, departments: list[str], kpis:
     for sub in waiting:
         process_submission(tenant, ws, sub["text"],
                            departments if sub["departments"] is None else list(sub["departments"]),
-                           on_recorded=lambda sub=sub: ss.inbox.remove(sub))
+                           on_recorded=lambda sub=sub: ss.inbox.remove(sub), accepted=bool(sub.get("accepted")))
 
     # 2) Canlı demo: çalıştırma başına bir soru (animasyonlu), ardından rerun
     if ss.demo_queue and tenant == SAMPLE_TENANT:
         question = ss.demo_queue[0]
         st.toast(f"🎬 Demo: {question}")
-        process_submission(tenant, ws, question, [], on_recorded=lambda: ss.demo_queue.pop(0))
+        process_submission(tenant, ws, question, [], on_recorded=lambda: ss.demo_queue.pop(0), accepted=True)
         kpis.render()  # demo adımları rerun ile bittiği için KPI burada güncellenir
         if ss.demo_queue:
             time.sleep(ss.demo_delay)
@@ -515,7 +633,8 @@ def tab_assistant(tenant: str, ws: LocalWorkspace, departments: list[str], kpis:
 
     scope = ALL_DEPARTMENTS if not departments else f"{', '.join(departments)} (filtre aktif)"
     st.caption(f"🔎 Arama kapsamı: {scope}")
-    st.chat_input("Kurumsal dokümanlarınıza bir soru sorun…", key=CHAT_KEY, on_submit=_on_chat_submit)
+    st.chat_input("Kurumsal dokümanlarınıza bir soru sorun…", key=CHAT_KEY, on_submit=_on_chat_submit,
+                  max_chars=MAX_QUESTION_CHARS)
 
 
 def tab_analytics(ws: LocalWorkspace) -> None:

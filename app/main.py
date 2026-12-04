@@ -24,6 +24,7 @@ from app.api.v1.router import api_router
 from app.core.config import ApiSettings, get_api_settings
 from app.services.auth_service import AuthServiceError
 from app.services.container import ServiceContainer
+from app.services.resilience import UpstreamRateLimited, retry_after_seconds
 from app.services.tenant_service import DepartmentForbiddenError
 from app.core.logging import setup_logging
 
@@ -125,6 +126,15 @@ def create_app(settings: ApiSettings | None = None, container_factory: Container
     async def _auth_error(request: Request, exc: AuthServiceError) -> JSONResponse:
         headers = {"WWW-Authenticate": "Bearer"} if exc.status_code == 401 else None
         return JSONResponse(status_code=exc.status_code, content={"detail": exc.message}, headers=headers)
+
+    @app.exception_handler(UpstreamRateLimited)
+    async def _upstream_rate_limited(request: Request, exc: UpstreamRateLimited) -> JSONResponse:
+        wait = retry_after_seconds(exc, settings.upstream_retry_base_seconds or 5.0)
+        return JSONResponse(
+            status_code=429,
+            content={"detail": exc.message, "code": "upstream_rate_limited", "retry_after": wait},
+            headers={"Retry-After": str(wait)},
+        )
 
     @app.exception_handler(DepartmentForbiddenError)
     async def _department_forbidden(request: Request, exc: DepartmentForbiddenError) -> JSONResponse:

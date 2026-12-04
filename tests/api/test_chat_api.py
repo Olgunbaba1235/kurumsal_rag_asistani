@@ -76,3 +76,45 @@ def test_invalid_department_and_validation(client, tenant_a):
     assert r.status_code == 422
     r = client.post("/api/v1/chat/query", json={"question": ""}, headers=h(tenant_a))
     assert r.status_code == 422
+
+
+def _rate_limited(labels):  # noqa: ANN001, ANN202
+    from src.llm import LLMError
+
+    raise LLMError("429 RESOURCE_EXHAUSTED", code=429)
+
+
+def test_429_is_retried_then_succeeds(client, tenant_a, llm, container, monkeypatch):
+    monkeypatch.setattr(container.settings, "upstream_retry_base_seconds", 0.0)
+    calls = {"n": 0}
+    original = llm.answer_fn
+
+    def flaky(labels):  # noqa: ANN001, ANN202
+        calls["n"] += 1
+        if calls["n"] == 1:
+            _rate_limited(labels)
+        return original(labels)
+
+    llm.answer_fn = flaky
+    try:
+        body = ask(client, tenant_a, "250.000 TL üzerindeki harcamayı kim onaylar?", departments=["Finans"])
+    finally:
+        llm.answer_fn = original
+    assert calls["n"] == 2 and body["is_answered"]
+
+
+def test_429_after_retries_returns_friendly_turkish_warning(client, tenant_a, llm, container, monkeypatch):
+    monkeypatch.setattr(container.settings, "upstream_retry_base_seconds", 0.0)
+    original = llm.answer_fn
+    llm.answer_fn = _rate_limited
+    try:
+        r = client.post(
+            "/api/v1/chat/query",
+            json={"question": "250.000 TL üzerindeki harcamayı kim onaylar?", "departments": ["Finans"]},
+            headers=h(tenant_a),
+        )
+    finally:
+        llm.answer_fn = original
+    assert r.status_code == 429 and r.json()["code"] == "upstream_rate_limited"
+    assert "yoğun" in r.json()["detail"] and "RESOURCE_EXHAUSTED" not in r.text
+    assert int(r.headers["Retry-After"]) >= 1

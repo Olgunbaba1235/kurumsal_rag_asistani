@@ -49,6 +49,9 @@ class ApiSettings(Settings):
     # ------------------------------------------------------------ Redis / rate limit
     redis_url: str | None = Field(default="redis://localhost:6379/0", alias="REDIS_URL")
     rate_limit_per_minute: int = Field(default=60, ge=0, alias="RATE_LIMIT_PER_MINUTE")  # 0 = kapalı
+    # Yapay zekâ servisi 429 verdiğinde /chat/query ve /agent/query isteği bu kadar kez daha dener (üstel bekleme)
+    upstream_retry_attempts: int = Field(default=2, ge=0, le=5, alias="UPSTREAM_RETRY_ATTEMPTS")
+    upstream_retry_base_seconds: float = Field(default=2.0, ge=0.0, le=30.0, alias="UPSTREAM_RETRY_BASE_SECONDS")
 
     # ------------------------------------------------------------ Güvenlik
     admin_api_key: SecretStr | None = Field(default=None, alias="ADMIN_API_KEY")

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException, status
 
+from app.services.resilience import with_rate_limit_retry
 from app.api.deps import Container, CurrentPrincipal, CurrentTenant
 from app.core.permissions import Action, can
 from app.schemas.agent import AgentQuery, Intent, AgentResponse, B2BReport, RagSourceOut, SqlSummaryOut
@@ -38,13 +39,18 @@ async def agent_query(
     except DepartmentNotAllowedError as exc:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
 
-    r = await container.orchestrator.run(
-        tenant,
-        body.question,
-        departments,
-        [(t.role, t.content) for t in body.history],
-        intent=intent,
-        top_k=body.top_k,
+    r = await with_rate_limit_retry(
+        lambda: container.orchestrator.run(
+            tenant,
+            body.question,
+            departments,
+            [(t.role, t.content) for t in body.history],
+            intent=intent,
+            top_k=body.top_k,
+        ),
+        attempts=container.settings.upstream_retry_attempts,
+        base_delay=container.settings.upstream_retry_base_seconds,
+        what=f"[{tenant.slug}] /agent/query",
     )
     sources = (
         [

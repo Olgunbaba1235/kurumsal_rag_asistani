@@ -37,7 +37,7 @@ python scripts/dev_pglite.py [--port 8010] [--no-seed]  # Docker'sız dev sunucu
   kapatma takılır → `DB_DISPOSE_TIMEOUT` ile sınırlıdır (teardown'daki "Exception closing connection" logu beklenir).
 - Servisler kendi kısa ömürlü oturumlarını açar; endpoint'ler DB oturumu tutmaz (LLM üretimi sırasında bağlantı tutulmaz).
 
-## Durum (2026-11-20 itibarıyla)
+## Durum (2026-11-28 itibarıyla)
 
 Tamamlanan fazlar:
 1. Faz 1 — belge işleme (PDF/DOCX/XLSX/TXT/MD, tablo korumalı chunking), ChromaDB deposu.
@@ -89,6 +89,44 @@ Doğrulanmamış / bilinen açıklar:
   400/401/403/404 beklemeden döner; `stream` yalnızca ilk parça gelmeden tekrar dener. `LLMError.user_message`
   Türkçe; `RAGResponse.error` doluysa yanıt "bilgi yok" reddi DEĞİL servis hatasıdır (Denetçi atlanır, arayüz
   "Tekrar dene" gösterir). Testler: `tests/test_robustness.py` (sahte `google.genai` ile).
+  İstek zaman aşımı `LLM_TIMEOUT_SECONDS=30` (`HttpOptions(timeout=ms)`); bekleme üstel + en çok 8 sn. Ana model
+  denemelerden sonra 503 / "overloaded" verirse veya zaman aşımına uğrarsa (aynı model ikinci kez beklenmez)
+  istek `fast_llm_model` ile tekrarlanır (`LLM_FALLBACK_TO_FAST`); 429/4xx ve akış başladıktan sonraki hatalar
+  model değiştirmez. `GeminiLLM.last_model` son yanıtı veren modeldir.
+- "Bunu mu sormak istediniz?" (`src/suggestions.py`, `rag_engine` yalnızca yeniden dışa aktarır):
+  - `CorpusHint` = kullanıcının ERİŞEBİLDİĞİ parçalardan belge adları, departmanlar, başlıklar (metadata `section`/
+    `sheet_name` + parça içi `#`–`####`; numara ve "Kurum — " öneki ayıklanır), dağarcık, önekler, başlık→departman.
+    `hint_from_index(index)` kapsamlı BM25 indeksinden kurar ve indeks nesnesinde önbellekler (vitrin:
+    `HybridRetriever.index_for(depts)`, kilitli; API: `PgHybridRetriever.bm25_index` RLS'li `tenant_session` içinde).
+  - `analyze_query` (LLM'siz): net soru → `method="skipped"`, model çağrılmaz. Türkçe ek toleransı: belge sözcüğünün
+    öneki/çekimi bilinen sayılır; kök↔çekim ("gün"/"günü") ve ≤4 harfte tek harf değişimi ("izin"→"için") düzeltme
+    değildir; cümle içi büyük harfli sözcük özel isimdir; stopword'e düzeltilmez. Kısa (≤2 içerik sözcüğü) ve soru
+    kalıbı yok → belirsiz. Departman anılırsa ("ik prosedürü", "finans") niyetler o departmanın başlıklarıyla sınırlı;
+    genel bölümler (Amaç, Kapsam, Yürürlük…) niyet önerilmez.
+  - `QuerySuggester.suggest(question, hint, scope=)` asla yükseltmez; model (fast, `_QuerySuggestionOut`:
+    has_suggestion/suggested_query/alternatives, hepsi zorunlu) her hatada sezgisel yedeğe düşer ve o sonuç
+    önbelleğe alınmaz. Doğrulama: aynı soru/yalnızca harf-noktalama-Türkçe karakter farkı, boş, >200 karakter,
+    yinelenen ve kapsam dışı DOSYA ADI içeren öneriler atılır; en çok 3 seçenek. LRU anahtarı
+    `(scope, hint.fingerprint, normalize soru)`; scope API'de `(tenant_id, *sıralı departmanlar)`, vitrinde departmanlar.
+  - Vitrin (`app.py`): `_suggest_pool()` (cache_resource ThreadPoolExecutor) ile ana aramayla EŞZAMANLI; token
+    akışında hazırsa yanıtın üstündeki yuvaya çizilir, `finish()` sonrası en çok `suggest_wait`
+    (`SUGGESTION_WAIT_SECONDS`, 1,5 sn) beklenir. `_submit(..., accepted=True)` (öneri/niyet butonu, örnek soru, demo)
+    → öneri hiç çalışmaz (döngü yok). Tek öneri: `st.info` + "🔁 Önerilen soruyla sor"; çoklu: niyet butonları
+    `suggest_{key}_{i}`; eski mesajlarda butonsuz liste. Model metni `_md` ile markdown kaçışlı.
+    `chat_input(max_chars=2000)`. Eski imzalı (sıcak yenilemeden kalmış) `ws.suggest` hatası yutulur.
+  - API: `ChatQuery.suggest` (varsayılan true; öneriden tekrar soruluyorsa false), `ChatResponse.suggestion`
+    (`SuggestionOut` | null). `/chat/query` öneriyi `asyncio.create_task` ile `RAGService.ask`'la paralel başlatır,
+    sonra `wait_for(SUGGESTION_WAIT_SECONDS)`; departmansız kullanıcıda öneri yok.
+  - Testler: `tests/test_query_suggestion.py` (birim + AppTest), `tests/api/test_suggestion_api.py` (RBAC: istemde ve
+    yanıtta yetkisiz departman/başka şirket belgesi yok, kapsamlar arası önbellek yok, yavaş öneri yanıtı
+    geciktirmez). Gerçek Gemini ile öneri kalitesi hâlâ doğrulanmadı (yalnızca SDK sözleşmesi).
+- Gemini SDK sözleşmesi: `tests/test_gemini_contract.py` gerçek `google-genai` (CI'da 3.x) ile `httpx.Client.send`'i
+  taklit eder — tüm yapısal şemalar, SSE akışı, 503/overloaded/zaman aşımı → fast_model, 429, 400/403/404, embedding,
+  istek zaman aşımının HTTP katmanına ulaşması. Yapısal çıktı modelleri `src.llm.StructuredOutput`'tan türemeli
+  (JSON şemasında `default` ilan edilmez; Gemini API reddeder). `generate_json` SDK'nın ValueError/TypeError'ını
+  `LLMError(retryable=False)` yapar; yeniden yazma/rerank/Denetçi `ValueError`'ı da yakalar. `src.llm.http_options`
+  zaman aşımını verir ve SDK'nın kendi tekrar denemesini (varsa `HttpRetryOptions`) tek denemeye sabitler;
+  `GeminiEmbedder(timeout=)` aynı ayarı kullanır.
 - Sıcak yenileme: `src/` içinde fonksiyon içinden `from src…` yapmayın (Streamlit modülleri boşaltırken
   `KeyError: 'src'`); `app.py` yarım/yabancı `src` modüllerini temizleyip yeniden yükler, eski sınıftan kalan
   çalışma alanını yeniden kurar. Atıf eşleştirme önce uzantılı tam adla yapılır (tr.pdf ≠ tr.docx).
@@ -105,7 +143,22 @@ Doğrulanmamış / bilinen açıklar:
   `tests/test_deployment.py`). `landing/index.html` statik tanıtım sayfası (CONFIG: demo URL + iletişim e-postası),
   `pazarlama/` lansman metinleri.
 
-## Faz 2 – kimlik ve yetki (dal `faz2/kimlik-rbac`, main'e birleşmedi)
+- 429 koruması (2026-12-01):
+  - `src/rate_guard.py` `RATE_GUARD` (süreç geneli): `LLM_MAX_RPM` kayan pencere tavanı (0 = kapalı, bekleme en çok
+    20 sn) + 429 sonrası ortak soğuma (`note_rate_limited(backoff)`; temel gecikme 0 → soğuma yok). `call_with_retry`
+    ve `_stream_model` her denemeden önce `acquire()` çağırır. Testlerde `tests/conftest.py` autouse ile sıfırlanır.
+  - Öneri: model şu durumlarda atlanır ve sezgisel yönteme düşülür (sonuç önbelleğe alınmaz): soğuma sürüyorsa
+    (`heuristic:throttled`), soru ≥60 karakter + kurumsal terim + belirsiz değil (`heuristic:long`), aynı kapsamda
+    son 10 sn'de Jaccard ≥0,6 benzer soru için model çağrıldıysa (`heuristic:recent`).
+  - Vitrin: `pace_llm` Gemini modunda ardışık sorular (demo + elle) arasında en az `llm_min_gap` (2,5 sn) ve soğuma
+    süresi kadar bekler (en çok 30 sn, "⏳" notu); çevrimdışı modda bekleme yok.
+  - API: `RAGService` üretimde 429'u `UpstreamRateLimited` yapar; orkestratör bunu yutmaz, yeniden yükseltir.
+    `/chat/query` ve `/agent/query` `with_rate_limit_retry` ile `UPSTREAM_RETRY_ATTEMPTS` (2) kez üstel bekler
+    (`UPSTREAM_RETRY_BASE_SECONDS` 2 → 2, 4 sn); yine olmazsa 429 + `Retry-After` + Türkçe `detail`,
+    `code="upstream_rate_limited"`. B2B arayüz bunu "⏳ …" uyarısı olarak gösterir.
+  - Testler: `tests/test_rate_limit.py`, `tests/agent/test_rate_limit_endpoints.py`.
+
+## Faz 2 – kimlik ve yetki (dal `faz2/kimlik-rbac`; CI tam yeşil olduktan sonra 2026-11-28'de main'e fast-forward)
 
 - Teknik plan ve 8 güvenlik kontrolü: Claude Docs "Kurumsal RAG Pro – Faz 2 Teknik Denetim ve Uygulama Planı".
 - Migration 0003: `users` (RLS'siz), `memberships`/`invitations`/`user_sessions` (FORCE RLS) + belge
@@ -118,6 +171,11 @@ Doğrulanmamış / bilinen açıklar:
   tenant.departments)` çağırır. Tanımsız departman 422, yetkisiz 403 (`DepartmentForbiddenError`).
 - Satış analitiği yalnızca owner/admin; `/agent/query` diğer rollerde DOCUMENT_ONLY'ye zorlanır.
 - CI: `.github/workflows/tests.yml` (PGlite dahil tam paket, `REQUIRE_PGLITE=1` → API testleri atlanamaz).
+  Tetik: `faz2/**` push + `main`'e PR (main'e doğrudan push test çalıştırmaz → önce dalda yeşil, sonra birleştir).
+  CI günlükleri herkese açık API'den okunabilir: `/repos/<sahip>/<repo>/actions/jobs/<id>/logs`.
+- Geliştirme ortamı (bulut oturumu) notu: yerelde streamlit/httpx/sqlalchemy/google-genai yok ve paket kurulamıyor;
+  `PYTHONPATH=/tmp/stubs:. pytest --noconftest` yalnızca saf çekirdek testlerini çalıştırır (rank_bm25 taklidi
+  `doc_freqs` içermediği için aramalı testler yerelde düşer). Doğrulama kaynağı CI'dır.
 - B2B arayüz: "🔐 Kullanıcı girişi" modu (Bearer); API anahtarı profilleri aynen çalışır.
 
 ## Sıradaki adım
@@ -125,7 +183,9 @@ Doğrulanmamış / bilinen açıklar:
 1. **Docker ile gerçek uçtan uca test:** kullanıcı `wsl --install` + Docker Desktop kurduktan sonra
    `docker compose up -d --build` → tenant oluştur (`/api/v1/admin/tenants`) → `/health` → `/documents/upload`
    (data/sample_docs) → `/chat/query` → `/analytics/demo-data` + `/analytics/query`. Hata çıkarsa düzelt.
-2. Gerçek `GOOGLE_API_KEY` ile `python scripts/quick_check.py` ve analitik sorgularla eşik/kalite kalibrasyonu.
+2. Gerçek `GOOGLE_API_KEY` ile `python scripts/quick_check.py` ve analitik sorgularla eşik/kalite kalibrasyonu;
+   "Bunu mu sormak istediniz?" model önerilerinin kalitesi (yanlış pozitif oranı) ve `SUGGESTION_WAIT_SECONDS`.
+   B2B arayüz (`ui/streamlit_app.py`, `/agent/query`) henüz öneri göstermiyor; `/chat/query` döndürüyor.
 3. Sonraki faz adayları: SSE akışlı sohbet · kuyruk tabanlı ingestion (Arq) ·
    kullanıcı düzeyinde departman yetkileri (SSO/OIDC).
 
