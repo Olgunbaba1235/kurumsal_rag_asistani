@@ -9,8 +9,8 @@
 |---|---|---|---|
 | **AjanFlow** | Orkestrasyon ve onay merkezi: satın alma, finans ve müşteri hizmetleri ajanlarını yönetir, insan onayı (human-in-the-loop) burada verilir | Keycloak 26.3, PostgreSQL | Kod bu belgenin yazıldığı oturumda erişilebilir değildi; AjanFlow tarafı **doğrulanmadı** |
 | *(geçici)* **ajanflow-kopru** | b2b taslakları için geliştirme ortamı onay kuyruğu; gönderim sahte (mock). AjanFlow'un yerine geçmez | FastAPI, SQLite; `127.0.0.1:8090` | AjanFlow Faz 2 onay ucu hazır olunca kaldırılır |
-| **Kurumsal RAG Asistanı** | Bilgi tabanı / hafıza katmanı: şirket dokümanlarından kaynaklı yanıt | FastAPI, PostgreSQL 16 + pgvector, Redis, Gemini | Faz 2 (`faz2/kimlik-rbac`) main'e birleşmedi |
-| **b2b-sales-intelligence** | Satış istihbaratı: firma bulur, siteyi analiz eder, teklif taslağı üretir | FastAPI, PostgreSQL, Redis, Playwright | Git deposu yok |
+| **Kurumsal RAG Asistanı** | Bilgi tabanı / hafıza katmanı: şirket dokümanlarından kaynaklı yanıt | FastAPI, PostgreSQL 16 + pgvector, Redis, Gemini | Faz 2 (kimlik/yetki) 2026-11-28'de, Faz 3 (bu belgedeki entegrasyonlar) 2026-12-04'te main'e birleşti |
+| **b2b-sales-intelligence** | Satış istihbaratı: firma bulur, siteyi analiz eder, teklif taslağı üretir | FastAPI, PostgreSQL, Redis, Playwright | Yerel git deposu var, uzak depo yok |
 | *(beklemede)* kurumsal-musteri-zekasi-ai | Churn/LTV tahmini (Faz 2) | FastAPI, XGBoost | Pakete sonra "Müşteri Elde Tutma" modülü olarak girecek |
 
 ## 2. Veri akışı
@@ -126,7 +126,7 @@ veya tenant anahtarının olmaması halinde **gönderilmez**. Yönetim: `GET/POS
 
 ## 6. Birleştirme yol haritası
 
-1. RAG Faz 2'yi main'e birleştir, uçtan uca Docker testi.
+1. ~~RAG Faz 2'yi main'e birleştir~~ (tamamlandı); uçtan uca Docker testi.
 2. Üç sistemde ortak slug ile örnek şirket aç; b2b → RAG aktarımını gerçek ortamda dene.
 3. Keycloak OIDC: önce RAG, sonra b2b; API anahtarları geçiş süresince çalışmaya devam eder.
 4. Tek `docker-compose` (üç servis + Postgres + Redis + Keycloak) ve ortak arayüz.
