@@ -28,10 +28,13 @@ RATE_LIMIT_MESSAGE = (
 class UpstreamRateLimited(Exception):
     """Yapay zekâ sağlayıcısı (Gemini) tekrar denemelerden sonra da 429 döndürdü."""
 
-    def __init__(self, message: str = RATE_LIMIT_MESSAGE, *, retry_after: float | None = None):
+    def __init__(self, message: str = RATE_LIMIT_MESSAGE, *, retry_after: float | None = None,
+                 retryable: bool = True):
         super().__init__(message)
         self.message = message
         self.retry_after = retry_after
+        # Günlük kota dolduysa saniyeler içinde düzelmez: uç nokta beklemeden kullanıcıya bildirir
+        self.retryable = retryable
 
 
 def retry_after_seconds(exc: UpstreamRateLimited, default: float) -> int:
@@ -53,7 +56,7 @@ async def with_rate_limit_retry(
         try:
             return await factory()
         except UpstreamRateLimited as exc:
-            if retry == attempts:
+            if retry == attempts or not exc.retryable:
                 raise
             delay = max(base_delay * 2**retry * (1 + random.random() * 0.25), RATE_GUARD.cooldown_remaining())
             logger.warning("%s: yapay zekâ istek sınırı (429); %.1f sn sonra yeniden deneniyor (%d/%d).",

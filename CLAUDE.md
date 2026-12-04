@@ -157,6 +157,15 @@ Doğrulanmamış / bilinen açıklar:
     (`UPSTREAM_RETRY_BASE_SECONDS` 2 → 2, 4 sn); yine olmazsa 429 + `Retry-After` + Türkçe `detail`,
     `code="upstream_rate_limited"`. B2B arayüz bunu "⏳ …" uyarısı olarak gösterir.
   - Testler: `tests/test_rate_limit.py`, `tests/agent/test_rate_limit_endpoints.py`.
+  - Günlük kota (2026-12-04, Docker e2e'de görüldü: ücretsiz katmanda `gemini-3.5-flash` günde 20 istek): 429 gövdesinde
+    `PerDay`/"per day" veya `retryDelay` ≥300 sn → `LLMError(quota_exhausted=True, retryable=False)`; tekrar denenmez,
+    ortak soğuma başlatmaz, ana model yerine `fast_llm_model`'e geçilir (kota model başına). İkisi de doluysa
+    `/chat/query` ve `/agent/query` beklemeden 429 + `DAILY_QUOTA_MESSAGE` + sağlayıcının `Retry-After`'ı döner.
+    Ham sağlayıcı hatası (kota JSON'u) artık yanıt uyarılarına yazılmaz (`exc.user_message`), yalnızca log'a.
+- Docker: `db` ve `redis` hosta port açmaz (makinedeki başka PostgreSQL 5432 ile çakışma `db` DNS kaydını bozup API'de
+  `socket.gaierror` yapıyordu). Yerel erişim: `docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d`
+  (127.0.0.1:55432 / 56379). Uçtan uca Docker testi 2026-12-04'te kullanıcının Windows 11 + Docker Desktop'unda
+  geçti: migration 0001–0003, `01-app-role.sh`, tenant, 3 belge yükleme (gerçek Gemini embedding), analitik.
 
 ## Faz 2 – kimlik ve yetki (dal `faz2/kimlik-rbac`; CI tam yeşil olduktan sonra 2026-11-28'de main'e fast-forward)
 

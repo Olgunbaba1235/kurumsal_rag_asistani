@@ -122,10 +122,14 @@ class RAGService:
                 )
             except LLMError as exc:
                 if exc.code == 429:
-                    # Uç nokta isteği üstel beklemeyle yeniden dener; çözülmezse kullanıcıya şık 429 uyarısı döner
-                    raise UpstreamRateLimited() from exc
+                    # Dakikalık sınır: uç nokta üstel beklemeyle yeniden dener. Günlük kota (yedek model dahil
+                    # doldu): beklemeden Türkçe uyarı döner.
+                    if exc.quota_exhausted:
+                        raise UpstreamRateLimited(exc.user_message, retry_after=exc.retry_after,
+                                                  retryable=False) from exc
+                    raise UpstreamRateLimited(retry_after=exc.retry_after) from exc
                 ctx["llm_error"] = True
-                ctx["warnings"].append(f"Yanıt üretilemedi: {exc}")
+                ctx["warnings"].append(f"Yanıt üretilemedi: {exc.user_message}")
                 raw_answer = "Yanıt üretilirken bir hata oluştu. Lütfen tekrar deneyin."
             timings["generation_ms"] = round((time.perf_counter() - t0) * 1000, 1)
 

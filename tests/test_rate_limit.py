@@ -174,3 +174,52 @@ def test_offline_mode_is_not_paced(app_test):
     at.chat_input[0].set_value("Fazla mesai ücreti nasıl hesaplanır?").run()
     assert not at.exception, at.exception
     assert time.monotonic() - t0 < 5.0
+
+
+# ====================================================================== günlük kota (ücretsiz katman)
+DAILY_429 = (
+    "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota... Generate content "
+    "requests per day limit exceeded on Free Tier.', 'details': [{'quotaId': "
+    "'GenerateRequestsPerDayPerProjectPerModel-FreeTier'}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', "
+    "'retryDelay': '75188s'}]}}"
+)
+
+
+def test_quota_details_parsing():
+    from src.llm import quota_details
+
+    assert quota_details(DAILY_429) == (True, 75188.0)
+    assert quota_details("429 RESOURCE_EXHAUSTED {'retryDelay': '12s'} per minute") == (False, 12.0)
+    assert quota_details("429 Too Many Requests") == (False, None)
+    assert quota_details("{'retryDelay': '3600s'}")[0] is True  # çok uzun bekleme = günlük kota sayılır
+
+
+def test_daily_quota_on_main_model_falls_back_to_fast_without_retries(fake_genai):
+    llm, calls = _llm([[_APIError(429, DAILY_429)], ["Yedek", " yanıt"]])
+    assert "".join(llm.stream([("user", "soru")])) == "Yedek yanıt"
+    assert calls["stream"] == 2  # ana modelde tekrar deneme yok, doğrudan yedek
+    assert calls["models"][0] != calls["models"][1] and llm.last_model == calls["models"][1]
+    assert RATE_GUARD.limited_count == 0 and not RATE_GUARD.in_cooldown()  # diğer modeller beklemez
+
+
+def test_daily_quota_on_both_models_fails_fast_with_turkish_message(fake_genai):
+    from src.llm import DAILY_QUOTA_MESSAGE, LLMError
+
+    llm, calls = _llm([[_APIError(429, DAILY_429)], [_APIError(429, DAILY_429)]])
+    with pytest.raises(LLMError) as info:
+        list(llm.stream([("user", "soru")]))
+    err = info.value
+    assert calls["stream"] == 2 and err.quota_exhausted and not err.retryable
+    assert err.user_message == DAILY_QUOTA_MESSAGE and err.retry_after == 75188.0
+    assert "RESOURCE_EXHAUSTED" not in err.user_message
+
+
+def test_daily_quota_in_structured_calls_falls_back(fake_genai):
+    from src.llm import StructuredOutput
+
+    class Out(StructuredOutput):
+        ok: bool
+
+    llm, calls = _llm([_APIError(429, DAILY_429), '{"ok": true}'])
+    assert llm.generate_json("p", Out, fast=False).ok is True
+    assert calls["json"] == 2 and calls["models"][0] != calls["models"][1]

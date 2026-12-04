@@ -100,3 +100,18 @@ def test_non_rate_limit_errors_are_not_retried():
     with pytest.raises(ValueError):
         asyncio.run(with_rate_limit_retry(factory, attempts=2, base_delay=0.0))
     assert calls["n"] == 1
+
+
+class DailyQuotaOrchestrator(MockOrchestrator):
+    async def run(self, *a, **k):  # noqa: ANN002, ANN003, ANN201
+        self.calls.append({})
+        raise UpstreamRateLimited("Günlük kota doldu.", retry_after=75188.0, retryable=False)
+
+
+def test_daily_quota_is_not_retried_and_returns_turkish_429(build_agent_app):
+    orch = DailyQuotaOrchestrator()
+    app = build_agent_app(orchestrator=orch, settings=make_settings(**FAST))
+    r = app.post({"question": "Yıllık izin kaç gün?"})
+    assert r.status_code == 429 and r.json()["detail"] == "Günlük kota doldu."
+    assert len(orch.calls) == 1  # saniyeler içinde düzelmeyecek hata için bekleme/yeniden deneme yok
+    assert int(r.headers["Retry-After"]) == 75188

@@ -118,3 +118,27 @@ def test_429_after_retries_returns_friendly_turkish_warning(client, tenant_a, ll
     assert r.status_code == 429 and r.json()["code"] == "upstream_rate_limited"
     assert "yoğun" in r.json()["detail"] and "RESOURCE_EXHAUSTED" not in r.text
     assert int(r.headers["Retry-After"]) >= 1
+
+
+def test_daily_quota_returns_429_without_retry_or_raw_error(client, tenant_a, llm):
+    from src.llm import DAILY_QUOTA_MESSAGE, LLMError
+
+    calls = {"n": 0}
+
+    def exhausted(labels):  # noqa: ANN001, ANN202
+        calls["n"] += 1
+        raise LLMError("429 RESOURCE_EXHAUSTED quotaId GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+                       code=429, quota_exhausted=True, retry_after=75188.0)
+
+    original = llm.answer_fn
+    llm.answer_fn = exhausted
+    try:
+        r = client.post(
+            "/api/v1/chat/query",
+            json={"question": "250.000 TL üzerindeki harcamayı kim onaylar?", "departments": ["Finans"]},
+            headers=h(tenant_a),
+        )
+    finally:
+        llm.answer_fn = original
+    assert r.status_code == 429 and r.json()["detail"] == DAILY_QUOTA_MESSAGE
+    assert calls["n"] == 1 and "RESOURCE_EXHAUSTED" not in r.text and "FreeTier" not in r.text

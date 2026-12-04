@@ -351,7 +351,7 @@ class TextToSQLService:
             )
             return out.summary.strip() or fallback
         except LLMError as exc:
-            answer.warnings.append(f"Özet üretilemedi, deterministik içgörüler kullanıldı: {exc}")
+            answer.warnings.append(f"Özet üretilemedi, deterministik içgörüler kullanıldı: {exc.user_message}")
             return fallback
 
     async def run(self, tenant: TenantContext, question: str, history: Sequence[Message] = ()) -> SQLAnswer:
@@ -375,7 +375,9 @@ class TextToSQLService:
                     fast=False,
                 )
             except LLMError as exc:
-                answer.warnings.append(f"SQL üretilemedi: {exc}")
+                # Ham sağlayıcı hatası (kota ayrıntıları, iç model adları) yanıta sızmaz; ayrıntı log'da
+                logger.warning("[%s] SQL üretilemedi: %s", tenant.slug, exc)
+                answer.warnings.append(f"SQL üretilemedi: {exc.user_message}")
                 break
             finally:
                 t_gen += time.perf_counter() - t0

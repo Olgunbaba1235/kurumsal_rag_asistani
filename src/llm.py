@@ -40,12 +40,17 @@ class LLMError(Exception):
     """
 
     def __init__(self, message: str, *, code: int | None = None, user_message: str | None = None,
-                 timed_out: bool = False, retryable: bool | None = None):
+                 timed_out: bool = False, retryable: bool | None = None, quota_exhausted: bool = False,
+                 retry_after: float | None = None):
         super().__init__(message)
         self.code = code
         self.timed_out = timed_out
-        self.retryable = is_retryable(code) if retryable is None else retryable
-        self.user_message = user_message or friendly_error(code, timed_out=timed_out)
+        # Günlük (ücretsiz katman vb.) kota doldu: saniyeler içinde açılmaz → tekrar denenmez, yedek modele geçilir
+        self.quota_exhausted = quota_exhausted
+        self.retry_after = retry_after  # sağlayıcının önerdiği bekleme (sn), biliniyorsa
+        self.retryable = False if quota_exhausted else (is_retryable(code) if retryable is None else retryable)
+        self.user_message = user_message or (DAILY_QUOTA_MESSAGE if quota_exhausted
+                                             else friendly_error(code, timed_out=timed_out))
 
     @property
     def overloaded(self) -> bool:
@@ -54,8 +59,9 @@ class LLMError(Exception):
 
     @property
     def should_fallback(self) -> bool:
-        """Ana model yerine fast_model denenmeli mi? (yoğunluk veya zaman aşımı; 429/4xx değil)"""
-        return self.overloaded or self.timed_out
+        """Ana model yerine fast_model denenmeli mi? Yoğunluk, zaman aşımı veya ana modelin GÜNLÜK kotasının
+        dolması (kota model başınadır; fast_model'in ayrı kotası vardır). Dakikalık 429 ve 4xx değil."""
+        return self.overloaded or self.timed_out or self.quota_exhausted
 
 
 def _strip_schema_defaults(schema: dict) -> None:
@@ -83,6 +89,24 @@ MAX_BACKOFF_SECONDS = 8.0
 def is_retryable(code: int | None) -> bool:
     """429 (hız sınırı), 5xx (sunucu yoğunluğu) ve ağ hataları (code=None) geçicidir."""
     return code is None or code in RETRYABLE_CODES
+
+
+DAILY_QUOTA_MESSAGE = (
+    "Yapay zekâ servisinin günlük kullanım kotası doldu. Kota genellikle 24 saat içinde yenilenir; "
+    "kesintisiz kullanım için Gemini API'de ücretli plana geçilmesi gerekir."
+)
+# 429 gövdesinde günlük kota işaretleri (ör. quotaId "GenerateRequestsPerDayPerProjectPerModel-FreeTier")
+_DAILY_QUOTA_RE = re.compile(r"PerDay|per day", re.IGNORECASE)
+_RETRY_DELAY_RE = re.compile(r"retryDelay\W{1,6}(\d+(?:\.\d+)?)s")
+DAILY_QUOTA_MIN_RETRY_SECONDS = 300.0
+
+
+def quota_details(text: str) -> tuple[bool, float | None]:
+    """429 metninden (günlük kota mı?, önerilen bekleme sn) çıkarır."""
+    m = _RETRY_DELAY_RE.search(text)
+    retry_after = float(m.group(1)) if m else None
+    daily = bool(_DAILY_QUOTA_RE.search(text)) or (retry_after is not None and retry_after >= DAILY_QUOTA_MIN_RETRY_SECONDS)
+    return daily, retry_after
 
 
 def friendly_error(code: int | None, *, timed_out: bool = False) -> str:
@@ -145,7 +169,19 @@ def _classify(exc: BaseException, what: str) -> LLMError:
         return LLMError(f"{what}: zaman aşımı ({type(exc).__name__}: {exc})", code=None, timed_out=True)
     code = getattr(exc, "code", None)
     code = code if isinstance(code, int) and code else None
+    if code == 429:
+        daily, retry_after = quota_details(str(exc))
+        if daily:
+            return LLMError(f"{what} (429, günlük kota doldu): {exc}", code=code, quota_exhausted=True,
+                            retry_after=retry_after)
+        return LLMError(f"{what} ({code}): {exc}", code=code, retry_after=retry_after)
     return LLMError(f"{what} ({code}): {exc}", code=code)
+
+
+def _reason(failure: LLMError) -> str:
+    if failure.timed_out:
+        return "zaman aşımı"
+    return "günlük kota doldu" if failure.quota_exhausted else str(failure.code)
 
 
 def backoff_delay(attempt: int, base_delay: float) -> float:
@@ -186,8 +222,9 @@ def call_with_retry(fn: Callable[[], T], *, attempts: int = 3, base_delay: float
                 raise _unexpected(exc, what) from exc
             failure = _classify(exc, f"{what} hatası")
         delay = backoff_delay(attempt, base_delay)
-        if failure.code == 429:
-            # Aynı anda çalışan diğer çağrılar (öneri, yeniden yazma, Denetçi) da bu süre boyunca bekler
+        if failure.code == 429 and failure.retryable:
+            # Aynı anda çalışan diğer çağrılar (öneri, yeniden yazma, Denetçi) da bu süre boyunca bekler.
+            # Günlük kota dolduysa ortak soğuma yok: kota model başına, diğer modeller çalışabilir.
             RATE_GUARD.note_rate_limited(delay)
         if not failure.retryable or attempt == attempts or (failure.timed_out and fail_fast_on_timeout):
             raise failure
@@ -272,8 +309,7 @@ class GeminiLLM:
             fallback = self._fallback_for(model, failure)
             if fallback is None:
                 raise
-            logger.warning("%s kullanılamıyor (%s); yedek model %s ile deneniyor.", model,
-                           "zaman aşımı" if failure.timed_out else failure.code, fallback)
+            logger.warning("%s kullanılamıyor (%s); yedek model %s ile deneniyor.", model, _reason(failure), fallback)
         result = self._retry(lambda: op(fallback))
         self.last_model = fallback
         return result
@@ -313,7 +349,7 @@ class GeminiLLM:
             if fallback is None:
                 raise
             logger.warning("%s akışı kullanılamıyor (%s); yedek model %s ile deneniyor.", self.model,
-                           "zaman aşımı" if failure.timed_out else failure.code, fallback)
+                           _reason(failure), fallback)
         yield from self._stream_model(fallback, contents, config, state)
         self.last_model = fallback
 
@@ -336,7 +372,7 @@ class GeminiLLM:
                     raise _unexpected(exc, "Yanıt üretilemedi") from exc
                 failure = _classify(exc, "Yanıt üretilemedi")
             delay = backoff_delay(attempt, self.retry_base_delay)
-            if failure.code == 429:
+            if failure.code == 429 and failure.retryable:
                 RATE_GUARD.note_rate_limited(delay)
             if (state["started"] or not failure.retryable or attempt == self.retry_attempts
                     or (failure.timed_out and fail_fast)):
