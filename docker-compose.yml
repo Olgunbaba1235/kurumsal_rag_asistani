@@ -1,6 +1,9 @@
 # Tek komutla ayağa kaldırma:  docker compose up -d --build
 # Önce .env içinde POSTGRES_PASSWORD, APP_DB_PASSWORD ve ADMIN_API_KEY tanımlayın (varsayılan parola yoktur).
-# PostgreSQL ve Redis yalnızca bu makineden (127.0.0.1) erişilebilir.
+# PostgreSQL ve Redis hosta HİÇ açılmaz: API onlara yalnızca iç Docker ağı üzerinden (db:5432, redis:6379)
+# ulaşır. Böylece makinedeki başka bir PostgreSQL/Redis ile port çakışması olmaz ve veritabanı dışarıya kapalı
+# kalır. Yerelde psql vb. ile bağlanmak için:  docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+# API portu: API_PORT (varsayılan 8000).
 # Swagger UI:                  http://localhost:8000/docs
 #
 # Roller:
@@ -22,8 +25,6 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./docker/postgres/initdb:/docker-entrypoint-initdb.d:ro
-    ports:
-      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U rag_admin -d rag"]
       interval: 5s
@@ -34,8 +35,6 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
     command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
-    ports:
-      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s

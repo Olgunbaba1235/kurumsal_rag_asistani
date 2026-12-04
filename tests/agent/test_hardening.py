@@ -53,8 +53,13 @@ def test_agent_enforces_max_question_chars(build_agent_app):
     assert app.post({"question": "Kısa bir soru?"}).status_code == 200
 
 
-def test_compose_has_no_default_passwords_and_binds_locally():
+def test_compose_has_no_default_passwords_and_db_is_internal():
     compose = (Path(__file__).resolve().parents[2] / "docker-compose.yml").read_text(encoding="utf-8")
     assert "rag_admin_password" not in compose and "rag_app_password" not in compose
     assert compose.count(":?") == 4
-    assert '"127.0.0.1:${POSTGRES_PORT:-5432}:5432"' in compose and '"127.0.0.1:${REDIS_PORT:-6379}:6379"' in compose
+    # Veritabanı ve Redis hosta açılmaz (port çakışması yok, dışarıya kapalı); API iç ağdan db:5432'ye bağlanır
+    sections = compose.split("\n  api:")[0]  # db + redis servisleri
+    assert "ports:" not in sections
+    assert "@db:5432/rag" in compose and "redis://redis:6379/0" in compose
+    dev = (Path(__file__).resolve().parents[2] / "docker-compose.dev.yml").read_text(encoding="utf-8")
+    assert '"127.0.0.1:${POSTGRES_PORT:-55432}:5432"' in dev and '"127.0.0.1:${REDIS_PORT:-56379}:6379"' in dev
