@@ -188,6 +188,19 @@ def test_5_manager_limited_to_own_department(client, w):
     assert client.delete(f"{API}/documents/{r.json()['document']['id']}", headers=bearer(w["manager"])).status_code == 204
 
 
+def test_ingest_follows_upload_permissions(client, w):
+    def ingest(token: str, dept: str):
+        body = {"department": dept, "documents": [{"id": "yetki", "text": "Yetki denemesi için örnek metin."}]}
+        return client.post(f"{API}/documents/ingest", params={"wait": "true"}, json=body, headers=bearer(token))
+
+    assert ingest(w["user"], "İK").status_code == 403
+    assert ingest(w["manager"], "Finans").status_code == 403
+    r = ingest(w["manager"], "İK")
+    assert r.status_code == 200 and r.json()["accepted"] == 1, r.text
+    doc = r.json()["items"][0]["document_id"]
+    assert client.delete(f"{API}/documents/{doc}", headers=bearer(w["manager"])).status_code == 204
+
+
 def test_6_user_without_departments_sees_nothing(client, w):
     assert doc_names(client, w["user_none"]) == set()
     body = client.post(f"{API}/chat/query", json={"question": "Yıllık izin kaç gün?"}, headers=bearer(w["user_none"])).json()

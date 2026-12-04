@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import os
 import re
 from collections.abc import Iterator, Sequence
 
@@ -12,6 +13,10 @@ import pytest
 from rag_assistant.config import Settings
 from rag_assistant.pipeline import RAGPipeline
 from rag_assistant.vector_store import ChromaVectorStore
+
+# Geliştiricinin .env dosyasındaki gerçek anahtar testlerde kullanılmasın (kota tüketir, testleri bozar).
+# Boş ortam değişkeni .env'den önceliklidir; CI da aynısını yapar.
+os.environ["GOOGLE_API_KEY"] = ""
 
 DIM = 64
 

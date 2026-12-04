@@ -99,6 +99,26 @@ class ApiSettings(Settings):
             )
         return self
 
+    # ------------------------------------------------------------ WhatsApp (iskelet, varsayılan kapalı)
+    # Meta WhatsApp Cloud API. Gelen mesaj → bu şirketin bilgi tabanında RAG → yanıt.
+    whatsapp_enabled: bool = Field(default=False, alias="WHATSAPP_ENABLED")
+    whatsapp_verify_token: SecretStr | None = Field(default=None, alias="WHATSAPP_VERIFY_TOKEN")
+    whatsapp_app_secret: SecretStr | None = Field(default=None, alias="WHATSAPP_APP_SECRET")
+    whatsapp_access_token: SecretStr | None = Field(default=None, alias="WHATSAPP_ACCESS_TOKEN")
+    whatsapp_phone_number_id: str | None = Field(default=None, alias="WHATSAPP_PHONE_NUMBER_ID")
+    whatsapp_api_version: str = Field(default="v21.0", alias="WHATSAPP_API_VERSION")
+    whatsapp_tenant_api_key: SecretStr | None = Field(default=None, alias="WHATSAPP_TENANT_API_KEY")
+    whatsapp_departments: list[str] = Field(default_factory=lambda: ["Genel"], alias="WHATSAPP_DEPARTMENTS")
+
+    # ------------------------------------------------------------ Paraşüt (iskelet, varsayılan kapalı)
+    parasut_enabled: bool = Field(default=False, alias="PARASUT_ENABLED")
+    parasut_base_url: str = Field(default="https://api.parasut.com", alias="PARASUT_BASE_URL")
+    parasut_company_id: str | None = Field(default=None, alias="PARASUT_COMPANY_ID")
+    parasut_client_id: str | None = Field(default=None, alias="PARASUT_CLIENT_ID")
+    parasut_client_secret: SecretStr | None = Field(default=None, alias="PARASUT_CLIENT_SECRET")
+    parasut_username: str | None = Field(default=None, alias="PARASUT_USERNAME")
+    parasut_password: SecretStr | None = Field(default=None, alias="PARASUT_PASSWORD")
+
     @model_validator(mode="after")
     def _check_production_secrets(self) -> ApiSettings:
         if self.environment != "production":
@@ -109,6 +129,25 @@ class ApiSettings(Settings):
         admin = self.admin_api_key.get_secret_value() if self.admin_api_key else ""
         if admin and (len(admin) < 32 or admin.startswith("change-me")):
             raise ValueError("Üretimde ADMIN_API_KEY en az 32 karakterlik rastgele bir değer olmalıdır.")
+        return self
+
+    @model_validator(mode="after")
+    def _check_whatsapp(self) -> ApiSettings:
+        if not self.whatsapp_enabled:
+            return self
+        required = {
+            "WHATSAPP_VERIFY_TOKEN": self.whatsapp_verify_token,
+            "WHATSAPP_APP_SECRET": self.whatsapp_app_secret,
+            "WHATSAPP_ACCESS_TOKEN": self.whatsapp_access_token,
+            "WHATSAPP_PHONE_NUMBER_ID": self.whatsapp_phone_number_id,
+            "WHATSAPP_TENANT_API_KEY": self.whatsapp_tenant_api_key,
+        }
+        missing = [k for k, v in required.items() if not (v.get_secret_value() if isinstance(v, SecretStr) else v)]
+        # Boş liste "tüm departmanlar" demektir; numarayı bilen herkese bütün şirket belgelerini açmasın
+        if not any(d.strip() for d in self.whatsapp_departments):
+            missing.append("WHATSAPP_DEPARTMENTS")
+        if missing:
+            raise ValueError(f"WHATSAPP_ENABLED=true için eksik ayarlar: {', '.join(missing)}")
         return self
 
     @property

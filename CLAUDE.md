@@ -128,3 +128,17 @@ Doğrulanmamış / bilinen açıklar:
 2. Gerçek `GOOGLE_API_KEY` ile `python scripts/quick_check.py` ve analitik sorgularla eşik/kalite kalibrasyonu.
 3. Sonraki faz adayları: SSE akışlı sohbet · kuyruk tabanlı ingestion (Arq) ·
    kullanıcı düzeyinde departman yetkileri (SSO/OIDC).
+
+## Ekosistem
+
+Bu proje AjanFlow ve b2b-sales-intelligence ile birlikte çalışır. Servisler arası sözleşmeler, ortak tenant
+kimliği ve kurallar: **ECOSYSTEM.md** (kanonik kopya bu depoda). `POST /api/v1/documents/ingest` sözleşmesi
+`tests/api/contract/rag_ingest_request.json` ile b2b deposundaki kopyası birebir aynı tutulur.
+
+- Aktarılan belgenin adı `external_filename(source, id)`: `:` → `_`; kimlikte `_` varsa veya ad 255'i aşarsa `~<özet>` eklenir
+  (iki farklı kimlik aynı ada düşüp birbirinin belgesini silmesin). Yetki: `docs_upload` + departman erişimi.
+- WhatsApp (`app/integrations/whatsapp.py`, `/api/v1/whatsapp/webhook`): `WHATSAPP_ENABLED=true` iken eksik ayar açılışı
+  durdurur; boş `WHATSAPP_DEPARTMENTS` reddedilir (boş = tüm departmanlar demekti). Numarayı bilen herkes soru sorabilir →
+  yalnızca herkese açık departmanlar verilmeli. Tekrar teslim ve gönderen sınırı Redis ister. Sohbet geçmişi yok.
+- Paraşüt (`app/integrations/parasut.py`): yalnızca istemci; hiçbir uç nokta veya zamanlayıcı kullanmıyor, `PARASUT_*` okunmuyor.
+- Gerçek Meta/Paraşüt hesabıyla hiç denenmedi; testler sahte HTTP/istemci ile.

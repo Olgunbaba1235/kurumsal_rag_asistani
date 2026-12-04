@@ -8,8 +8,15 @@ from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPExcepti
 from app.api.deps import Container, CurrentTenant, require
 from app.core.permissions import Action
 from app.schemas.common import ErrorResponse
-from app.schemas.document import DocumentList, DocumentOut, UploadResponse
-from app.services.document_service import DocumentNotFoundError
+from app.schemas.document import (
+    DocumentList,
+    DocumentOut,
+    IngestItemResult,
+    IngestRequest,
+    IngestResponse,
+    UploadResponse,
+)
+from app.services.document_service import DocumentNotFoundError, external_filename, render_external_document
 from app.services.tenant_service import DepartmentNotAllowedError
 from src.document_loader import DocumentProcessingError, UnsupportedFileTypeError
 
@@ -90,6 +97,67 @@ async def upload_document(
         outcome="accepted",
         message="Belge kuyruğa alındı; durumunu GET /api/v1/documents/{id} ile izleyebilirsiniz.",
     )
+
+
+@router.post(
+    "/ingest",
+    dependencies=[Depends(require(Action.DOCS_UPLOAD))],
+    response_model=IngestResponse,
+    status_code=status.HTTP_202_ACCEPTED,
+    summary="Yapılandırılmış metin aktar (servisler arası, upsert)",
+    responses={403: {"model": ErrorResponse}, 422: {"model": ErrorResponse}, **_ERRORS},
+)
+async def ingest_documents(
+    body: IngestRequest,
+    tenant: CurrentTenant,
+    container: Container,
+    background: BackgroundTasks,
+    response: Response,
+    wait: Annotated[bool, Query(description="true: hepsi işlenene kadar bekle (test/küçük partiler)")] = False,
+) -> IngestResponse:
+    """Diğer ekosistem servislerinin (ör. b2b-sales-intelligence) metin belgelerini indeksler.
+
+    Her belge `(source, id)` çiftinden türetilen kararlı bir adla saklanır: aynı kimlik
+    yeniden gelirse eski sürüm atomik olarak değiştirilir, içerik aynıysa `duplicate` döner.
+    Departman geçersizse istek bütünüyle reddedilir (422); tek tek belge hataları
+    `items` içinde `failed` olarak raporlanır.
+    """
+    try:
+        tenant.resolve_departments([body.department])
+    except DepartmentNotAllowedError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+
+    items: list[IngestItemResult] = []
+    for item in body.documents:
+        name = external_filename(body.source, item.id)
+        data = render_external_document(item.id, item.title, item.text, {"source": body.source, **item.metadata})
+        try:
+            doc, duplicate = await container.documents.register_upload(tenant, body.department, name, data)
+        except DocumentProcessingError as exc:
+            items.append(IngestItemResult(id=item.id, outcome="failed", message=str(exc)))
+            continue
+        if duplicate:
+            items.append(IngestItemResult(id=item.id, document_id=doc.id, outcome="duplicate", message="İçerik değişmemiş."))
+        elif wait:
+            doc = await container.documents.process(tenant, doc.id, data)
+            ok = doc.status == "ready"
+            items.append(
+                IngestItemResult(
+                    id=item.id,
+                    document_id=doc.id,
+                    outcome="indexed" if ok else "failed",
+                    message=f"{doc.chunk_count} parça indekslendi." if ok else (doc.error or "İşleme başarısız."),
+                )
+            )
+        else:
+            background.add_task(container.documents.process, tenant, doc.id, data)
+            items.append(IngestItemResult(id=item.id, document_id=doc.id, outcome="accepted", message="Kuyruğa alındı."))
+
+    failed = sum(i.outcome == "failed" for i in items)
+    duplicates = sum(i.outcome == "duplicate" for i in items)
+    if wait:
+        response.status_code = status.HTTP_200_OK
+    return IngestResponse(accepted=len(items) - failed - duplicates, duplicates=duplicates, failed=failed, items=items)
 
 
 @router.get("", response_model=DocumentList, summary="Belgeleri listele", responses=_ERRORS)

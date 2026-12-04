@@ -20,6 +20,7 @@ RLS (veritabanı katmanı) ile kapsamlanır.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import logging
 import uuid
 from pathlib import Path
@@ -42,6 +43,7 @@ from src.embeddings import Embedder
 logger = logging.getLogger(__name__)
 
 _INSERT_BATCH = 200
+_MAX_FILENAME = 255
 
 
 class DocumentNotFoundError(Exception):
@@ -59,8 +61,8 @@ class DocumentService:
         name = Path(filename or "").name.strip()
         if not name:
             raise DocumentProcessingError("Dosya adı boş olamaz.")
-        if len(name) > 255:
-            raise DocumentProcessingError("Dosya adı en fazla 255 karakter olabilir.")
+        if len(name) > _MAX_FILENAME:
+            raise DocumentProcessingError(f"Dosya adı en fazla {_MAX_FILENAME} karakter olabilir.")
         ext = Path(name).suffix.lower()
         if ext not in SUPPORTED_EXTENSIONS:
             raise UnsupportedFileTypeError(
@@ -222,3 +224,40 @@ class DocumentService:
             )
         if result.rowcount == 0:
             raise DocumentNotFoundError(str(document_id))
+
+
+# --------------------------------------------------------------------------- metin aktarımı
+def external_filename(source: str, external_id: str) -> str:
+    """Dış kimlikten kararlı, dosya sistemi/URL güvenli bir belge adı üretir.
+
+    Aynı (kaynak, kimlik) her zaman aynı adı verir → `process` eski sürümü atomik
+    olarak değiştirir (upsert), içerik aynıysa `register_upload` duplicate döner.
+
+    Farklı kimlikler asla aynı ada düşmemelidir (yoksa biri diğerinin belgesini siler):
+    `:` → `_` dönüşümü belirsizse (kimlikte zaten `_` varsa) veya ad sınırı aşılıyorsa
+    kimliğin özeti eklenir. `~` kimlik deseninde olmadığı için özetli adlar diğerleriyle çakışmaz.
+    """
+    safe = external_id.replace(":", "_")
+    name = f"{source}__{safe}.md"
+    if "_" not in external_id and len(name) <= _MAX_FILENAME:
+        return name
+    suffix = f"~{hashlib.sha256(external_id.encode()).hexdigest()[:16]}.md"
+    return f"{source}__{safe}"[: _MAX_FILENAME - len(suffix)] + suffix
+
+
+def render_external_document(external_id: str, title: str | None, text: str, metadata: dict) -> bytes:
+    """Yapılandırılmış metni, mevcut Markdown işleyicisinin anlayacağı belgeye çevirir.
+
+    Metadata başlığa eklenir: hem aramada bulunur (ör. "İzmir tekstil") hem de
+    kaynak gösteriminde okunur kalır.
+    """
+    lines = [f"# {(title or external_id).strip()}", ""]
+    for key in sorted(metadata):
+        value = metadata[key]
+        if value is None or value == "":
+            continue
+        lines.append(f"- **{key}**: {value}")
+    if len(lines) > 2:
+        lines.append("")
+    lines.append(text.strip())
+    return ("\n".join(lines) + "\n").encode("utf-8")

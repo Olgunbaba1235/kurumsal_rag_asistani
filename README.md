@@ -95,12 +95,14 @@ uvicorn app.main:create_app --factory --reload
 |---|---|---|
 | GET | `/api/v1/health` | DB, Redis, sağlayıcı durumu (kimlik doğrulama yok) |
 | POST | `/api/v1/documents/upload` | Çok parçalı yükleme (`file`, `department`, `?wait=`) → 202 / 201 / 200 duplicate |
+| POST | `/api/v1/documents/ingest` | Servisler arası metin aktarımı, `(source, id)` başına upsert (`?wait=`) → 202 / 200; sözleşme: `ECOSYSTEM.md` |
 | GET | `/api/v1/documents` | Listeleme (`department`, `status`, `limit`, `offset`) |
 | GET / DELETE | `/api/v1/documents/{id}` | Durum / silme |
 | POST | `/api/v1/chat/query` | Soru → yanıt + atıflar + kanıtlar + güven + süreler |
 | POST | `/api/v1/analytics/query` | **Birleşik analitik:** doküman (RAG) + satış verisi (Text-to-SQL) tek yanıtta |
 | GET | `/api/v1/analytics/schema` | Sorgulanabilir tablolar ve sütunlar |
 | POST | `/api/v1/analytics/demo-data` | Kendi tenant'ınız için gerçekçi B2B satış verisi (`ENABLE_DEMO_DATA`) |
+| GET / POST | `/api/v1/whatsapp/webhook` | WhatsApp Cloud API (iskelet; `WHATSAPP_ENABLED=false` iken 404) |
 | POST | `/api/v1/admin/tenants` | Tenant oluşturma (`X-Admin-Key`) |
 
 ## 📊 Text-to-SQL analitik ajanı

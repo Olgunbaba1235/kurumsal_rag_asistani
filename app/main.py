@@ -91,6 +91,7 @@ def create_app(settings: ApiSettings | None = None, container_factory: Container
             {"name": "Kimlik", "description": "Kayıt, giriş, oturum, davet kabulü"},
             {"name": "Şirket Yönetimi", "description": "Üyeler, roller, davetler, sahiplik, API anahtarı"},
             {"name": "Yönetim", "description": "Platform yöneticisi: tenant oluşturma"},
+            {"name": "WhatsApp", "description": "Meta WhatsApp Cloud API webhook'u (WHATSAPP_ENABLED)"},
         ],
     )
 
