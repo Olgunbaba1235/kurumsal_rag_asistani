@@ -1,7 +1,12 @@
 # RAGAS değerlendirmesi — AYRI sanal ortamda kurun (ana ortamı ve Docker imajını etkilemez):
 #   python -m venv .venv-eval ; .venv-eval\Scripts\pip install -r requirements-eval.txt
 # Betik API'yi HTTP ile çağırır; proje paketlerini import etmez.
+# ragas 0.2.x, langchain-community 0.4'te kaldırılan chat_models.vertexai modülünü import eder
+# → LangChain 0.3 hattına sabitlenir (langchain-google-genai 3+ langchain-core 1.x ister).
 ragas>=0.2.14,<0.3
-langchain-google-genai>=2.0
+langchain<1
+langchain-core>=0.3,<1
+langchain-community>=0.3,<0.4
+langchain-google-genai>=2.1,<3
 httpx>=0.27
 pandas>=2.0

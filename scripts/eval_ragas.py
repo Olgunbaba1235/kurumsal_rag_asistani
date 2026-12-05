@@ -198,6 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pause", type=float, default=8.0, help="sorular arası bekleme (sn)")
     ap.add_argument("--out", default=str(ROOT / "eval" / "results"))
     ap.add_argument("--skip-ragas", action="store_true", help="yalnızca ürün cevaplarını topla")
+    ap.add_argument("--answers", help="önceki çalıştırmanın answers.json'u: cevaplar yeniden toplanmaz, yalnızca puanlanır")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
 
@@ -208,10 +209,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         return 0
     env = {**load_env(Path(args.env_file)), **{k: v for k, v in os.environ.items() if k in ("ADMIN_API_KEY", "GOOGLE_API_KEY")}}
-    if not env.get("ADMIN_API_KEY"):
+    if not env.get("ADMIN_API_KEY") and not args.answers:
         log("HATA: ADMIN_API_KEY bulunamadı.")
         return 2
-    rows = collect_answers(args.api.rstrip("/"), env["ADMIN_API_KEY"], items, data["departments"], args.pause)
+    if args.answers:
+        rows = json.loads(Path(args.answers).read_text(encoding="utf-8"))
+        log(f"Önceki cevaplar kullanılıyor: {len(rows)} soru (ürün çağrısı yok)")
+    else:
+        rows = collect_answers(args.api.rstrip("/"), env["ADMIN_API_KEY"], items, data["departments"], args.pause)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "answers.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")

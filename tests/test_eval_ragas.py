@@ -33,3 +33,9 @@ def test_budget_and_dry_run(capsys):
     assert b["ana_model_yanit"] == len(items) and b["hizli_model_hakem"] == 7 * b["cevaplanabilir"]
     assert main(["--dry-run"]) == 0
     assert "çağrı bütçesi" in capsys.readouterr().out
+
+
+def test_requirements_pin_langchain_03_line():
+    # ragas 0.2.x, langchain-community 0.4'te kaldırılan modülü import eder (gerçek kurulumda görüldü)
+    req = (ROOT / "requirements-eval.txt").read_text(encoding="utf-8")
+    assert "langchain-community>=0.3,<0.4" in req and "langchain-google-genai>=2.1,<3" in req
