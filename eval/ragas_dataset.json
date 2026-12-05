@@ -1,0 +1,28 @@
+{
+  "description": "Kurumsal RAG Asistanı — RAGAS değerlendirme seti. Örnek belgeler: data/sample_docs. Referans cevaplar belgelerden elle yazıldı. answerable=false olanlarda belgede bilgi yoktur; doğru davranış 'bilgi yok' demektir (RAGAS yerine red doğruluğu ile ölçülür).",
+  "departments": {"IK_Izin_ve_Calisma_Yonetmeligi.md": "IK", "Finans_Harcama_Proseduru.md": "Finans", "Hukuk_Hizmet_Sozlesmesi.pdf": "Hukuk"},
+  "items": [
+    {"id": "ik-1", "answerable": true, "question": "3 yıllık kıdemi olan bir çalışanın yıllık izin hakkı kaç gündür?",
+     "reference": "1 yıldan 5 yıla kadar kıdemi olan çalışanın yıllık ücretli izni 14 iş günüdür; buna ek olarak tüm çalışanlara şirket inisiyatifiyle yılbaşı haftasında +2 iş günü ek izin verilir."},
+    {"id": "ik-2", "answerable": true, "question": "Fazla mesai ücreti nasıl hesaplanır?",
+     "reference": "Haftalık 45 saati aşan her bir saat fazla çalışma için ücret, normal saatlik ücretin %50 fazlasıyla ödenir. Çalışan isterse ücret yerine her saat için 1 saat 30 dakika serbest zaman kullanabilir; yıllık toplam fazla çalışma 270 saati geçemez."},
+    {"id": "ik-3", "answerable": true, "question": "Hibrit modelde haftada kaç gün uzaktan çalışılabilir ve ofis günleri hangileri?",
+     "reference": "Standart hibrit modelde haftada en fazla 2 gün uzaktan çalışılabilir. Salı ve Çarşamba ofis günüdür."},
+    {"id": "ik-4", "answerable": true, "question": "Eşi doğum yapan çalışana kaç gün babalık izni verilir?",
+     "reference": "Eşi doğum yapan çalışana 5 iş günü ücretli babalık izni verilir; gerekli belge doğum raporudur."},
+    {"id": "fin-1", "answerable": true, "question": "30.000 TL'lik bir harcamayı kimler onaylamalı?",
+     "reference": "5.001 – 50.000 TL arasındaki harcamalar Birinci Yönetici ve Departman Direktörü tarafından onaylanır; onay süresi 2 iş günüdür."},
+    {"id": "fin-2", "answerable": true, "question": "Yurt dışı seyahatte gecelik otel limiti ne kadar?",
+     "reference": "Yurt dışı seyahatte otel limiti kahvaltı dahil gecelik 180 EUR'dur."},
+    {"id": "fin-3", "answerable": true, "question": "Masraflar en geç ne zamana kadar beyan edilmelidir?",
+     "reference": "Masraflar harcama tarihinden itibaren en geç 30 gün içinde beyan edilmelidir. 30 günü aşan beyanlar ancak CFO onayıyla kabul edilir; 90 günü aşan masraflar iade edilmez."},
+    {"id": "fin-4", "answerable": true, "question": "İş avansı en fazla ne kadar olabilir ve ne zaman kapatılmalı?",
+     "reference": "İş avansı en fazla 20.000 TL olabilir ve seyahat dönüşünden itibaren 15 gün içinde masraf beyanıyla kapatılmalıdır."},
+    {"id": "huk-1", "answerable": true, "question": "Bakım sözleşmesini sona erdirmek için ne kadar önceden bildirim yapılmalı?",
+     "reference": "Taraflar sözleşme süresinin bitiminden en az 60 gün önce yazılı fesih bildiriminde bulunmalıdır; bildirim yapılmazsa sözleşme aynı koşullarla 1 yıl daha uzar."},
+    {"id": "huk-2", "answerable": true, "question": "P2 öncelikli arızalarda ilk yanıt ve çözüm süreleri nedir?",
+     "reference": "P2 (Yüksek) öncelikli arızalarda ilk yanıt süresi 2 saat, çözüm süresi 1 iş günüdür."},
+    {"id": "yok-1", "answerable": false, "question": "Çalışanlara verilen yemek kartının aylık tutarı ne kadar?", "reference": ""},
+    {"id": "yok-2", "answerable": false, "question": "Şirketin genel müdürünün adı nedir?", "reference": ""}
+  ]
+}

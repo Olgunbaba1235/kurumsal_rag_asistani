@@ -1,0 +1,7 @@
+# RAGAS değerlendirmesi — AYRI sanal ortamda kurun (ana ortamı ve Docker imajını etkilemez):
+#   python -m venv .venv-eval ; .venv-eval\Scripts\pip install -r requirements-eval.txt
+# Betik API'yi HTTP ile çağırır; proje paketlerini import etmez.
+ragas>=0.2.14,<0.3
+langchain-google-genai>=2.0
+httpx>=0.27
+pandas>=2.0
