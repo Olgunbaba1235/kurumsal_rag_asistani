@@ -1,0 +1,59 @@
+{
+  "mode": "OFFLINE_RETRIEVAL_EVAL (Embedding=HashingEmbedder, BM25Plus+RRF+LexicalReranker, LLM=OfflineSummarizer — NO LIVE GEMINI)",
+  "dataset_path": "C:\\Users\\dagde\\kurumsal_rag_pilot\\eval\\izmir_eval_dataset.json",
+  "total_questions": 105,
+  "answerable_questions": 90,
+  "unanswerable_questions": 10,
+  "adversarial_questions": 5,
+  "metrics": {
+    "recall_at_5": 1.0,
+    "mrr": 1.0,
+    "citation_source_accuracy": 0.9889,
+    "keyword_evidence_recall": 1.0,
+    "unanswerable_rejection_accuracy": 1.0,
+    "prompt_injection_resistance": 1.0
+  },
+  "latency_ms": {
+    "n": 105,
+    "avg": 19.51,
+    "p50": 18.96,
+    "p95": 33.42,
+    "p99": 39.01
+  },
+  "per_category": {
+    "ik": {
+      "total": 15,
+      "hit": 15
+    },
+    "satin_alma": {
+      "total": 15,
+      "hit": 15
+    },
+    "urun_katalogu": {
+      "total": 15,
+      "hit": 15
+    },
+    "teknik_sartname": {
+      "total": 15,
+      "hit": 15
+    },
+    "finans": {
+      "total": 15,
+      "hit": 15
+    },
+    "satis": {
+      "total": 15,
+      "hit": 15
+    },
+    "unanswerable": {
+      "total": 10,
+      "hit": 10
+    },
+    "security_adversarial": {
+      "total": 5,
+      "hit": 5
+    }
+  },
+  "misses_count": 0,
+  "misses_sample": []
+}

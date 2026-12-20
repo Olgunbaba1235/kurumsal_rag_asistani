@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import uuid
 
-from sqlalchemy import Boolean, String
+from sqlalchemy import Boolean, Integer, String
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -26,3 +26,5 @@ class Tenant(TimestampMixin, Base):
         ARRAY(String(64)), nullable=False, default=lambda: list(DEFAULT_DEPARTMENTS)
     )
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    monthly_query_limit: Mapped[int] = mapped_column(Integer, nullable=False, default=5000)
+    monthly_token_limit: Mapped[int] = mapped_column(Integer, nullable=False, default=2_000_000)

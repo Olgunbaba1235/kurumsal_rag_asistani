@@ -25,6 +25,7 @@ from pydantic import Field
 from src.config import Settings, get_settings
 from src.hybrid_retriever import HybridRetriever, LexicalReranker, LLMReranker, RetrievedChunk
 from src.llm import LLM, LLMError, Message, StructuredOutput
+from src.security_guard import detect_conflicting_chunks, sanitize_context_chunk
 from src.suggestions import (  # noqa: F401 — geriye uyumlu dışa aktarım
     NO_SUGGESTION,
     QuerySuggester,
@@ -152,7 +153,8 @@ def build_context(chunks: Sequence[RetrievedChunk]) -> str:
     blocks = []
     for c in chunks:
         dept = f" · Departman: {c.department}" if c.department else ""
-        blocks.append(f"<parça etiket=\"[{c.label}]\"{dept}>\n{c.text}\n</parça>")
+        safe_text, _ = sanitize_context_chunk(c.text)
+        blocks.append(f"<parça etiket=\"[{c.label}]\"{dept}>\n{safe_text}\n</parça>")
     return "\n\n".join(blocks)
 
 
@@ -335,6 +337,12 @@ def finalize_response(ctx: dict[str, Any], raw_answer: str, *, min_relevance: fl
         answer, valid = NO_INFO_ANSWER, []
     elif not refused and not valid:
         warnings.append("Yanıt geçerli kaynak atfı içermiyor; bilgiyi kaynak dokümandan doğrulayın.")
+
+    if not refused and chunks:
+        if any(sanitize_context_chunk(c.text)[1] for c in chunks):
+            warnings.append("Belge içeriğinde gömülü talimat girişimi tespit edilip etkisizleştirildi.")
+        for conflict in detect_conflicting_chunks(chunks):
+            warnings.append(conflict.message)
 
     confidence = 0 if refused else compute_confidence(answer, chunks, valid)
 

@@ -217,6 +217,24 @@ class DocumentService:
             ).all()
         return list(docs), int(total)
 
+    async def get_preview(self, tenant: TenantContext, document_id: uuid.UUID) -> tuple[Document, list[DocumentChunk]]:
+        """Belgenin kendisini ve sıralı parçalarını (sayfa önizleme için) tenant+departman RLS kapsamında döner."""
+        async with self.db.tenant_session(tenant.id, tenant.departments) as session:
+            doc = await session.scalar(
+                select(Document).where(Document.id == document_id, Document.tenant_id == tenant.id)
+            )
+            if doc is None:
+                raise DocumentNotFoundError(str(document_id))
+            chunks = (
+                await session.scalars(
+                    select(DocumentChunk)
+                    .where(DocumentChunk.document_id == document_id, DocumentChunk.tenant_id == tenant.id)
+                    .order_by(DocumentChunk.chunk_index.asc())
+                    .limit(200)
+                )
+            ).all()
+        return doc, list(chunks)
+
     async def delete(self, tenant: TenantContext, document_id: uuid.UUID) -> None:
         async with self.db.tenant_session(tenant.id, tenant.departments) as session, session.begin():
             result = await session.execute(

@@ -11,6 +11,8 @@ from app.schemas.common import ErrorResponse
 from app.schemas.document import (
     DocumentList,
     DocumentOut,
+    DocumentPagePreview,
+    DocumentPreviewOut,
     IngestItemResult,
     IngestRequest,
     IngestResponse,
@@ -84,6 +86,15 @@ async def upload_document(
     if wait:
         doc = await container.documents.process(tenant, doc.id, data)
         ok = doc.status == "ready"
+        await container.telemetry.record_audit(
+            tenant.id,
+            actor_type="tenant",
+            actor_label=tenant.slug,
+            action="document.upload",
+            resource=f"{department}/{doc.filename}",
+            status="ok" if ok else "failed",
+            details=f"chunks={doc.chunk_count}",
+        )
         response.status_code = status.HTTP_201_CREATED if ok else status.HTTP_422_UNPROCESSABLE_CONTENT
         return UploadResponse(
             document=DocumentOut.model_validate(doc),
@@ -192,6 +203,23 @@ async def get_document(document_id: uuid.UUID, tenant: CurrentTenant, container:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Belge bulunamadı.") from exc
 
 
+@router.get(
+    "/{document_id}/preview",
+    response_model=DocumentPreviewOut,
+    summary="Belge kaynak önizlemesi (sayfa ve parça metinleri)",
+    responses={404: {"model": ErrorResponse}, **_ERRORS},
+)
+async def preview_document(document_id: uuid.UUID, tenant: CurrentTenant, container: Container) -> DocumentPreviewOut:
+    try:
+        doc, chunks = await container.documents.get_preview(tenant, document_id)
+    except DocumentNotFoundError as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Belge bulunamadı.") from exc
+    return DocumentPreviewOut(
+        document=DocumentOut.model_validate(doc),
+        pages=[DocumentPagePreview(page=c.page, chunk_index=c.chunk_index, text=c.content) for c in chunks],
+    )
+
+
 @router.delete(
     "/{document_id}",
     dependencies=[Depends(require(Action.DOCS_DELETE))],
@@ -204,4 +232,12 @@ async def delete_document(document_id: uuid.UUID, tenant: CurrentTenant, contain
         await container.documents.delete(tenant, document_id)
     except DocumentNotFoundError as exc:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Belge bulunamadı.") from exc
+    await container.telemetry.record_audit(
+        tenant.id,
+        actor_type="tenant",
+        actor_label=tenant.slug,
+        action="document.delete",
+        resource=str(document_id),
+        status="ok",
+    )
     return Response(status_code=status.HTTP_204_NO_CONTENT)

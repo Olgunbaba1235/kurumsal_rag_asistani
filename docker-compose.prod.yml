@@ -1,0 +1,113 @@
+# Üretim Dağıtım Şablonu — Kurumsal RAG Asistanı (HTTPS Caddy + FastAPI + PG16 pgvector + Redis)
+# Kullanım:
+#   cp .env.example .env.prod   (tüm gizli değerleri doldurun; geliştirme parolası REDDEDİLİR)
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+# NOT: Veritabanı ve Redis hiçbir şekilde dış ağa (0.0.0.0) açılmaz.
+
+name: kurumsal-rag-prod
+
+services:
+  caddy:
+    image: caddy:2.9-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      RAG_DOMAIN: ${RAG_DOMAIN:?RAG_DOMAIN tanimlanmali}
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+      ui:
+        condition: service_healthy
+
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: rag
+      POSTGRES_USER: rag_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD tanimlanmali}
+      APP_DB_USER: rag_app
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?APP_DB_PASSWORD tanimlanmali}
+    volumes:
+      - pgdata_prod:/var/lib/postgresql/data
+      - ./docker/postgres/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag_admin -d rag"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+asyncpg://rag_app:${APP_DB_PASSWORD:?APP_DB_PASSWORD tanimlanmali}@db:5432/rag
+      DATABASE_MIGRATION_URL: postgresql+asyncpg://rag_admin:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD tanimlanmali}@db:5432/rag
+      REDIS_URL: redis://redis:6379/0
+      ADMIN_API_KEY: ${ADMIN_API_KEY:?ADMIN_API_KEY en az 32 karakter olmali}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-gemini}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.5-flash}
+      FAST_LLM_MODEL: ${FAST_LLM_MODEL:-gemini-3.5-flash-lite}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-gemini-embedding-001}
+      CORS_ORIGINS: ${CORS_ORIGINS:-[]}
+      ENABLE_DEMO_DATA: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:create_app --factory --host 0.0.0.0 --port 8000 --workers ${API_WORKERS:-2} --proxy-headers"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=3).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  ui:
+    build: .
+    restart: unless-stopped
+    environment:
+      RAG_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    command: >
+      streamlit run ui/pilot_app.py
+      --server.headless=true
+      --server.address=0.0.0.0
+      --server.port=8505
+      --theme.base=light
+      --theme.primaryColor=#1D4ED8
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8505/_stcore/health', timeout=3).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+volumes:
+  pgdata_prod:
+  caddy_data:
+  caddy_config:

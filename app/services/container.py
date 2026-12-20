@@ -14,6 +14,7 @@ from app.services.orchestrator_service import MultiAgentOrchestrator
 from app.services.providers import Providers, build_providers
 from app.services.rag_service import RAGService
 from app.services.retrieval_service import PgHybridRetriever
+from app.services.telemetry_service import TelemetryService
 from app.services.tenant_service import TenantService
 from app.services.text_to_sql_service import TextToSQLService
 
@@ -34,6 +35,7 @@ class ServiceContainer:
     text_to_sql: TextToSQLService
     analytics: AnalyticsService
     orchestrator: MultiAgentOrchestrator
+    telemetry: TelemetryService
 
     @classmethod
     def build(
@@ -67,6 +69,7 @@ class ServiceContainer:
             text_to_sql=text_to_sql,
             analytics=AnalyticsService(rag, text_to_sql, providers.llm),
             orchestrator=MultiAgentOrchestrator(rag, text_to_sql, providers.llm),
+            telemetry=TelemetryService(db),
         )
 
     async def close(self) -> None:

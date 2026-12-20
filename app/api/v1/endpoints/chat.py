@@ -9,6 +9,7 @@ from app.services.resilience import with_rate_limit_retry
 from app.api.deps import Container, CurrentTenant
 from app.schemas.chat import ChatQuery, ChatResponse
 from app.schemas.common import ErrorResponse
+from app.services.telemetry_service import estimate_tokens
 from app.services.tenant_service import DepartmentNotAllowedError
 
 router = APIRouter()
@@ -70,4 +71,31 @@ async def query(body: ChatQuery, tenant: CurrentTenant, container: Container) ->
             suggestion = await asyncio.wait_for(suggestion_task, container.settings.suggestion_wait_seconds)
         except asyncio.TimeoutError:  # 3.10'da TimeoutError'dan ayrı sınıf
             suggestion = None
+    prompt_toks = estimate_tokens(body.question) + sum(estimate_tokens(e.text) for e in result.evidence)
+    completion_toks = estimate_tokens(result.answer) if container.settings.llm_provider != "none" else 0
+    model_used = (
+        getattr(container.providers.llm, "last_model", None) or container.settings.llm_model
+        if container.settings.llm_provider != "none"
+        else "none"
+    )
+    await container.telemetry.record_usage(
+        tenant.id,
+        endpoint="/chat/query",
+        provider=container.settings.llm_provider,
+        model=model_used,
+        prompt_tokens=prompt_toks if container.settings.llm_provider != "none" else 0,
+        completion_tokens=completion_toks,
+        latency_ms=result.total_ms,
+        status="error" if result.error else "ok",
+    )
+    if any("gömülü talimat" in w for w in result.warnings):
+        await container.telemetry.record_audit(
+            tenant.id,
+            actor_type="tenant",
+            actor_label=tenant.slug,
+            action="security.prompt_injection_flagged",
+            resource="/chat/query",
+            status="blocked",
+            details="Belge içeriğinde gömülü talimat girişimi etkisizleştirildi.",
+        )
     return ChatResponse.from_result(result, departments, suggestion)

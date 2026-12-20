@@ -1,0 +1,18 @@
+EGE HASSAS MAKİNE VE OTOMASYON A.Ş. — TEKNİK ŞARTNAME (EHM-TS-2026-01 · SENTETİK)
+
+BÖLÜM 1: CNC İŞ MİLİ RULMANLARI TEKNİK GEREKSİNİMLERİ
+1.1 Sızdırmazlık Sınıfı: Tüm CNC iş mili rulmanları en az IP65 toz ve sıvı sızdırmazlık standardına sahip olmalıdır. IP54 veya açık tip rulmanlar soğutma sıvısı teması nedeniyle kabul edilmez.
+1.2 Çalışma Sıcaklığı: Sürekli çalışma sıcaklık aralığı -20°C ile +120°C arasında olmalıdır.
+1.3 Radyal Boşluk ve Hassasiyet: ISO P4 hassasiyet sınıfı ve C3 radyal boşluk toleransı zorunludur.
+1.4 Gürültü Sınırı: Nominal devirde maksimum akustik gürültü seviyesi 58 dB değerini aşmamalıdır.
+1.5 Sertifikasyon: Her parti sevkiyatla birlikte ISO 9001:2015 kalite belgesi, CE uygunluk beyanı ve üretici malzeme test sertifikası (EN 10204 3.1) teslim edilmelidir.
+
+BÖLÜM 2: OTOMASYON PANO VE ELEKTRİK KABİNİ ŞARTNAMESİ
+2.1 Gövde Sac Kalınlığı: Otomasyon panoları en az 2,0 mm kalınlığında DKP sacdan imal edilmelidir.
+2.2 Boya ve Kaplama: İç ve dış yüzeyler RAL 7035 renginde elektrostatik toz boya (min 70 mikron) ile kaplanmalıdır.
+2.3 Pano Koruma ve Soğutma: Pano koruma sınıfı IP65 olmalı, iç ortam sıcaklığı 40°C üzerine çıktığında devreye giren termostatlı fan filtresi bulunmalıdır.
+2.4 Topraklama: Pano kapısı ve montaj plakası en az 6 mm² sarı-yeşil bakır kablo ile ana topraklama barasına bağlanmalıdır.
+
+BÖLÜM 3: GİRİŞ KALİTE KONTROL VE KABUL TESTLERİ
+3.1 Numune Kontrolü: Kritik rulmanlarda %100 boyutsal ve görsel kontrol, standart bağlantı elemanlarında AQL 1.0 örnekleme planı uygulanır.
+3.2 Ret ve İade Süresi: Teknik şartnameye uymayan veya sertifikasız gelen partiler giriş kalite kontrol tarafından reddedilir ve tedarikçi 48 saat içinde ürünleri Çiğli AOSB deposundan kendi nakliyesiyle geri almak zorundadır.

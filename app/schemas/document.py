@@ -36,6 +36,17 @@ class DocumentList(BaseModel):
     offset: int
 
 
+class DocumentPagePreview(BaseModel):
+    page: int | None = None
+    chunk_index: int
+    text: str
+
+
+class DocumentPreviewOut(BaseModel):
+    document: DocumentOut
+    pages: list[DocumentPagePreview]
+
+
 # --------------------------------------------------------------------------- metin aktarımı
 # Ekosistem sözleşmesi (ECOSYSTEM.md): diğer servisler (ör. b2b-sales-intelligence) dosya
 # değil yapılandırılmış metin gönderir. Kimlik başına tek belge tutulur (upsert).
