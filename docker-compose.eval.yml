@@ -1,0 +1,13 @@
+# Canlı değerlendirme için geçici ayar (yerel Docker; üretimde KULLANMAYIN):
+#   docker compose -f docker-compose.yml -f docker-compose.eval.yml up -d --build
+#   python scripts/eval_live.py --api http://localhost:<API_PORT>/api/v1 --llm-label gemini-3.5-flash-lite
+# Ücretsiz Gemini katmanında gemini-3.5-flash günde yalnızca 20 istek verir; 105 soruluk set için yanıtlar da
+# flash-lite ile üretilir (sonuç ana modelin alt sınırı sayılmalı). Yalnızca SENTETİK demo belgeleri kullanın:
+# ücretsiz katmanda gönderilen içerik Google tarafından kullanılabilir.
+services:
+  api:
+    environment:
+      LLM_MODEL: gemini-3.5-flash-lite
+      FAST_LLM_MODEL: gemini-3.5-flash-lite
+      LLM_MAX_RPM: "10"
+      ALLOW_SIGNUP: "true"
