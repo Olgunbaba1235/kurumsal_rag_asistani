@@ -397,6 +397,20 @@ def finalize_response(ctx: dict[str, Any], raw_answer: str, *, min_relevance: fl
     )
 
 
+
+def finalize_grounded(ctx: dict[str, Any], raw_answer: str, *, min_relevance: float, reranker: str) -> RAGResponse:
+    """`finalize_response` + kaynak kapısı: geçerli atfı olmayan "cevaplandı" yanıtı gösterilmez.
+
+    Model kaynaksız bir yanıt ürettiyse yanıt "bilgi yok" reddine çevrilir. İlk doğrulamanın uyarıları
+    (ör. "atıf içermiyor") reddedilen yanıta taşınmaz; uyarılar yalnızca bir kez eklenir.
+    """
+    base_warnings = list(ctx["warnings"])
+    result = finalize_response(ctx, raw_answer, min_relevance=min_relevance, reranker=reranker)
+    if not (result.is_answered and not result.citations):
+        return result
+    ctx["warnings"] = [*base_warnings, "Kaynağı doğrulanamayan yanıt gösterilmedi."]
+    return finalize_response(ctx, NO_INFO_ANSWER, min_relevance=min_relevance, reranker=reranker)
+
 # =============================================================== Motor (ChromaDB arka ucu)
 class StreamingAnswer:
     """Akışlı yanıt: `for token in answer:` ile tüketilir, bitince `answer.response` dolar."""

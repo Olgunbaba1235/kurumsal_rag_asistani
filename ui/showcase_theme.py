@@ -79,7 +79,7 @@ CSS = """
 .kpi:hover { transform: translateY(-2px); border-color: rgba(124, 131, 255, 0.45); }
 .kpi .label {
   color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .06em;
-  padding-right: 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding-right: 30px; line-height: 1.25; overflow: hidden;
 }
 .kpi .value {
   color: #F8FAFC; font-size: 1.7rem; font-weight: 750; margin-top: 4px; line-height: 1.15;
@@ -94,6 +94,11 @@ CSS = """
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
 }
 .kpi .icon { position: absolute; top: 14px; right: 16px; font-size: 1.35rem; opacity: .9; }
+/* Dar ana alanda (ör. 1280 px dizüstü + açık kenar çubuğu) beş kart sığmaz ve etiketler "D…" diye kesilirdi:
+   kartlar en az 160 px kalır, sığmayınca 3 + 2 olarak alt satıra iner, uzun etiket iki satıra geçer
+   (mobilde aşağıdaki kaydırmalı şerit geçerli). */
+[data-testid="stHorizontalBlock"]:has(.kpi) { flex-wrap: wrap !important; row-gap: 1rem !important; }
+[data-testid="stHorizontalBlock"]:has(.kpi) > [data-testid="stColumn"] { flex: 1 1 160px !important; min-width: 160px !important; }
 .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle; }
 
 /* --- Kaynak (atıf) kartları --- */

@@ -50,10 +50,12 @@ Tamamlanan fazlar:
    uç nokta), `tests/test_ui_app.py` (streamlit AppTest; `/agent/query` yanıtı gerçek uç noktadan).
 
 Doğrulanmamış / bilinen açıklar:
-- **Docker Compose hiç çalıştırılmadı** (bu makinede Docker/WSL yok). `docker/postgres/initdb/01-app-role.sh`
-  hiç test edilmedi. Testler PGlite'ın PostgreSQL 18'i üzerinde; compose `pgvector/pgvector:pg16` kullanır.
-- **Gemini hiç çağrılmadı** (API anahtarı yok). Model adları (`gemini-3.5-flash`, `-flash-lite`,
-  `gemini-embedding-001`) doğrulanmadı; `MIN_RELEVANCE=0.30` eşiği yalnızca çevrimdışı reranker ile kalibre edildi.
+- Docker Compose (pg16) 2026-12-04'te kullanıcının makinesinde uçtan uca geçti (aşağıda "Docker"); testler PGlite'ın
+  PostgreSQL 18'i üzerinde.
+- Gemini canlı doğrulandı: 2026-12-04 Docker e2e ve 2026-12-05 RAGAS (12 soru; sadakat 0,95, doğruluk 0,84, bağlam 1,00,
+  red 2/2 → `eval/results/ragas_2026-12-05.json`, betik `scripts/eval_ragas.py`, ayrı ortam `requirements-eval.txt`:
+  ragas 0.2.x LangChain 0.3 hattı ister). `MIN_RELEVANCE=0.30` canlı modelle 105 soruluk sette kalibre edilmedi.
+  Ücretsiz katmanda yanıt ~37 sn; gerçek müşteri verisi ücretsiz anahtarla işlenmemeli (Google içeriği kullanabilir).
 - `app.py` = vitrin arayüzü: `src/local_engine.py` (bellek içi depo + `HybridRetriever` + `RAGEngine`; anahtar yoksa
   `OfflineSummarizer` yalnızca bağlam cümlelerini atıfla aktarır), `ui/showcase_theme.py` (CSS, HTML kartlar — tüm
   dinamik metin `html.escape`), `ui/showcase_charts.py` (Plotly; yoksa Vega-Lite yedeği). `rag_assistant` artık
@@ -196,12 +198,10 @@ Doğrulanmamış / bilinen açıklar:
 
 ## Sıradaki adım
 
-1. **Docker ile gerçek uçtan uca test:** kullanıcı `wsl --install` + Docker Desktop kurduktan sonra
-   `docker compose up -d --build` → tenant oluştur (`/api/v1/admin/tenants`) → `/health` → `/documents/upload`
-   (data/sample_docs) → `/chat/query` → `/analytics/demo-data` + `/analytics/query`. Hata çıkarsa düzelt.
-2. Gerçek `GOOGLE_API_KEY` ile `python scripts/quick_check.py` ve analitik sorgularla eşik/kalite kalibrasyonu;
-   "Bunu mu sormak istediniz?" model önerilerinin kalitesi (yanlış pozitif oranı) ve `SUGGESTION_WAIT_SECONDS`.
-   B2B arayüz (`ui/streamlit_app.py`, `/agent/query`) henüz öneri göstermiyor; `/chat/query` döndürüyor.
+1. `faz2/pilot-entegrasyon` (pilot işi 5e063bf + commit edilmemiş pilot düzeltmeleri + `faz2/ragas-eval` + belge
+   güncellemeleri) CI'da yeşil → kullanıcı onayıyla main'e. `faz3/entegrasyonlar` ayrı, birleştirilmedi.
+2. Ücretli Gemini anahtarıyla 105 soruluk İzmir setinin canlı koşusu, yanıt süresinin ücretli katmanda ölçümü,
+   "Bunu mu sormak istediniz?" öneri kalitesi. B2B arayüz (`/agent/query`) henüz öneri göstermiyor.
 3. Sonraki faz adayları: SSE akışlı sohbet · kuyruk tabanlı ingestion (Arq) ·
    kullanıcı düzeyinde departman yetkileri (SSO/OIDC).
 

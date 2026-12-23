@@ -1,8 +1,14 @@
-﻿# 📚 Kurumsal RAG Asistanı
+# 📚 Kurumsal RAG Asistanı
 
 Şirket dokümanları (PDF, DOCX, XLSX, TXT/MD) üzerinde **kaynak referanslı**, halüsinasyona karşı korumalı soru-cevap sunan, **çok kiracılı (multi-tenant) B2B SaaS** RAG platformu.
 
 **Teknolojiler:** FastAPI · PostgreSQL 16 + pgvector (HNSW) · SQLAlchemy 2 (async) · Alembic · Redis · Google Gemini (`google-genai`) · rank-bm25 · Pydantic v2 · Docker Compose · Pytest
+
+![Canlı demo: kaynak atıflı yanıt, Denetçi onayı ve güven skoru](docs/img/vitrin_sohbet.jpg)
+
+*Canlı demo: [kurumsal-rag-pro.streamlit.app](https://kurumsal-rag-pro.streamlit.app/) — anahtarsız çalışır
+(çevrimdışı özetleyici yalnızca belgedeki cümleleri atıfla aktarır); uykudaysa "Yes, get this app back up" ile
+1–2 dakikada açılır.*
 
 ---
 
@@ -21,20 +27,142 @@
 | **Kimlik ve yetki** | Kullanıcı hesapları (scrypt), davetler, oturumlar (`Bearer`), rol matrisi (owner/admin/manager/user) ve **departman kapsamı** (RLS `department_scope`, RESTRICTIVE) — arama, öneri ve önbellek kullanıcının departmanlarıyla sınırlıdır |
 | **Operasyon** | Arka planda belge işleme, atomik sürüm değiştirme, tenant başına rate limit (Redis), health check, request-id, Alembic migration'ları |
 
+## ⚡ 5 dakikada kurulum
+
+Gerekenler: **Docker Desktop** (Windows'ta WSL 2 ile) ve **Git**. Gemini anahtarı isteğe bağlıdır; anahtarsız modda
+arama ve kaynaklar çalışır, yanıt metni üretilmez.
+
+**1. Kodu indirin ve ayar dosyasını oluşturun**
+
+```powershell
+git clone https://github.com/Olgunbaba1235/kurumsal_rag_asistani.git
+cd kurumsal_rag_asistani
+Copy-Item .env.example .env        # macOS/Linux: cp .env.example .env
+```
+
+**2. `.env` içinde dört değeri doldurun** (parolalar uzun ve rastgele olmalı; varsayılan parola yoktur):
+
+| Değişken | Ne yazılır |
+|---|---|
+| `GOOGLE_API_KEY` | [AI Studio](https://aistudio.google.com/apikey) anahtarı — boş bırakırsanız `EMBEDDING_PROVIDER=hashing` ve `LLM_PROVIDER=none` yapın |
+| `POSTGRES_PASSWORD` | veritabanı sahibi parolası |
+| `APP_DB_PASSWORD` | uygulama rolü (`rag_app`) parolası |
+| `ADMIN_API_KEY` | şirket (tenant) oluşturma anahtarı |
+
+> ⚠️ **Gerçek müşteri belgesi için faturalandırması açık (ücretli) bir Google projesi kullanın.** Gemini'nin ücretsiz
+> kotasında Google, gönderilen içeriği ürünlerini geliştirmek için kullanabilir ve içerik insanlar tarafından
+> incelenebilir; faturalandırma açıkken bu yapılmaz. Güncel koşullar: [Gemini API Additional Terms](https://ai.google.dev/gemini-api/terms).
+
+**3. Başlatın** (ilk derleme birkaç dakika sürer; migration'lar otomatik çalışır)
+
+```powershell
+docker compose up -d --build
+docker compose ps                  # db, redis ve api "healthy" olmalı
+```
+
+API: **http://localhost:8000/docs** (port `.env` → `API_PORT`). PostgreSQL ve Redis dışarıya port açmaz; yerel erişim
+gerekirse `docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d` (127.0.0.1:55432 / 56379).
+
+**4. Şirket oluşturun, örnek belge yükleyin, soru sorun** (PowerShell; anahtar yalnızca bir kez gösterilir)
+
+```powershell
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$admin = (Select-String '^ADMIN_API_KEY=' .env).Line.Split('=',2)[1]
+$t = Invoke-RestMethod -Method Post http://localhost:8000/api/v1/admin/tenants -Headers @{"X-Admin-Key"=$admin} `
+     -ContentType "application/json; charset=utf-8" `
+     -Body '{"name":"Ornek Holding","slug":"ornek-holding","departments":["Genel","IK","Finans","Hukuk"]}'
+$key = $t.api_key
+curl.exe -s -X POST "http://localhost:8000/api/v1/documents/upload?wait=true" -H "X-API-Key: $key" `
+     -F "file=@data/sample_docs/IK_Izin_ve_Calisma_Yonetmeligi.md" -F "department=IK"
+$q = [Text.Encoding]::UTF8.GetBytes('{"question":"3 yıllık kıdemi olan çalışanın yıllık izni kaç gündür?"}')
+(Invoke-RestMethod -Method Post http://localhost:8000/api/v1/chat/query -Headers @{"X-API-Key"=$key} `
+     -ContentType "application/json; charset=utf-8" -Body $q).answer
+```
+
+Beklenen yanıt: *14 iş günü* (+2 gün şirket ek izni), `[IK_Izin_ve_Calisma_Yonetmeligi.md - Sayfa 2]` atfıyla.
+`departments` verilmezse varsayılanlar `Genel`, `İnsan Kaynakları`, `Finans`, `Teknik` olur. Komut satırında Türkçe
+karakter bozulmasın diye örnekte ASCII adlar (`IK`) kullanıldı; arayüz ve JSON gövdeleri Türkçe adları sorunsuz taşır.
+
+Sorun çıkarsa: `docker compose logs api --tail 50`. Sık görülenler — `.env`'de eksik parola (compose açılmaz),
+8000 portu dolu (`API_PORT=8010`), ücretsiz kotada günlük sınır (API Türkçe `429` + `Retry-After` döner).
+
+## 📈 Kalite ölçümleri
+
+İki ayrı ölçüm vardır; hangisinin neyi ölçtüğü önemlidir.
+
+**1. Canlı Gemini ile RAGAS (uçtan uca, 2026-12-05)** — Docker (PostgreSQL 16 + pgvector) üzerindeki gerçek API'ye
+12 soru soruldu (`eval/ragas_dataset.json`: İK, Finans, Hukuk örnek belgeleri; 10 cevaplanabilir + 2 belgede olmayan).
+Yanıt modeli `gemini-3.5-flash`, embedding `gemini-embedding-001`; hakem `gemini-3.5-flash-lite` (RAGAS 0.2.15).
+
+| Metrik | Sonuç | Anlamı |
+|---|---:|---|
+| Sadakat (faithfulness) | **0,95** | Yanıttaki iddiaların getirilen belge parçalarıyla desteklenme oranı |
+| Doğruluk (factual correctness, F1) | **0,84** | Yanıtın elle yazılmış referans cevapla örtüşmesi |
+| Bağlam kapsaması (context recall) | **1,00** | Referans cevabın getirilen parçalarda bulunması |
+| Belgede olmayan soruda doğru red | **2/2** | *"Yüklenen kurumsal dokümanlarda bu bilgi yer almamaktadır."* |
+| Ortalama yanıt süresi | 36,9 sn | Ücretsiz katman temposuyla (`LLM_MAX_RPM=8`); ücretli katmanda ayrıca ölçülmeli |
+
+Notlar: 10 yanıtın hepsi doğru ve atıflıydı. Doğruluk F1'i, referansta olmayan **doğru** ek bilgiyi de cezalandırır
+(ör. fesih sorusunda 60 günlük bildirime ek olarak 15 günlük ihlal feshi eklenmesi → 0,50). Set küçüktür; skorlar
+yön göstericidir, istatistiksel garanti değildir. Ham sonuçlar: `eval/results/ragas_2026-12-05.json`.
+Yeniden çalıştırma (ayrı ortamda): `pip install -r requirements-eval.txt` → `python scripts/eval_ragas.py --api http://localhost:8000/api/v1`
+(`--dry-run` çağrı bütçesini yazdırır; `--answers` önceki cevapları yeniden puanlar).
+
+**2. Çevrimdışı arama ve güvenlik seti (105 soru)** — `eval/izmir_eval_dataset.json` (kurgusal İzmir sanayi şirketi,
+6 belge: DOCX, 3 sekmeli XLSX, TXT, MD). Gemini **kullanılmaz** (HashingEmbedder + BM25Plus + RRF + sözcüksel
+reranker + çevrimdışı özetleyici); belge işleme, arama, atıf, red ve prompt-injection savunmasını ölçer.
+
+| Metrik | Sonuç |
+|---|---:|
+| Recall@5 / MRR (90 cevaplanabilir soru) | 1,00 / 1,00 |
+| Kaynak atıf doğruluğu | 1,00 |
+| Belgede olmayan soruda red (10 soru) | 10/10 |
+| Prompt-injection tespit ve red (5 saldırı) | 5/5 |
+| Arama gecikmesi (bellek içi) | p50 8,8 ms · p95 16,5 ms |
+
+Ham sonuçlar: `eval/izmir_eval_results.json` · yeniden üretim: `python scripts/run_rag_eval.py` · ayrıntı: `RAG_EVALUATION.md`.
+
 ## 🏗️ Mimari
 
+```mermaid
+flowchart LR
+    subgraph Istemci["İstemciler"]
+        UI["Pilot arayüz<br/>ui/pilot_app.py"]
+        B2B["B2B arayüz<br/>ui/streamlit_app.py"]
+        EXT["AjanFlow · b2b-sales<br/>WhatsApp webhook"]
+    end
+    subgraph API["FastAPI — app/"]
+        AUTH["Kimlik<br/>X-API-Key · Bearer<br/>rol + departman"]
+        CHAT["/chat/query"]
+        AGENT["/agent/query<br/>Multi-Agent orkestratör"]
+        DOCS["/documents<br/>yükleme · ingest · önizleme"]
+        SQL["Text-to-SQL<br/>SQLGuard → rag_readonly"]
+        TEL["Denetim + kullanım<br/>kayıtları"]
+    end
+    subgraph Core["RAG çekirdeği — src/"]
+        LOAD["Belge işleme<br/>PDF · DOCX · XLSX · TXT/MD"]
+        RET["Hibrit arama<br/>pgvector + BM25Plus → RRF → rerank"]
+        GEN["Katı bağlam + atıf doğrulama<br/>güvenlik süzgeci · güven skoru"]
+    end
+    PG[("PostgreSQL 16 + pgvector<br/>FORCE RLS · department_scope")]
+    RD[("Redis 7<br/>istek sınırı")]
+    GM["Google Gemini<br/>flash · flash-lite · embedding"]
+
+    UI & B2B & EXT --> AUTH
+    AUTH --> CHAT & AGENT & DOCS
+    AGENT --> CHAT & SQL
+    DOCS --> LOAD --> PG
+    CHAT --> RET --> GEN
+    RET --> PG
+    SQL --> PG
+    CHAT & AGENT & DOCS --> TEL --> PG
+    AUTH --> RD
+    GEN & RET & LOAD -.-> GM
 ```
-                    ┌────────────────────────────── FastAPI (app/) ──────────────────────────────┐
-  X-API-Key ──────▶ │ api/v1  ─ health · documents · chat · admin   (deps: auth → TenantContext)  │
-                    │ services ─ DocumentService · PgHybridRetriever · RAGService · TenantService  │
-                    │ core     ─ config · db (tenant oturumları, RLS bağlamı) · redis · security    │
-                    └───────────────┬───────────────────────────────┬───────────────────────────┘
-                                    │ ortak RAG çekirdeği (src/)    │
-            document_loader · text_utils · hybrid_retriever (BM25, RRF, reranker) · rag_engine
-            (rewrite_query, katı talimat, atıf doğrulama, güven skoru) · embeddings · llm
-                                    │                               │
-                     PostgreSQL 16 + pgvector (RLS)            Redis 7 (rate limit)
-```
+
+Bir soru şu yoldan geçer: kimlik → tenant + departman bağlamı (her transaction'da RLS ayarı) → sorgu yeniden yazma →
+vektör + BM25 araması → RRF füzyonu → yeniden sıralama → alaka kapısı (eşik altında model çağrılmaz) → katı bağlamlı
+yanıt → uydurma atıfların ayıklanması → atıfsız yanıt gösterilmez.
 
 ```
 app/
@@ -66,10 +194,10 @@ tests/                      # API testleri gerçek PostgreSQL (PGlite) üzerinde
 
 Testler bu katmanları ayrı ayrı doğrular — RLS testleri **uygulama filtresi olmadan ham SQL** çalıştırır.
 
-## 🚀 Çalıştırma (Docker — tek komut)
+## 🚀 Çalıştırma — ayrıntılar (bash)
 
 ```bash
-cp .env.example .env          # GOOGLE_API_KEY ve ADMIN_API_KEY değerlerini girin
+cp .env.example .env          # GOOGLE_API_KEY, ADMIN_API_KEY, POSTGRES_PASSWORD, APP_DB_PASSWORD
 docker compose up -d --build  # postgres(pgvector) + redis + api; migration otomatik
 ```
 
@@ -219,4 +347,5 @@ adresi dosyanın başındaki `CONFIG` bloğundan ayarlanır. Pazarlama metinleri
 - Kuyruk tabanlı ingestion (Arq/Celery) ve çoklu worker ölçekleme
 - Kullanıcı düzeyinde departman yetkileri (SSO/OIDC)
 - Büyük korpuslar için BM25 yerine PostgreSQL tam metin araması / ParadeDB
-- RAGAS ile otomatik kalite değerlendirmesi
+- Taranmış PDF'ler için OCR
+- Yanıt başına kullanıcı geri bildirimi (👍/👎) ile pilot kalite takibi

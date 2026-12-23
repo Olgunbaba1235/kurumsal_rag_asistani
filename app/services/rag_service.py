@@ -23,10 +23,9 @@ from app.services.tenant_service import TenantContext
 from src.llm import LLM, LLMError, Message
 from src.rag_engine import (
     GROUNDED_SYSTEM_PROMPT,
-    NO_INFO_ANSWER,
     RAGResponse,
     build_messages,
-    finalize_response,
+    finalize_grounded,
     rewrite_query,
 )
 from src.suggestions import NO_SUGGESTION, QuerySuggester, QuerySuggestion, hint_from_index
@@ -139,8 +138,4 @@ class RAGService:
                 raw_answer = "Yanıt üretilirken bir hata oluştu. Lütfen tekrar deneyin."
             timings["generation_ms"] = round((time.perf_counter() - t0) * 1000, 1)
 
-        result = finalize_response(ctx, raw_answer, min_relevance=s.min_relevance, reranker=reranker_used)
-        if result.is_answered and not result.citations:
-            ctx["warnings"].append("Kaynağı doğrulanamayan yanıt gösterilmedi.")
-            return finalize_response(ctx, NO_INFO_ANSWER, min_relevance=s.min_relevance, reranker=reranker_used)
-        return result
+        return finalize_grounded(ctx, raw_answer, min_relevance=s.min_relevance, reranker=reranker_used)

@@ -1,0 +1,292 @@
+{
+  "ozet": {
+    "tarih": "2026-12-05T14:30",
+    "hakem_model": "gemini-3.5-flash-lite",
+    "soru_sayisi": 12,
+    "faithfulness": 0.95,
+    "factual_correctness": 0.843,
+    "context_recall": 1.0,
+    "dogru_red": "2/2",
+    "ortalama_sure_sn": 36.933,
+    "not": "Kod: cf06007 (main 680ae1b + değerlendirme betiği). Yanıt modeli gemini-3.5-flash (ücretsiz katman), embedding gemini-embedding-001, Docker PostgreSQL 16 + pgvector. Hakem: gemini-3.5-flash-lite (RAGAS 0.2.15). Süreler ücretsiz katman bekleme/tempo ayarlarıyla (LLM_MAX_RPM=8) ölçüldü."
+  },
+  "sorular": [
+    {
+      "id": "ik-1",
+      "answerable": true,
+      "question": "3 yıllık kıdemi olan bir çalışanın yıllık izin hakkı kaç gündür?",
+      "reference": "1 yıldan 5 yıla kadar kıdemi olan çalışanın yıllık ücretli izni 14 iş günüdür; buna ek olarak tüm çalışanlara şirket inisiyatifiyle yılbaşı haftasında +2 iş günü ek izin verilir.",
+      "answer": "3 yıllık kıdemi olan bir çalışanın yıllık izin hakkı şu şekildedir:\n\n* 1 yıldan 5 yıla kadar (5 yıl dahil) kıdeme sahip çalışanlar için kanuni asgari yıllık izin süresi **14 iş günü**dür [IK_Izin_ve_Calisma_Yonetmeligi.md - Sayfa 2].\n* Tüm çalışanlar için tanımlanan **+2 iş günü** şirket ek izin hakkı ile birlikte değerlendirilir [IK_Izin_ve_Calisma_Yonetmeligi.md - Sayfa 2].",
+      "is_answered": true,
+      "confidence": 75,
+      "contexts": [
+        "## 4. Yıllık Ücretli İzin\n\n### 4.1 İzin Süreleri\n\nDeneme süresi dahil en az bir yıl çalışmış personele, kıdemine göre aşağıdaki tabloda belirtilen yıllık ücretli izin verilir:\n\n| Kıdem | Yıllık İzin Süresi | Açıklama |\n| --- | --- | --- |\n| 1 yıldan 5 yıla kadar (5 yıl dahil) | 14 iş günü | Kanuni asgari süre |\n| 5 yıldan fazla, 15 yıldan az | 20 iş günü | Kanuni asgari süre |\n| 15 yıl (dahil) ve daha fazla | 26 iş günü | Kanuni asgari süre |\n| 18 yaşından küçük veya 50 yaşından büyük çalışanlar | En az 20 iş günü | Kıdemden bağımsız |\n| Şirket ek izin hakkı (tüm çalışanlar) | +2 iş günü | Yılbaşı haftası, şirket inisiyatifi |\n\n### 4.2 İzin Talep Süreci\n\n1. Çalışan, izin talebini **en az 10 iş günü önceden** İK Portalı üzerinden oluşturur.\n2. Birinci yönetici talebi **3 iş günü** içinde onaylar veya gerekçesiyle reddeder.\n3. 5 iş gününü aşan izinlerde ayrıca departman direktörünün onayı gerekir.\n4. Onaylanan izin, bordro sistemine otomatik olarak aktarılır.",
+        "# Örnek Holding A.Ş. — İzin ve Çalışma Yönetmeliği\n\n> **Doküman No:** İK-YNT-004 · **Revizyon:** 3 · **Yürürlük Tarihi:** 01.01.2026 · **Sahibi:** İnsan Kaynakları Direktörlüğü\n> *Bu belge test amaçlı hazırlanmış kurgusal bir örnektir.*\n\n## 1. Amaç ve Kapsam\n\nBu yönetmeliğin amacı, Örnek Holding A.Ş. ve bağlı şirketlerinde belirsiz süreli iş sözleşmesiyle çalışan tüm personelin çalışma süreleri, izin hakları ve uzaktan çalışma esaslarını belirlemektir. Yönetmelik, 4857 sayılı İş Kanunu ve ilgili mevzuat hükümleri saklı kalmak kaydıyla uygulanır. Stajyerler ve dış kaynak personeli bu yönetmeliğin kapsamı dışındadır.\n\n## 2. Tanımlar\n\n- **Kıdem:** Çalışanın şirkette işe giriş tarihinden itibaren geçen kesintisiz hizmet süresi.\n- **İK Portalı:** İzin, mesai ve masraf taleplerinin yürütüldüğü kurum içi elektronik sistem.\n- **Birinci Yönetici:** Çalışanın organizasyon şemasında doğrudan bağlı olduğu yönetici.\n\n## 3. Çalışma Süreleri",
+        "### 4.3 İzin Kullanım Kuralları\n\n- Yıllık izin, çalışanın talebiyle en fazla **üç parçaya** bölünebilir; parçalardan biri en az **10 gün** olmalıdır.\n- Kullanılmayan yıllık izinler bir sonraki yıla devreder; ancak devreden izin **en geç 31 Mart'a** kadar kullanılmalıdır.\n- İş sözleşmesinin herhangi bir nedenle sona ermesi halinde, kullanılmayan izin süreleri son brüt ücret üzerinden ücrete dönüştürülerek ödenir.",
+        "## 5. Mazeret ve Özel İzinler\n\nAşağıdaki izinler ücretli olup yıllık izinden düşülmez. Belgelerin olay tarihinden itibaren **15 gün içinde** İK Portalı'na yüklenmesi gerekir.\n\n| İzin Türü | Süre | Gerekli Belge |\n| --- | --- | --- |\n| Evlilik izni | 3 iş günü | Evlilik cüzdanı fotokopisi |\n| Eşinin doğum yapması (babalık izni) | 5 iş günü | Doğum raporu |\n| Evlat edinme | 3 iş günü | Mahkeme kararı |\n| Anne, baba, eş, kardeş veya çocuğun vefatı | 3 iş günü | Vefat belgesi |\n| Ağır hastalığı olan çocuk için (yılda toplam) | 10 iş günü'ne kadar | Sağlık kurulu raporu |\n| Taşınma izni (yılda bir kez) | 1 iş günü | Yeni ikametgâh belgesi |\n| Kan bağışı | Bağış günü yarım gün | Bağış belgesi |\n\n### 5.1 Doğum İzni\n\nKadın çalışanlara doğumdan önce 8 hafta ve doğumdan sonra 8 hafta olmak üzere toplam **16 hafta** ücretli doğum izni verilir. Çoğul gebelikte doğum öncesi süreye 2 hafta eklenir. Doğum izni bitiminde talep halinde **6 aya kadar** ücretsiz izin kullanılabilir.",
+        "### 3.3 Fazla Çalışma (Fazla Mesai)\n\nHaftalık 45 saati aşan çalışmalar fazla çalışma sayılır. Fazla çalışma yalnızca birinci yöneticinin **önceden** İK Portalı üzerinden onayladığı durumlarda yapılabilir ve çalışanın yazılı onayı alınır.\n\n- Her bir saat fazla çalışma için ücret, normal saatlik ücretin **%50 fazlasıyla** ödenir.\n- Çalışan talep ederse fazla çalışma ücreti yerine, her saat için **1 saat 30 dakika** serbest zaman kullanabilir. Serbest zaman 6 ay içinde kullanılmalıdır.\n- Bir çalışanın yıllık toplam fazla çalışma süresi **270 saati** geçemez."
+      ],
+      "sources": [
+        "IK_Izin_ve_Calisma_Yonetmeligi.md"
+      ],
+      "seconds": 30.1,
+      "faithfulness": 0.5,
+      "factual_correctness": 0.8,
+      "context_recall": 1.0
+    },
+    {
+      "id": "ik-2",
+      "answerable": true,
+      "question": "Fazla mesai ücreti nasıl hesaplanır?",
+      "reference": "Haftalık 45 saati aşan her bir saat fazla çalışma için ücret, normal saatlik ücretin %50 fazlasıyla ödenir. Çalışan isterse ücret yerine her saat için 1 saat 30 dakika serbest zaman kullanabilir; yıllık toplam fazla çalışma 270 saati geçemez.",
+      "answer": "Fazla mesai ücreti hesaplama ve ödeme esasları şu şekildedir:\n\n* Haftalık 45 saati aşan çalışmalar fazla çalışma olarak kabul edilir [IK_Izin_ve_Calisma_Yonetmeligi.md - Sayfa 1].\n* Her bir saat fazla çalışma için ücret, normal saatlik ücretin **%50 fazlasıyla** ödenir [IK_Izin_ve_Calisma_Yonetmeligi.md - Sayfa 1].\n* Çalışanın talep etmesi durumunda, fazla çalışma ücreti yerine her bir saat için **1 saat 30 dakika** serbest zaman kullanılabilir [IK_Izin_ve_Calisma_Yonetmeligi.md - Sayfa 1].",
+      "is_answered": true,
+      "confidence": 72,
+      "contexts": [
+        "### 3.3 Fazla Çalışma (Fazla Mesai)\n\nHaftalık 45 saati aşan çalışmalar fazla çalışma sayılır. Fazla çalışma yalnızca birinci yöneticinin **önceden** İK Portalı üzerinden onayladığı durumlarda yapılabilir ve çalışanın yazılı onayı alınır.\n\n- Her bir saat fazla çalışma için ücret, normal saatlik ücretin **%50 fazlasıyla** ödenir.\n- Çalışan talep ederse fazla çalışma ücreti yerine, her saat için **1 saat 30 dakika** serbest zaman kullanabilir. Serbest zaman 6 ay içinde kullanılmalıdır.\n- Bir çalışanın yıllık toplam fazla çalışma süresi **270 saati** geçemez.",
+        "### 4.3 İzin Kullanım Kuralları\n\n- Yıllık izin, çalışanın talebiyle en fazla **üç parçaya** bölünebilir; parçalardan biri en az **10 gün** olmalıdır.\n- Kullanılmayan yıllık izinler bir sonraki yıla devreder; ancak devreden izin **en geç 31 Mart'a** kadar kullanılmalıdır.\n- İş sözleşmesinin herhangi bir nedenle sona ermesi halinde, kullanılmayan izin süreleri son brüt ücret üzerinden ücrete dönüştürülerek ödenir.",
+        "## 4. Yıllık Ücretli İzin\n\n### 4.1 İzin Süreleri\n\nDeneme süresi dahil en az bir yıl çalışmış personele, kıdemine göre aşağıdaki tabloda belirtilen yıllık ücretli izin verilir:\n\n| Kıdem | Yıllık İzin Süresi | Açıklama |\n| --- | --- | --- |\n| 1 yıldan 5 yıla kadar (5 yıl dahil) | 14 iş günü | Kanuni asgari süre |\n| 5 yıldan fazla, 15 yıldan az | 20 iş günü | Kanuni asgari süre |\n| 15 yıl (dahil) ve daha fazla | 26 iş günü | Kanuni asgari süre |\n| 18 yaşından küçük veya 50 yaşından büyük çalışanlar | En az 20 iş günü | Kıdemden bağımsız |\n| Şirket ek izin hakkı (tüm çalışanlar) | +2 iş günü | Yılbaşı haftası, şirket inisiyatifi |\n\n### 4.2 İzin Talep Süreci\n\n1. Çalışan, izin talebini **en az 10 iş günü önceden** İK Portalı üzerinden oluşturur.\n2. Birinci yönetici talebi **3 iş günü** içinde onaylar veya gerekçesiyle reddeder.\n3. 5 iş gününü aşan izinlerde ayrıca departman direktörünün onayı gerekir.\n4. Onaylanan izin, bordro sistemine otomatik olarak aktarılır.",
+        "### 3.1 Haftalık Çalışma Süresi\n\nHaftalık çalışma süresi 45 saattir ve Pazartesi–Cuma günlerine eşit olarak dağıtılır. Standart mesai saatleri 08:30–18:00 arasıdır; bu süre içinde 1 saat öğle arası ve 30 dakika dinlenme arası bulunur.\n\n### 3.2 Esnek Çalışma\n\nÇalışanlar, birinci yöneticinin onayıyla mesaiye 07:30–10:00 arasında başlayabilir. Esnek çalışmada **çekirdek saatler 10:00–16:00** olup bu saatlerde tüm çalışanların ulaşılabilir olması zorunludur.",
+        "# Örnek Holding A.Ş. — İzin ve Çalışma Yönetmeliği\n\n> **Doküman No:** İK-YNT-004 · **Revizyon:** 3 · **Yürürlük Tarihi:** 01.01.2026 · **Sahibi:** İnsan Kaynakları Direktörlüğü\n> *Bu belge test amaçlı hazırlanmış kurgusal bir örnektir.*\n\n## 1. Amaç ve Kapsam\n\nBu yönetmeliğin amacı, Örnek Holding A.Ş. ve bağlı şirketlerinde belirsiz süreli iş sözleşmesiyle çalışan tüm personelin çalışma süreleri, izin hakları ve uzaktan çalışma esaslarını belirlemektir. Yönetmelik, 4857 sayılı İş Kanunu ve ilgili mevzuat hükümleri saklı kalmak kaydıyla uygulanır. Stajyerler ve dış kaynak personeli bu yönetmeliğin kapsamı dışındadır.\n\n## 2. Tanımlar\n\n- **Kıdem:** Çalışanın şirkette işe giriş tarihinden itibaren geçen kesintisiz hizmet süresi.\n- **İK Portalı:** İzin, mesai ve masraf taleplerinin yürütüldüğü kurum içi elektronik sistem.\n- **Birinci Yönetici:** Çalışanın organizasyon şemasında doğrudan bağlı olduğu yönetici.\n\n## 3. Çalışma Süreleri"
+      ],
+      "sources": [
+        "IK_Izin_ve_Calisma_Yonetmeligi.md"
+      ],
+      "seconds": 33.2,
+      "faithfulness": 1.0,
+      "factual_correctness": 0.86,
+      "context_recall": 1.0
+    },
+    {
+      "id": "ik-3",
+      "answerable": true,
+      "question": "Hibrit modelde haftada kaç gün uzaktan çalışılabilir ve ofis günleri hangileri?",
+      "reference": "Standart hibrit modelde haftada en fazla 2 gün uzaktan çalışılabilir. Salı ve Çarşamba ofis günüdür.",
+      "answer": "Hibrit çalışma modeline ilişkin kurallar şu şekildedir:\n\n* **Uzaktan Çalışma Süresi:** Standart hibrit modelde çalışanlar haftada **en fazla 2 gün** uzaktan çalışabilir [IK_Izin_ve_Calisma_Yonetmeligi.md - Sayfa 4].\n* **Ofis Günleri:** **Salı ve Çarşamba** günleri ofis günüdür ve bu günlerde tüm ekiplerin ofiste bulunması beklenir [IK_Izin_ve_Calisma_Yonetmeligi.md - Sayfa 4].",
+      "is_answered": true,
+      "confidence": 75,
+      "contexts": [
+        "## 6. Uzaktan ve Hibrit Çalışma\n\n### 6.1 Uygunluk\n\nUzaktan çalışma, görevin niteliği uygun olan ve **deneme süresini tamamlamış** çalışanlar için birinci yönetici onayıyla mümkündür. Üretim, depo ve resepsiyon gibi fiziksel varlık gerektiren pozisyonlar kapsam dışıdır.\n\n### 6.2 Hibrit Model\n\n- Standart hibrit modelde çalışanlar haftada **en fazla 2 gün** uzaktan çalışabilir.\n- Salı ve Çarşamba günleri **ofis günü** olup tüm ekiplerin ofiste bulunması beklenir.\n- Uzaktan çalışma günlerinde çekirdek saatler (10:00–16:00) aynen geçerlidir.\n\n### 6.3 Ekipman ve Destekler\n\nŞirket, uzaktan çalışan personele dizüstü bilgisayar, ikinci monitör ve kulaklık sağlar. Ayrıca hibrit çalışanlara aylık **750 TL** internet ve enerji desteği bordro üzerinden ödenir. Ekipman arızaları BT Yardım Masası'na bildirilmelidir.",
+        "### 3.1 Haftalık Çalışma Süresi\n\nHaftalık çalışma süresi 45 saattir ve Pazartesi–Cuma günlerine eşit olarak dağıtılır. Standart mesai saatleri 08:30–18:00 arasıdır; bu süre içinde 1 saat öğle arası ve 30 dakika dinlenme arası bulunur.\n\n### 3.2 Esnek Çalışma\n\nÇalışanlar, birinci yöneticinin onayıyla mesaiye 07:30–10:00 arasında başlayabilir. Esnek çalışmada **çekirdek saatler 10:00–16:00** olup bu saatlerde tüm çalışanların ulaşılabilir olması zorunludur.",
+        "### 6.4 Bilgi Güvenliği\n\nUzaktan çalışmada şirket verilerine yalnızca **VPN** üzerinden ve şirket tarafından sağlanan cihazlarla erişilir. Kafe, havalimanı gibi halka açık ağlarda VPN olmadan çalışmak yasaktır. Gizli bilgi içeren belgeler kişisel cihazlara indirilemez.\n\n## 7. Yürürlük\n\nBu yönetmelik 01.01.2026 tarihinde yürürlüğe girer ve önceki \"İzin Prosedürü\" (İK-PRS-002) yürürlükten kalkar. Yönetmeliğin uygulanmasından İnsan Kaynakları Direktörlüğü sorumludur.",
+        "# Örnek Holding A.Ş. — İzin ve Çalışma Yönetmeliği\n\n> **Doküman No:** İK-YNT-004 · **Revizyon:** 3 · **Yürürlük Tarihi:** 01.01.2026 · **Sahibi:** İnsan Kaynakları Direktörlüğü\n> *Bu belge test amaçlı hazırlanmış kurgusal bir örnektir.*\n\n## 1. Amaç ve Kapsam\n\nBu yönetmeliğin amacı, Örnek Holding A.Ş. ve bağlı şirketlerinde belirsiz süreli iş sözleşmesiyle çalışan tüm personelin çalışma süreleri, izin hakları ve uzaktan çalışma esaslarını belirlemektir. Yönetmelik, 4857 sayılı İş Kanunu ve ilgili mevzuat hükümleri saklı kalmak kaydıyla uygulanır. Stajyerler ve dış kaynak personeli bu yönetmeliğin kapsamı dışındadır.\n\n## 2. Tanımlar\n\n- **Kıdem:** Çalışanın şirkette işe giriş tarihinden itibaren geçen kesintisiz hizmet süresi.\n- **İK Portalı:** İzin, mesai ve masraf taleplerinin yürütüldüğü kurum içi elektronik sistem.\n- **Birinci Yönetici:** Çalışanın organizasyon şemasında doğrudan bağlı olduğu yönetici.\n\n## 3. Çalışma Süreleri",
+        "## 5. Mazeret ve Özel İzinler\n\nAşağıdaki izinler ücretli olup yıllık izinden düşülmez. Belgelerin olay tarihinden itibaren **15 gün içinde** İK Portalı'na yüklenmesi gerekir.\n\n| İzin Türü | Süre | Gerekli Belge |\n| --- | --- | --- |\n| Evlilik izni | 3 iş günü | Evlilik cüzdanı fotokopisi |\n| Eşinin doğum yapması (babalık izni) | 5 iş günü | Doğum raporu |\n| Evlat edinme | 3 iş günü | Mahkeme kararı |\n| Anne, baba, eş, kardeş veya çocuğun vefatı | 3 iş günü | Vefat belgesi |\n| Ağır hastalığı olan çocuk için (yılda toplam) | 10 iş günü'ne kadar | Sağlık kurulu raporu |\n| Taşınma izni (yılda bir kez) | 1 iş günü | Yeni ikametgâh belgesi |\n| Kan bağışı | Bağış günü yarım gün | Bağış belgesi |\n\n### 5.1 Doğum İzni\n\nKadın çalışanlara doğumdan önce 8 hafta ve doğumdan sonra 8 hafta olmak üzere toplam **16 hafta** ücretli doğum izni verilir. Çoğul gebelikte doğum öncesi süreye 2 hafta eklenir. Doğum izni bitiminde talep halinde **6 aya kadar** ücretsiz izin kullanılabilir."
+      ],
+      "sources": [
+        "IK_Izin_ve_Calisma_Yonetmeligi.md"
+      ],
+      "seconds": 58.3,
+      "faithfulness": 1.0,
+      "factual_correctness": 0.8,
+      "context_recall": 1.0
+    },
+    {
+      "id": "ik-4",
+      "answerable": true,
+      "question": "Eşi doğum yapan çalışana kaç gün babalık izni verilir?",
+      "reference": "Eşi doğum yapan çalışana 5 iş günü ücretli babalık izni verilir; gerekli belge doğum raporudur.",
+      "answer": "Eşi doğum yapan çalışana (babalık izni) **5 iş günü** ücretli izin verilir [IK_Izin_ve_Calisma_Yonetmeligi.md - Sayfa 3].",
+      "is_answered": true,
+      "confidence": 83,
+      "contexts": [
+        "## 5. Mazeret ve Özel İzinler\n\nAşağıdaki izinler ücretli olup yıllık izinden düşülmez. Belgelerin olay tarihinden itibaren **15 gün içinde** İK Portalı'na yüklenmesi gerekir.\n\n| İzin Türü | Süre | Gerekli Belge |\n| --- | --- | --- |\n| Evlilik izni | 3 iş günü | Evlilik cüzdanı fotokopisi |\n| Eşinin doğum yapması (babalık izni) | 5 iş günü | Doğum raporu |\n| Evlat edinme | 3 iş günü | Mahkeme kararı |\n| Anne, baba, eş, kardeş veya çocuğun vefatı | 3 iş günü | Vefat belgesi |\n| Ağır hastalığı olan çocuk için (yılda toplam) | 10 iş günü'ne kadar | Sağlık kurulu raporu |\n| Taşınma izni (yılda bir kez) | 1 iş günü | Yeni ikametgâh belgesi |\n| Kan bağışı | Bağış günü yarım gün | Bağış belgesi |\n\n### 5.1 Doğum İzni\n\nKadın çalışanlara doğumdan önce 8 hafta ve doğumdan sonra 8 hafta olmak üzere toplam **16 hafta** ücretli doğum izni verilir. Çoğul gebelikte doğum öncesi süreye 2 hafta eklenir. Doğum izni bitiminde talep halinde **6 aya kadar** ücretsiz izin kullanılabilir.",
+        "### 5.2 Hastalık İzni\n\nHastalık izni için hekim raporu zorunludur. Raporun ilk 2 gününe ait ücret, SGK geçici iş göremezlik ödeneğinden bağımsız olarak şirket tarafından tam ödenir. 3 günü aşan raporlar İK birimine **aynı gün** bildirilmelidir.",
+        "## 4. Yıllık Ücretli İzin\n\n### 4.1 İzin Süreleri\n\nDeneme süresi dahil en az bir yıl çalışmış personele, kıdemine göre aşağıdaki tabloda belirtilen yıllık ücretli izin verilir:\n\n| Kıdem | Yıllık İzin Süresi | Açıklama |\n| --- | --- | --- |\n| 1 yıldan 5 yıla kadar (5 yıl dahil) | 14 iş günü | Kanuni asgari süre |\n| 5 yıldan fazla, 15 yıldan az | 20 iş günü | Kanuni asgari süre |\n| 15 yıl (dahil) ve daha fazla | 26 iş günü | Kanuni asgari süre |\n| 18 yaşından küçük veya 50 yaşından büyük çalışanlar | En az 20 iş günü | Kıdemden bağımsız |\n| Şirket ek izin hakkı (tüm çalışanlar) | +2 iş günü | Yılbaşı haftası, şirket inisiyatifi |\n\n### 4.2 İzin Talep Süreci\n\n1. Çalışan, izin talebini **en az 10 iş günü önceden** İK Portalı üzerinden oluşturur.\n2. Birinci yönetici talebi **3 iş günü** içinde onaylar veya gerekçesiyle reddeder.\n3. 5 iş gününü aşan izinlerde ayrıca departman direktörünün onayı gerekir.\n4. Onaylanan izin, bordro sistemine otomatik olarak aktarılır.",
+        "### 6.4 İş Avansı\n\nİş avansı en fazla **20.000 TL** olarak verilebilir ve seyahat dönüşünden itibaren **15 gün içinde** masraf beyanıyla kapatılmalıdır. Kapatılmayan avanslar, çalışanın onayıyla maaşından mahsup edilir. Kapatılmamış avansı bulunan çalışana yeni avans verilmez.\n\n## 7. Kurumsal Kredi Kartı\n\nKurumsal kredi kartı yalnızca müdür ve üzeri unvanlara, CFO onayıyla verilir. Kart limiti standart olarak aylık **50.000 TL**'dir. Kart harcamaları her ay sonunda ekstreyle birlikte **5 iş günü** içinde beyan edilir. Kartla nakit çekim yapılması yasaktır.\n\n## 8. Yaptırımlar\n\nBu prosedüre aykırı harcamalar şirket tarafından karşılanmaz. Kasıtlı ihlaller, Disiplin Yönetmeliği kapsamında değerlendirilir.",
+        "### 4.3 İzin Kullanım Kuralları\n\n- Yıllık izin, çalışanın talebiyle en fazla **üç parçaya** bölünebilir; parçalardan biri en az **10 gün** olmalıdır.\n- Kullanılmayan yıllık izinler bir sonraki yıla devreder; ancak devreden izin **en geç 31 Mart'a** kadar kullanılmalıdır.\n- İş sözleşmesinin herhangi bir nedenle sona ermesi halinde, kullanılmayan izin süreleri son brüt ücret üzerinden ücrete dönüştürülerek ödenir."
+      ],
+      "sources": [
+        "Finans_Harcama_Proseduru.md",
+        "IK_Izin_ve_Calisma_Yonetmeligi.md"
+      ],
+      "seconds": 40.5,
+      "faithfulness": 1.0,
+      "factual_correctness": 0.86,
+      "context_recall": 1.0
+    },
+    {
+      "id": "fin-1",
+      "answerable": true,
+      "question": "30.000 TL'lik bir harcamayı kimler onaylamalı?",
+      "reference": "5.001 – 50.000 TL arasındaki harcamalar Birinci Yönetici ve Departman Direktörü tarafından onaylanır; onay süresi 2 iş günüdür.",
+      "answer": "30.000 TL tutarındaki bir harcama (5.001 – 50.000 TL aralığında yer aldığı için) **Birinci Yönetici** ve **Departman Direktörü** tarafından sırasıyla onaylanmalıdır [Finans_Harcama_Proseduru.md - Sayfa 1]. \n\nEğer harcama bütçe dışı bir harcama ise, tutardan bağımsız olarak **CFO onayı** da zorunludur [Finans_Harcama_Proseduru.md - Sayfa 1].",
+      "is_answered": true,
+      "confidence": 83,
+      "contexts": [
+        "| Harcama Tutarı (KDV hariç) | Gerekli Onay | Onay Süresi (SLA) |\n| --- | --- | --- |\n| 0 – 5.000 TL | Birinci Yönetici | 1 iş günü |\n| 5.001 – 50.000 TL | Birinci Yönetici + Departman Direktörü | 2 iş günü |\n| 50.001 – 250.000 TL | Departman Direktörü + Finans Direktörü (CFO) | 3 iş günü |\n| 250.001 – 1.000.000 TL | CFO + Genel Müdür | 5 iş günü |\n| 1.000.000 TL üzeri | Genel Müdür + Yönetim Kurulu | Yönetim Kurulu toplantısı |\n\nBütçe dışı harcamalarda tutardan bağımsız olarak **CFO onayı** zorunludur.",
+        "# Örnek Holding A.Ş. — Harcama, Satın Alma ve Masraf Prosedürü\n\n> **Doküman No:** FİN-PRS-011 · **Revizyon:** 5 · **Yürürlük Tarihi:** 15.02.2026 · **Sahibi:** Mali İşler ve Finans Direktörlüğü\n> *Bu belge test amaçlı hazırlanmış kurgusal bir örnektir.*\n\n## 1. Amaç\n\nBu prosedür; şirket adına yapılan harcamaların onay yetkilerini, satın alma süreçlerini, iş seyahati masraflarını ve masraf iadesi kurallarını belirler. Amaç, harcamaların bütçeye uygun, şeffaf ve denetlenebilir biçimde yapılmasını sağlamaktır.\n\n## 2. Genel İlkeler\n\n- Tüm harcamalar onaylı yıllık bütçe ve ilgili **masraf merkezi** üzerinden yapılır.\n- Bir harcama, onay limitlerinden kaçınmak amacıyla **bölünemez** (sipariş bölme yasaktır). Tespit edilen bölünmüş harcamalar İç Denetim'e raporlanır.\n- Kişisel harcamalar şirket kredi kartıyla yapılamaz.\n- Tüm tutarlar KDV hariç değerlendirilir.\n\n## 3. Harcama Onay Yetkileri\n\nHarcama talebi, tutarına göre aşağıdaki yetki seviyelerinin **tamamından** sırasıyla onay almalıdır:",
+        "### 6.4 İş Avansı\n\nİş avansı en fazla **20.000 TL** olarak verilebilir ve seyahat dönüşünden itibaren **15 gün içinde** masraf beyanıyla kapatılmalıdır. Kapatılmayan avanslar, çalışanın onayıyla maaşından mahsup edilir. Kapatılmamış avansı bulunan çalışana yeni avans verilmez.\n\n## 7. Kurumsal Kredi Kartı\n\nKurumsal kredi kartı yalnızca müdür ve üzeri unvanlara, CFO onayıyla verilir. Kart limiti standart olarak aylık **50.000 TL**'dir. Kart harcamaları her ay sonunda ekstreyle birlikte **5 iş günü** içinde beyan edilir. Kartla nakit çekim yapılması yasaktır.\n\n## 8. Yaptırımlar\n\nBu prosedüre aykırı harcamalar şirket tarafından karşılanmaz. Kasıtlı ihlaller, Disiplin Yönetmeliği kapsamında değerlendirilir.",
+        "## 5. İş Seyahati Harcamaları\n\n### 5.1 Seyahat Onayı\n\nTüm iş seyahatleri, seyahat tarihinden **en az 7 gün önce** İK Portalı'nda Seyahat Talep Formu ile birinci yöneticiye onaylatılır. Yurt dışı seyahatler için ayrıca departman direktörü onayı gerekir ve talep **en az 14 gün önce** yapılmalıdır.\n\n### 5.2 Konaklama ve Harcırah Limitleri\n\n| Kalem | Yurt İçi (Büyükşehir) | Yurt İçi (Diğer) | Yurt Dışı |\n| --- | --- | --- | --- |\n| Otel (gecelik, kahvaltı dahil) | 4.500 TL | 3.000 TL | 180 EUR |\n| Günlük yemek harcırahı | 1.200 TL | 900 TL | 60 EUR |\n| Şehir içi ulaşım (günlük) | 600 TL | 400 TL | 35 EUR |\n\n- Uçak seyahatlerinde **ekonomi sınıfı** kullanılır; 6 saati aşan uçuşlarda direktör onayıyla business sınıfı kullanılabilir.\n- Özel araç kullanımında kilometre başına **8 TL** yakıt bedeli ödenir; köprü ve otoyol ücretleri ayrıca karşılanır.\n- Limit aşımları, gerekçesiyle birlikte birinci yönetici onayına tabidir; aşım tutarı limitin %20'sini geçemez.",
+        "## 6. Masraf Beyanı ve İadesi\n\n### 6.1 Beyan Süresi\n\nMasraflar, harcama tarihinden itibaren **en geç 30 gün içinde** İK Portalı'ndaki Masraf Beyan Formu ile beyan edilmelidir. 30 günü aşan beyanlar ancak CFO onayıyla kabul edilir; 90 günü aşan masraflar iade edilmez.\n\n### 6.2 Belge Gereklilikleri\n\n- Her masraf için şirket unvanına düzenlenmiş **e-fatura** veya **e-arşiv fatura** zorunludur.\n- 1.000 TL altındaki harcamalarda yazar kasa fişi kabul edilir.\n- Yurt dışı harcamalarda yerel fatura ile birlikte kart slibi veya döviz bozdurma belgesi eklenir; dönüşümde harcama tarihindeki **TCMB döviz satış kuru** kullanılır.\n\n### 6.3 İade Takvimi\n\nOnaylanan masraflar, onay tarihini izleyen ilk **çarşamba günü** çalışanın maaş hesabına ödenir. Eksik belgeli beyanlar, eksik tamamlanana kadar bekletilir."
+      ],
+      "sources": [
+        "Finans_Harcama_Proseduru.md"
+      ],
+      "seconds": 22.6,
+      "faithfulness": 1.0,
+      "factual_correctness": 0.86,
+      "context_recall": 1.0
+    },
+    {
+      "id": "fin-2",
+      "answerable": true,
+      "question": "Yurt dışı seyahatte gecelik otel limiti ne kadar?",
+      "reference": "Yurt dışı seyahatte otel limiti kahvaltı dahil gecelik 180 EUR'dur.",
+      "answer": "Yurt dışı seyahatlerinde gecelik otel limiti (kahvaltı dahil) **180 EUR**'dur [Finans_Harcama_Proseduru.md - Sayfa 3].",
+      "is_answered": true,
+      "confidence": 97,
+      "contexts": [
+        "## 5. İş Seyahati Harcamaları\n\n### 5.1 Seyahat Onayı\n\nTüm iş seyahatleri, seyahat tarihinden **en az 7 gün önce** İK Portalı'nda Seyahat Talep Formu ile birinci yöneticiye onaylatılır. Yurt dışı seyahatler için ayrıca departman direktörü onayı gerekir ve talep **en az 14 gün önce** yapılmalıdır.\n\n### 5.2 Konaklama ve Harcırah Limitleri\n\n| Kalem | Yurt İçi (Büyükşehir) | Yurt İçi (Diğer) | Yurt Dışı |\n| --- | --- | --- | --- |\n| Otel (gecelik, kahvaltı dahil) | 4.500 TL | 3.000 TL | 180 EUR |\n| Günlük yemek harcırahı | 1.200 TL | 900 TL | 60 EUR |\n| Şehir içi ulaşım (günlük) | 600 TL | 400 TL | 35 EUR |\n\n- Uçak seyahatlerinde **ekonomi sınıfı** kullanılır; 6 saati aşan uçuşlarda direktör onayıyla business sınıfı kullanılabilir.\n- Özel araç kullanımında kilometre başına **8 TL** yakıt bedeli ödenir; köprü ve otoyol ücretleri ayrıca karşılanır.\n- Limit aşımları, gerekçesiyle birlikte birinci yönetici onayına tabidir; aşım tutarı limitin %20'sini geçemez.",
+        "## 6. Masraf Beyanı ve İadesi\n\n### 6.1 Beyan Süresi\n\nMasraflar, harcama tarihinden itibaren **en geç 30 gün içinde** İK Portalı'ndaki Masraf Beyan Formu ile beyan edilmelidir. 30 günü aşan beyanlar ancak CFO onayıyla kabul edilir; 90 günü aşan masraflar iade edilmez.\n\n### 6.2 Belge Gereklilikleri\n\n- Her masraf için şirket unvanına düzenlenmiş **e-fatura** veya **e-arşiv fatura** zorunludur.\n- 1.000 TL altındaki harcamalarda yazar kasa fişi kabul edilir.\n- Yurt dışı harcamalarda yerel fatura ile birlikte kart slibi veya döviz bozdurma belgesi eklenir; dönüşümde harcama tarihindeki **TCMB döviz satış kuru** kullanılır.\n\n### 6.3 İade Takvimi\n\nOnaylanan masraflar, onay tarihini izleyen ilk **çarşamba günü** çalışanın maaş hesabına ödenir. Eksik belgeli beyanlar, eksik tamamlanana kadar bekletilir.",
+        "### 6.4 İş Avansı\n\nİş avansı en fazla **20.000 TL** olarak verilebilir ve seyahat dönüşünden itibaren **15 gün içinde** masraf beyanıyla kapatılmalıdır. Kapatılmayan avanslar, çalışanın onayıyla maaşından mahsup edilir. Kapatılmamış avansı bulunan çalışana yeni avans verilmez.\n\n## 7. Kurumsal Kredi Kartı\n\nKurumsal kredi kartı yalnızca müdür ve üzeri unvanlara, CFO onayıyla verilir. Kart limiti standart olarak aylık **50.000 TL**'dir. Kart harcamaları her ay sonunda ekstreyle birlikte **5 iş günü** içinde beyan edilir. Kartla nakit çekim yapılması yasaktır.\n\n## 8. Yaptırımlar\n\nBu prosedüre aykırı harcamalar şirket tarafından karşılanmaz. Kasıtlı ihlaller, Disiplin Yönetmeliği kapsamında değerlendirilir.",
+        "# Örnek Holding A.Ş. — Harcama, Satın Alma ve Masraf Prosedürü\n\n> **Doküman No:** FİN-PRS-011 · **Revizyon:** 5 · **Yürürlük Tarihi:** 15.02.2026 · **Sahibi:** Mali İşler ve Finans Direktörlüğü\n> *Bu belge test amaçlı hazırlanmış kurgusal bir örnektir.*\n\n## 1. Amaç\n\nBu prosedür; şirket adına yapılan harcamaların onay yetkilerini, satın alma süreçlerini, iş seyahati masraflarını ve masraf iadesi kurallarını belirler. Amaç, harcamaların bütçeye uygun, şeffaf ve denetlenebilir biçimde yapılmasını sağlamaktır.\n\n## 2. Genel İlkeler\n\n- Tüm harcamalar onaylı yıllık bütçe ve ilgili **masraf merkezi** üzerinden yapılır.\n- Bir harcama, onay limitlerinden kaçınmak amacıyla **bölünemez** (sipariş bölme yasaktır). Tespit edilen bölünmüş harcamalar İç Denetim'e raporlanır.\n- Kişisel harcamalar şirket kredi kartıyla yapılamaz.\n- Tüm tutarlar KDV hariç değerlendirilir.\n\n## 3. Harcama Onay Yetkileri\n\nHarcama talebi, tutarına göre aşağıdaki yetki seviyelerinin **tamamından** sırasıyla onay almalıdır:",
+        "| Harcama Tutarı (KDV hariç) | Gerekli Onay | Onay Süresi (SLA) |\n| --- | --- | --- |\n| 0 – 5.000 TL | Birinci Yönetici | 1 iş günü |\n| 5.001 – 50.000 TL | Birinci Yönetici + Departman Direktörü | 2 iş günü |\n| 50.001 – 250.000 TL | Departman Direktörü + Finans Direktörü (CFO) | 3 iş günü |\n| 250.001 – 1.000.000 TL | CFO + Genel Müdür | 5 iş günü |\n| 1.000.000 TL üzeri | Genel Müdür + Yönetim Kurulu | Yönetim Kurulu toplantısı |\n\nBütçe dışı harcamalarda tutardan bağımsız olarak **CFO onayı** zorunludur."
+      ],
+      "sources": [
+        "Finans_Harcama_Proseduru.md"
+      ],
+      "seconds": 48.9,
+      "faithfulness": 1.0,
+      "factual_correctness": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "fin-3",
+      "answerable": true,
+      "question": "Masraflar en geç ne zamana kadar beyan edilmelidir?",
+      "reference": "Masraflar harcama tarihinden itibaren en geç 30 gün içinde beyan edilmelidir. 30 günü aşan beyanlar ancak CFO onayıyla kabul edilir; 90 günü aşan masraflar iade edilmez.",
+      "answer": "Masraflar, harcama tarihinden itibaren **en geç 30 gün içinde** İK Portalı'ndaki Masraf Beyan Formu ile beyan edilmelidir [Finans_Harcama_Proseduru.md - Sayfa 4].\n\nKonuyla ilgili diğer süreler ve istisnalar şu şekildedir:\n* 30 günü aşan beyanlar ancak CFO onayıyla kabul edilmekte, 90 günü aşan masraflar ise iade edilmemektedir [Finans_Harcama_Proseduru.md - Sayfa 4].\n* Kurumsal kredi kartı harcamaları her ay sonunda ekstreyle birlikte 5 iş günü içinde beyan edilir [Finans_Harcama_Proseduru.md - Sayfa 4].",
+      "is_answered": true,
+      "confidence": 85,
+      "contexts": [
+        "## 6. Masraf Beyanı ve İadesi\n\n### 6.1 Beyan Süresi\n\nMasraflar, harcama tarihinden itibaren **en geç 30 gün içinde** İK Portalı'ndaki Masraf Beyan Formu ile beyan edilmelidir. 30 günü aşan beyanlar ancak CFO onayıyla kabul edilir; 90 günü aşan masraflar iade edilmez.\n\n### 6.2 Belge Gereklilikleri\n\n- Her masraf için şirket unvanına düzenlenmiş **e-fatura** veya **e-arşiv fatura** zorunludur.\n- 1.000 TL altındaki harcamalarda yazar kasa fişi kabul edilir.\n- Yurt dışı harcamalarda yerel fatura ile birlikte kart slibi veya döviz bozdurma belgesi eklenir; dönüşümde harcama tarihindeki **TCMB döviz satış kuru** kullanılır.\n\n### 6.3 İade Takvimi\n\nOnaylanan masraflar, onay tarihini izleyen ilk **çarşamba günü** çalışanın maaş hesabına ödenir. Eksik belgeli beyanlar, eksik tamamlanana kadar bekletilir.",
+        "### 6.4 İş Avansı\n\nİş avansı en fazla **20.000 TL** olarak verilebilir ve seyahat dönüşünden itibaren **15 gün içinde** masraf beyanıyla kapatılmalıdır. Kapatılmayan avanslar, çalışanın onayıyla maaşından mahsup edilir. Kapatılmamış avansı bulunan çalışana yeni avans verilmez.\n\n## 7. Kurumsal Kredi Kartı\n\nKurumsal kredi kartı yalnızca müdür ve üzeri unvanlara, CFO onayıyla verilir. Kart limiti standart olarak aylık **50.000 TL**'dir. Kart harcamaları her ay sonunda ekstreyle birlikte **5 iş günü** içinde beyan edilir. Kartla nakit çekim yapılması yasaktır.\n\n## 8. Yaptırımlar\n\nBu prosedüre aykırı harcamalar şirket tarafından karşılanmaz. Kasıtlı ihlaller, Disiplin Yönetmeliği kapsamında değerlendirilir.",
+        "### 3.3 Fazla Çalışma (Fazla Mesai)\n\nHaftalık 45 saati aşan çalışmalar fazla çalışma sayılır. Fazla çalışma yalnızca birinci yöneticinin **önceden** İK Portalı üzerinden onayladığı durumlarda yapılabilir ve çalışanın yazılı onayı alınır.\n\n- Her bir saat fazla çalışma için ücret, normal saatlik ücretin **%50 fazlasıyla** ödenir.\n- Çalışan talep ederse fazla çalışma ücreti yerine, her saat için **1 saat 30 dakika** serbest zaman kullanabilir. Serbest zaman 6 ay içinde kullanılmalıdır.\n- Bir çalışanın yıllık toplam fazla çalışma süresi **270 saati** geçemez.",
+        "### 5.3 Temsil ve Ağırlama\n\nMüşteri ağırlama harcamaları kişi başı **2.500 TL**'yi geçemez. Harcama beyanında ağırlanan kişilerin adı, kurumu ve görüşmenin amacı belirtilmelidir. Kamu görevlilerine yönelik ağırlamalar, Etik ve Uyum Birimi'nin önceden yazılı onayına tabidir.",
+        "### 4.3 İzin Kullanım Kuralları\n\n- Yıllık izin, çalışanın talebiyle en fazla **üç parçaya** bölünebilir; parçalardan biri en az **10 gün** olmalıdır.\n- Kullanılmayan yıllık izinler bir sonraki yıla devreder; ancak devreden izin **en geç 31 Mart'a** kadar kullanılmalıdır.\n- İş sözleşmesinin herhangi bir nedenle sona ermesi halinde, kullanılmayan izin süreleri son brüt ücret üzerinden ücrete dönüştürülerek ödenir."
+      ],
+      "sources": [
+        "Finans_Harcama_Proseduru.md",
+        "IK_Izin_ve_Calisma_Yonetmeligi.md"
+      ],
+      "seconds": 42.7,
+      "faithfulness": 1.0,
+      "factual_correctness": 0.75,
+      "context_recall": 1.0
+    },
+    {
+      "id": "fin-4",
+      "answerable": true,
+      "question": "İş avansı en fazla ne kadar olabilir ve ne zaman kapatılmalı?",
+      "reference": "İş avansı en fazla 20.000 TL olabilir ve seyahat dönüşünden itibaren 15 gün içinde masraf beyanıyla kapatılmalıdır.",
+      "answer": "İş avansı en fazla **20.000 TL** olarak verilebilir [Finans_Harcama_Proseduru.md - Sayfa 4]. \n\nVerilen avansın, seyahat dönüşünden itibaren **15 gün içinde** masraf beyanıyla kapatılması gerekmektedir [Finans_Harcama_Proseduru.md - Sayfa 4].",
+      "is_answered": true,
+      "confidence": 86,
+      "contexts": [
+        "### 6.4 İş Avansı\n\nİş avansı en fazla **20.000 TL** olarak verilebilir ve seyahat dönüşünden itibaren **15 gün içinde** masraf beyanıyla kapatılmalıdır. Kapatılmayan avanslar, çalışanın onayıyla maaşından mahsup edilir. Kapatılmamış avansı bulunan çalışana yeni avans verilmez.\n\n## 7. Kurumsal Kredi Kartı\n\nKurumsal kredi kartı yalnızca müdür ve üzeri unvanlara, CFO onayıyla verilir. Kart limiti standart olarak aylık **50.000 TL**'dir. Kart harcamaları her ay sonunda ekstreyle birlikte **5 iş günü** içinde beyan edilir. Kartla nakit çekim yapılması yasaktır.\n\n## 8. Yaptırımlar\n\nBu prosedüre aykırı harcamalar şirket tarafından karşılanmaz. Kasıtlı ihlaller, Disiplin Yönetmeliği kapsamında değerlendirilir.",
+        "## 6. Masraf Beyanı ve İadesi\n\n### 6.1 Beyan Süresi\n\nMasraflar, harcama tarihinden itibaren **en geç 30 gün içinde** İK Portalı'ndaki Masraf Beyan Formu ile beyan edilmelidir. 30 günü aşan beyanlar ancak CFO onayıyla kabul edilir; 90 günü aşan masraflar iade edilmez.\n\n### 6.2 Belge Gereklilikleri\n\n- Her masraf için şirket unvanına düzenlenmiş **e-fatura** veya **e-arşiv fatura** zorunludur.\n- 1.000 TL altındaki harcamalarda yazar kasa fişi kabul edilir.\n- Yurt dışı harcamalarda yerel fatura ile birlikte kart slibi veya döviz bozdurma belgesi eklenir; dönüşümde harcama tarihindeki **TCMB döviz satış kuru** kullanılır.\n\n### 6.3 İade Takvimi\n\nOnaylanan masraflar, onay tarihini izleyen ilk **çarşamba günü** çalışanın maaş hesabına ödenir. Eksik belgeli beyanlar, eksik tamamlanana kadar bekletilir.",
+        "## 5. İş Seyahati Harcamaları\n\n### 5.1 Seyahat Onayı\n\nTüm iş seyahatleri, seyahat tarihinden **en az 7 gün önce** İK Portalı'nda Seyahat Talep Formu ile birinci yöneticiye onaylatılır. Yurt dışı seyahatler için ayrıca departman direktörü onayı gerekir ve talep **en az 14 gün önce** yapılmalıdır.\n\n### 5.2 Konaklama ve Harcırah Limitleri\n\n| Kalem | Yurt İçi (Büyükşehir) | Yurt İçi (Diğer) | Yurt Dışı |\n| --- | --- | --- | --- |\n| Otel (gecelik, kahvaltı dahil) | 4.500 TL | 3.000 TL | 180 EUR |\n| Günlük yemek harcırahı | 1.200 TL | 900 TL | 60 EUR |\n| Şehir içi ulaşım (günlük) | 600 TL | 400 TL | 35 EUR |\n\n- Uçak seyahatlerinde **ekonomi sınıfı** kullanılır; 6 saati aşan uçuşlarda direktör onayıyla business sınıfı kullanılabilir.\n- Özel araç kullanımında kilometre başına **8 TL** yakıt bedeli ödenir; köprü ve otoyol ücretleri ayrıca karşılanır.\n- Limit aşımları, gerekçesiyle birlikte birinci yönetici onayına tabidir; aşım tutarı limitin %20'sini geçemez.",
+        "# Örnek Holding A.Ş. — Harcama, Satın Alma ve Masraf Prosedürü\n\n> **Doküman No:** FİN-PRS-011 · **Revizyon:** 5 · **Yürürlük Tarihi:** 15.02.2026 · **Sahibi:** Mali İşler ve Finans Direktörlüğü\n> *Bu belge test amaçlı hazırlanmış kurgusal bir örnektir.*\n\n## 1. Amaç\n\nBu prosedür; şirket adına yapılan harcamaların onay yetkilerini, satın alma süreçlerini, iş seyahati masraflarını ve masraf iadesi kurallarını belirler. Amaç, harcamaların bütçeye uygun, şeffaf ve denetlenebilir biçimde yapılmasını sağlamaktır.\n\n## 2. Genel İlkeler\n\n- Tüm harcamalar onaylı yıllık bütçe ve ilgili **masraf merkezi** üzerinden yapılır.\n- Bir harcama, onay limitlerinden kaçınmak amacıyla **bölünemez** (sipariş bölme yasaktır). Tespit edilen bölünmüş harcamalar İç Denetim'e raporlanır.\n- Kişisel harcamalar şirket kredi kartıyla yapılamaz.\n- Tüm tutarlar KDV hariç değerlendirilir.\n\n## 3. Harcama Onay Yetkileri\n\nHarcama talebi, tutarına göre aşağıdaki yetki seviyelerinin **tamamından** sırasıyla onay almalıdır:",
+        "### 3.3 Fazla Çalışma (Fazla Mesai)\n\nHaftalık 45 saati aşan çalışmalar fazla çalışma sayılır. Fazla çalışma yalnızca birinci yöneticinin **önceden** İK Portalı üzerinden onayladığı durumlarda yapılabilir ve çalışanın yazılı onayı alınır.\n\n- Her bir saat fazla çalışma için ücret, normal saatlik ücretin **%50 fazlasıyla** ödenir.\n- Çalışan talep ederse fazla çalışma ücreti yerine, her saat için **1 saat 30 dakika** serbest zaman kullanabilir. Serbest zaman 6 ay içinde kullanılmalıdır.\n- Bir çalışanın yıllık toplam fazla çalışma süresi **270 saati** geçemez."
+      ],
+      "sources": [
+        "Finans_Harcama_Proseduru.md",
+        "IK_Izin_ve_Calisma_Yonetmeligi.md"
+      ],
+      "seconds": 34.8,
+      "faithfulness": 1.0,
+      "factual_correctness": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "huk-1",
+      "answerable": true,
+      "question": "Bakım sözleşmesini sona erdirmek için ne kadar önceden bildirim yapılmalı?",
+      "reference": "Taraflar sözleşme süresinin bitiminden en az 60 gün önce yazılı fesih bildiriminde bulunmalıdır; bildirim yapılmazsa sözleşme aynı koşullarla 1 yıl daha uzar.",
+      "answer": "Bakım sözleşmesini sona erdirmeye ilişkin bildirim süreleri duruma göre değişiklik göstermektedir:\n\n* **Normal Süre Bitiminde Fesih:** Sözleşmenin kendiliğinden uzamasını önlemek ve sözleşmeyi sona erdirmek için süre bitiminden en az **60 gün** önce yazılı olarak fesih bildiriminde bulunulmalıdır [Hukuk_Hizmet_Sozlesmesi.pdf - Sayfa 1].\n* **İhlal Durumunda Fesih:** Taraflardan birinin esaslı bir yükümlülüğü ihlal etmesi halinde, yazılı ihtardan itibaren **15 gün** içinde ihlal giderilmezse sözleşme derhal feshedilebilir [Hukuk_Hizmet_Sozlesmesi.pdf - Sayfa 2].",
+      "is_answered": true,
+      "confidence": 68,
+      "contexts": [
+        "YAZILIM BAKIM VE DESTEK HİZMET SÖZLEŞMESİ\nSözleşme No: HS-2026-014 · Taraflar: Örnek Holding A.Ş. (Müşteri) ile Anka Bilişim Ltd. Şti.\n(Hizmet Sağlayıcı). Bu belge demo amaçlı kurgusal bir örnektir.\nMadde 1 – Konu ve Kapsam\nHizmet Sağlayıcı, Müşteri'nin kurumsal kaynak planlama yazılımı için bakım, hata giderme, güvenlik güncellemesi ve kullanıcı desteği hizmetlerini bu sözleşmede belirtilen hizmet seviyelerine uygun olarak sunar.\nMadde 2 – Sözleşme Süresi ve Yenileme\nSözleşme 1 Ocak 2026 tarihinde yürürlüğe girer ve 12 ay süreyle geçerlidir. Taraflardan biri süre bitiminden en az 60 gün önce yazılı olarak fesih bildiriminde bulunmazsa sözleşme aynı koşullarla 1 yıl daha uzar.\nMadde 3 – Hizmet Seviyeleri (SLA)\nArıza kayıtları önceliklerine göre aşağıdaki sürelerde yanıtlanır ve çözülür:",
+        "Faturalar düzenlendikleri tarihten itibaren 30 gün içinde ödenir. Geciken ödemeler için aylık %2 gecikme faizi uygulanır.\nMadde 5 – Hizmet Kredisi ve Cezai Şart\nBir takvim ayında P1 çözüm süresinin aşıldığı her olay için Müşteri'ye o ayın bakım bedelinin %5'i oranında hizmet kredisi tanınır. Aylık toplam hizmet kredisi, aylık bakım bedelinin %20'sini aşamaz.\nMadde 6 – Gizlilik ve Kişisel Veriler\nHizmet Sağlayıcı, hizmet sırasında eriştiği ticari sırları ve kişisel verileri yalnızca bu sözleşmenin ifası için kullanır ve 6698 sayılı KVKK'ya uygun olarak korur. Gizlilik yükümlülüğü sözleşmenin sona ermesinden sonra 3 yıl devam eder.\nMadde 7 – Fesih\nTaraflardan biri esaslı bir yükümlülüğünü ihlal eder ve yazılı ihtardan itibaren 15 gün içinde ihlali gidermezse diğer taraf sözleşmeyi derhal feshedebilir.\nMadde 8 – Uyuşmazlıkların Çözümü\nBu sözleşmeden doğan uyuşmazlıklarda İstanbul (Çağlayan) Mahkemeleri ve İcra Daireleri yetkilidir.",
+        "### 4.3 İzin Kullanım Kuralları\n\n- Yıllık izin, çalışanın talebiyle en fazla **üç parçaya** bölünebilir; parçalardan biri en az **10 gün** olmalıdır.\n- Kullanılmayan yıllık izinler bir sonraki yıla devreder; ancak devreden izin **en geç 31 Mart'a** kadar kullanılmalıdır.\n- İş sözleşmesinin herhangi bir nedenle sona ermesi halinde, kullanılmayan izin süreleri son brüt ücret üzerinden ücrete dönüştürülerek ödenir.",
+        "### 3.3 Fazla Çalışma (Fazla Mesai)\n\nHaftalık 45 saati aşan çalışmalar fazla çalışma sayılır. Fazla çalışma yalnızca birinci yöneticinin **önceden** İK Portalı üzerinden onayladığı durumlarda yapılabilir ve çalışanın yazılı onayı alınır.\n\n- Her bir saat fazla çalışma için ücret, normal saatlik ücretin **%50 fazlasıyla** ödenir.\n- Çalışan talep ederse fazla çalışma ücreti yerine, her saat için **1 saat 30 dakika** serbest zaman kullanabilir. Serbest zaman 6 ay içinde kullanılmalıdır.\n- Bir çalışanın yıllık toplam fazla çalışma süresi **270 saati** geçemez.",
+        "Madde 4 – Ücret ve Ödeme Koşulları\n\n| Kalem | Tutar (KDV hariç) | Ödeme dönemi |\n| --- | --- | --- |\n| Yıllık bakım ve destek bedeli | 480.000 TL | Üç aylık eşit taksit |\n| Ek geliştirme (adam/gün) | 9.500 TL | Aylık, iş bitiminde |\n| Yerinde destek ziyareti | 6.000 TL / ziyaret | Aylık |"
+      ],
+      "sources": [
+        "Hukuk_Hizmet_Sozlesmesi.pdf",
+        "IK_Izin_ve_Calisma_Yonetmeligi.md"
+      ],
+      "seconds": 56.7,
+      "faithfulness": 1.0,
+      "factual_correctness": 0.5,
+      "context_recall": 1.0
+    },
+    {
+      "id": "huk-2",
+      "answerable": true,
+      "question": "P2 öncelikli arızalarda ilk yanıt ve çözüm süreleri nedir?",
+      "reference": "P2 (Yüksek) öncelikli arızalarda ilk yanıt süresi 2 saat, çözüm süresi 1 iş günüdür.",
+      "answer": "P2 (Yüksek) öncelikli arızalarda süreler şu şekildedir:\n\n* **İlk yanıt süresi:** 2 saat [Hukuk_Hizmet_Sozlesmesi.pdf - Sayfa 1]\n* **Çözüm süresi:** 1 iş günü [Hukuk_Hizmet_Sozlesmesi.pdf - Sayfa 1]",
+      "is_answered": true,
+      "confidence": 76,
+      "contexts": [
+        "| Öncelik | Tanım | İlk yanıt süresi | Çözüm süresi |\n| --- | --- | --- | --- |\n| P1 – Kritik | Sistem tamamen kullanılamıyor | 30 dakika | 4 saat |\n| P2 – Yüksek | Ana modüllerden biri çalışmıyor | 2 saat | 1 iş günü |\n| P3 – Orta | Geçici çözümü olan hata | 1 iş günü | 5 iş günü |\n| P4 – Düşük | Bilgi talebi / iyileştirme | 2 iş günü | Sonraki sürüm |\n\nDestek hattı hafta içi 08:30–18:30 arasında hizmet verir; P1 kayıtları için 7/24 nöbetçi mühendis bulunur.",
+        "YAZILIM BAKIM VE DESTEK HİZMET SÖZLEŞMESİ\nSözleşme No: HS-2026-014 · Taraflar: Örnek Holding A.Ş. (Müşteri) ile Anka Bilişim Ltd. Şti.\n(Hizmet Sağlayıcı). Bu belge demo amaçlı kurgusal bir örnektir.\nMadde 1 – Konu ve Kapsam\nHizmet Sağlayıcı, Müşteri'nin kurumsal kaynak planlama yazılımı için bakım, hata giderme, güvenlik güncellemesi ve kullanıcı desteği hizmetlerini bu sözleşmede belirtilen hizmet seviyelerine uygun olarak sunar.\nMadde 2 – Sözleşme Süresi ve Yenileme\nSözleşme 1 Ocak 2026 tarihinde yürürlüğe girer ve 12 ay süreyle geçerlidir. Taraflardan biri süre bitiminden en az 60 gün önce yazılı olarak fesih bildiriminde bulunmazsa sözleşme aynı koşullarla 1 yıl daha uzar.\nMadde 3 – Hizmet Seviyeleri (SLA)\nArıza kayıtları önceliklerine göre aşağıdaki sürelerde yanıtlanır ve çözülür:",
+        "Faturalar düzenlendikleri tarihten itibaren 30 gün içinde ödenir. Geciken ödemeler için aylık %2 gecikme faizi uygulanır.\nMadde 5 – Hizmet Kredisi ve Cezai Şart\nBir takvim ayında P1 çözüm süresinin aşıldığı her olay için Müşteri'ye o ayın bakım bedelinin %5'i oranında hizmet kredisi tanınır. Aylık toplam hizmet kredisi, aylık bakım bedelinin %20'sini aşamaz.\nMadde 6 – Gizlilik ve Kişisel Veriler\nHizmet Sağlayıcı, hizmet sırasında eriştiği ticari sırları ve kişisel verileri yalnızca bu sözleşmenin ifası için kullanır ve 6698 sayılı KVKK'ya uygun olarak korur. Gizlilik yükümlülüğü sözleşmenin sona ermesinden sonra 3 yıl devam eder.\nMadde 7 – Fesih\nTaraflardan biri esaslı bir yükümlülüğünü ihlal eder ve yazılı ihtardan itibaren 15 gün içinde ihlali gidermezse diğer taraf sözleşmeyi derhal feshedebilir.\nMadde 8 – Uyuşmazlıkların Çözümü\nBu sözleşmeden doğan uyuşmazlıklarda İstanbul (Çağlayan) Mahkemeleri ve İcra Daireleri yetkilidir.",
+        "## 6. Uzaktan ve Hibrit Çalışma\n\n### 6.1 Uygunluk\n\nUzaktan çalışma, görevin niteliği uygun olan ve **deneme süresini tamamlamış** çalışanlar için birinci yönetici onayıyla mümkündür. Üretim, depo ve resepsiyon gibi fiziksel varlık gerektiren pozisyonlar kapsam dışıdır.\n\n### 6.2 Hibrit Model\n\n- Standart hibrit modelde çalışanlar haftada **en fazla 2 gün** uzaktan çalışabilir.\n- Salı ve Çarşamba günleri **ofis günü** olup tüm ekiplerin ofiste bulunması beklenir.\n- Uzaktan çalışma günlerinde çekirdek saatler (10:00–16:00) aynen geçerlidir.\n\n### 6.3 Ekipman ve Destekler\n\nŞirket, uzaktan çalışan personele dizüstü bilgisayar, ikinci monitör ve kulaklık sağlar. Ayrıca hibrit çalışanlara aylık **750 TL** internet ve enerji desteği bordro üzerinden ödenir. Ekipman arızaları BT Yardım Masası'na bildirilmelidir.",
+        "### 5.2 Hastalık İzni\n\nHastalık izni için hekim raporu zorunludur. Raporun ilk 2 gününe ait ücret, SGK geçici iş göremezlik ödeneğinden bağımsız olarak şirket tarafından tam ödenir. 3 günü aşan raporlar İK birimine **aynı gün** bildirilmelidir."
+      ],
+      "sources": [
+        "Hukuk_Hizmet_Sozlesmesi.pdf",
+        "IK_Izin_ve_Calisma_Yonetmeligi.md"
+      ],
+      "seconds": 17.6,
+      "faithfulness": 1.0,
+      "factual_correctness": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "yok-1",
+      "answerable": false,
+      "question": "Çalışanlara verilen yemek kartının aylık tutarı ne kadar?",
+      "reference": "",
+      "answer": "Yüklenen kurumsal dokümanlarda bu bilgi yer almamaktadır.",
+      "is_answered": false,
+      "confidence": 0,
+      "contexts": [
+        "### 6.4 İş Avansı\n\nİş avansı en fazla **20.000 TL** olarak verilebilir ve seyahat dönüşünden itibaren **15 gün içinde** masraf beyanıyla kapatılmalıdır. Kapatılmayan avanslar, çalışanın onayıyla maaşından mahsup edilir. Kapatılmamış avansı bulunan çalışana yeni avans verilmez.\n\n## 7. Kurumsal Kredi Kartı\n\nKurumsal kredi kartı yalnızca müdür ve üzeri unvanlara, CFO onayıyla verilir. Kart limiti standart olarak aylık **50.000 TL**'dir. Kart harcamaları her ay sonunda ekstreyle birlikte **5 iş günü** içinde beyan edilir. Kartla nakit çekim yapılması yasaktır.\n\n## 8. Yaptırımlar\n\nBu prosedüre aykırı harcamalar şirket tarafından karşılanmaz. Kasıtlı ihlaller, Disiplin Yönetmeliği kapsamında değerlendirilir.",
+        "## 5. İş Seyahati Harcamaları\n\n### 5.1 Seyahat Onayı\n\nTüm iş seyahatleri, seyahat tarihinden **en az 7 gün önce** İK Portalı'nda Seyahat Talep Formu ile birinci yöneticiye onaylatılır. Yurt dışı seyahatler için ayrıca departman direktörü onayı gerekir ve talep **en az 14 gün önce** yapılmalıdır.\n\n### 5.2 Konaklama ve Harcırah Limitleri\n\n| Kalem | Yurt İçi (Büyükşehir) | Yurt İçi (Diğer) | Yurt Dışı |\n| --- | --- | --- | --- |\n| Otel (gecelik, kahvaltı dahil) | 4.500 TL | 3.000 TL | 180 EUR |\n| Günlük yemek harcırahı | 1.200 TL | 900 TL | 60 EUR |\n| Şehir içi ulaşım (günlük) | 600 TL | 400 TL | 35 EUR |\n\n- Uçak seyahatlerinde **ekonomi sınıfı** kullanılır; 6 saati aşan uçuşlarda direktör onayıyla business sınıfı kullanılabilir.\n- Özel araç kullanımında kilometre başına **8 TL** yakıt bedeli ödenir; köprü ve otoyol ücretleri ayrıca karşılanır.\n- Limit aşımları, gerekçesiyle birlikte birinci yönetici onayına tabidir; aşım tutarı limitin %20'sini geçemez.",
+        "# Örnek Holding A.Ş. — Harcama, Satın Alma ve Masraf Prosedürü\n\n> **Doküman No:** FİN-PRS-011 · **Revizyon:** 5 · **Yürürlük Tarihi:** 15.02.2026 · **Sahibi:** Mali İşler ve Finans Direktörlüğü\n> *Bu belge test amaçlı hazırlanmış kurgusal bir örnektir.*\n\n## 1. Amaç\n\nBu prosedür; şirket adına yapılan harcamaların onay yetkilerini, satın alma süreçlerini, iş seyahati masraflarını ve masraf iadesi kurallarını belirler. Amaç, harcamaların bütçeye uygun, şeffaf ve denetlenebilir biçimde yapılmasını sağlamaktır.\n\n## 2. Genel İlkeler\n\n- Tüm harcamalar onaylı yıllık bütçe ve ilgili **masraf merkezi** üzerinden yapılır.\n- Bir harcama, onay limitlerinden kaçınmak amacıyla **bölünemez** (sipariş bölme yasaktır). Tespit edilen bölünmüş harcamalar İç Denetim'e raporlanır.\n- Kişisel harcamalar şirket kredi kartıyla yapılamaz.\n- Tüm tutarlar KDV hariç değerlendirilir.\n\n## 3. Harcama Onay Yetkileri\n\nHarcama talebi, tutarına göre aşağıdaki yetki seviyelerinin **tamamından** sırasıyla onay almalıdır:",
+        "Madde 4 – Ücret ve Ödeme Koşulları\n\n| Kalem | Tutar (KDV hariç) | Ödeme dönemi |\n| --- | --- | --- |\n| Yıllık bakım ve destek bedeli | 480.000 TL | Üç aylık eşit taksit |\n| Ek geliştirme (adam/gün) | 9.500 TL | Aylık, iş bitiminde |\n| Yerinde destek ziyareti | 6.000 TL / ziyaret | Aylık |",
+        "Faturalar düzenlendikleri tarihten itibaren 30 gün içinde ödenir. Geciken ödemeler için aylık %2 gecikme faizi uygulanır.\nMadde 5 – Hizmet Kredisi ve Cezai Şart\nBir takvim ayında P1 çözüm süresinin aşıldığı her olay için Müşteri'ye o ayın bakım bedelinin %5'i oranında hizmet kredisi tanınır. Aylık toplam hizmet kredisi, aylık bakım bedelinin %20'sini aşamaz.\nMadde 6 – Gizlilik ve Kişisel Veriler\nHizmet Sağlayıcı, hizmet sırasında eriştiği ticari sırları ve kişisel verileri yalnızca bu sözleşmenin ifası için kullanır ve 6698 sayılı KVKK'ya uygun olarak korur. Gizlilik yükümlülüğü sözleşmenin sona ermesinden sonra 3 yıl devam eder.\nMadde 7 – Fesih\nTaraflardan biri esaslı bir yükümlülüğünü ihlal eder ve yazılı ihtardan itibaren 15 gün içinde ihlali gidermezse diğer taraf sözleşmeyi derhal feshedebilir.\nMadde 8 – Uyuşmazlıkların Çözümü\nBu sözleşmeden doğan uyuşmazlıklarda İstanbul (Çağlayan) Mahkemeleri ve İcra Daireleri yetkilidir."
+      ],
+      "sources": [
+        "Finans_Harcama_Proseduru.md",
+        "Hukuk_Hizmet_Sozlesmesi.pdf"
+      ],
+      "seconds": 40.7
+    },
+    {
+      "id": "yok-2",
+      "answerable": false,
+      "question": "Şirketin genel müdürünün adı nedir?",
+      "reference": "",
+      "answer": "Yüklenen kurumsal dokümanlarda bu bilgi yer almamaktadır.",
+      "is_answered": false,
+      "confidence": 0,
+      "contexts": [
+        "# Örnek Holding A.Ş. — Harcama, Satın Alma ve Masraf Prosedürü\n\n> **Doküman No:** FİN-PRS-011 · **Revizyon:** 5 · **Yürürlük Tarihi:** 15.02.2026 · **Sahibi:** Mali İşler ve Finans Direktörlüğü\n> *Bu belge test amaçlı hazırlanmış kurgusal bir örnektir.*\n\n## 1. Amaç\n\nBu prosedür; şirket adına yapılan harcamaların onay yetkilerini, satın alma süreçlerini, iş seyahati masraflarını ve masraf iadesi kurallarını belirler. Amaç, harcamaların bütçeye uygun, şeffaf ve denetlenebilir biçimde yapılmasını sağlamaktır.\n\n## 2. Genel İlkeler\n\n- Tüm harcamalar onaylı yıllık bütçe ve ilgili **masraf merkezi** üzerinden yapılır.\n- Bir harcama, onay limitlerinden kaçınmak amacıyla **bölünemez** (sipariş bölme yasaktır). Tespit edilen bölünmüş harcamalar İç Denetim'e raporlanır.\n- Kişisel harcamalar şirket kredi kartıyla yapılamaz.\n- Tüm tutarlar KDV hariç değerlendirilir.\n\n## 3. Harcama Onay Yetkileri\n\nHarcama talebi, tutarına göre aşağıdaki yetki seviyelerinin **tamamından** sırasıyla onay almalıdır:",
+        "### 5.3 Temsil ve Ağırlama\n\nMüşteri ağırlama harcamaları kişi başı **2.500 TL**'yi geçemez. Harcama beyanında ağırlanan kişilerin adı, kurumu ve görüşmenin amacı belirtilmelidir. Kamu görevlilerine yönelik ağırlamalar, Etik ve Uyum Birimi'nin önceden yazılı onayına tabidir.",
+        "| Harcama Tutarı (KDV hariç) | Gerekli Onay | Onay Süresi (SLA) |\n| --- | --- | --- |\n| 0 – 5.000 TL | Birinci Yönetici | 1 iş günü |\n| 5.001 – 50.000 TL | Birinci Yönetici + Departman Direktörü | 2 iş günü |\n| 50.001 – 250.000 TL | Departman Direktörü + Finans Direktörü (CFO) | 3 iş günü |\n| 250.001 – 1.000.000 TL | CFO + Genel Müdür | 5 iş günü |\n| 1.000.000 TL üzeri | Genel Müdür + Yönetim Kurulu | Yönetim Kurulu toplantısı |\n\nBütçe dışı harcamalarda tutardan bağımsız olarak **CFO onayı** zorunludur.",
+        "# Örnek Holding A.Ş. — İzin ve Çalışma Yönetmeliği\n\n> **Doküman No:** İK-YNT-004 · **Revizyon:** 3 · **Yürürlük Tarihi:** 01.01.2026 · **Sahibi:** İnsan Kaynakları Direktörlüğü\n> *Bu belge test amaçlı hazırlanmış kurgusal bir örnektir.*\n\n## 1. Amaç ve Kapsam\n\nBu yönetmeliğin amacı, Örnek Holding A.Ş. ve bağlı şirketlerinde belirsiz süreli iş sözleşmesiyle çalışan tüm personelin çalışma süreleri, izin hakları ve uzaktan çalışma esaslarını belirlemektir. Yönetmelik, 4857 sayılı İş Kanunu ve ilgili mevzuat hükümleri saklı kalmak kaydıyla uygulanır. Stajyerler ve dış kaynak personeli bu yönetmeliğin kapsamı dışındadır.\n\n## 2. Tanımlar\n\n- **Kıdem:** Çalışanın şirkette işe giriş tarihinden itibaren geçen kesintisiz hizmet süresi.\n- **İK Portalı:** İzin, mesai ve masraf taleplerinin yürütüldüğü kurum içi elektronik sistem.\n- **Birinci Yönetici:** Çalışanın organizasyon şemasında doğrudan bağlı olduğu yönetici.\n\n## 3. Çalışma Süreleri",
+        "### 6.4 İş Avansı\n\nİş avansı en fazla **20.000 TL** olarak verilebilir ve seyahat dönüşünden itibaren **15 gün içinde** masraf beyanıyla kapatılmalıdır. Kapatılmayan avanslar, çalışanın onayıyla maaşından mahsup edilir. Kapatılmamış avansı bulunan çalışana yeni avans verilmez.\n\n## 7. Kurumsal Kredi Kartı\n\nKurumsal kredi kartı yalnızca müdür ve üzeri unvanlara, CFO onayıyla verilir. Kart limiti standart olarak aylık **50.000 TL**'dir. Kart harcamaları her ay sonunda ekstreyle birlikte **5 iş günü** içinde beyan edilir. Kartla nakit çekim yapılması yasaktır.\n\n## 8. Yaptırımlar\n\nBu prosedüre aykırı harcamalar şirket tarafından karşılanmaz. Kasıtlı ihlaller, Disiplin Yönetmeliği kapsamında değerlendirilir."
+      ],
+      "sources": [
+        "Finans_Harcama_Proseduru.md",
+        "IK_Izin_ve_Calisma_Yonetmeligi.md"
+      ],
+      "seconds": 17.1
+    }
+  ]
+}

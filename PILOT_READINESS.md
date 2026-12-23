@@ -9,7 +9,7 @@
 ## 2. Kontrollü Müşteri Pilotu Hazırlığı — **KOŞULLU HAZIR (1 Zorunlu Harici Kapı Kaldı)**
 - **Tamamlanan pilot kapıları:** Multi-tenant FORCE RLS + departman kısıtı, RBAC, prompt-injection & PII maskeleme, yedekleme + izole geri yükleme tatbikatı (`0.68 s`), kullanım/maliyet/denetim kayıtları, AjanFlow & B2B Sales Intelligence sözleşmeleri, üretim Docker Compose + Caddy HTTPS şablonu, 105 soruluk çevrimdışı RAG değerlendirmesi, Playwright masaüstü/mobil doğrulaması.
 - **Pilot öncesi kalan zorunlu adımlar (sahip/harici erişim gerektirir):**
-  1. `GOOGLE_API_KEY` ile gerçek Gemini embedding + yanıt üretiminin açılması ve 105 soruluk setin canlı modelle yeniden ölçülmesi.
+  1. **Ücretli** `GOOGLE_API_KEY` ile 105 soruluk setin canlı modelle ölçülmesi ve yanıt süresinin ücretli katmanda doğrulanması (canlı Gemini ile Docker uçtan uca testi ve 12 soruluk RAGAS değerlendirmesi tamamlandı: sadakat `0.95`, doğruluk `0.84`).
   2. Pilot sunucusunda gerçek alan adı ile HTTPS (`docker-compose.prod.yml` + Caddy) kurulumunun doğrulanması.
   3. Pilot müşterinin kendi 10–30 belgesiyle 1 haftalık gözetimli doğrulama.
 

@@ -293,3 +293,12 @@ def test_contract_generator_script_exists():
 def test_timing_meta_is_in_seconds(app_test):
     app_test.button(key="sample_0").click().run()
     assert re.search(r"\d+\.\d sn · \d+ kaynak", " ".join(m.value for m in app_test.markdown))
+
+
+def test_kpi_cards_wrap_instead_of_truncating_labels():
+    # 1280 px dizüstü + açık kenar çubuğunda etiketler "D…" diye kesiliyordu (canlı demoda görüldü)
+    from ui import showcase_theme as theme
+
+    assert "flex-wrap: wrap !important" in theme.CSS and "min-width: 160px" in theme.CSS
+    label_rule = theme.CSS.split(".kpi .label {", 1)[1].split("}", 1)[0]
+    assert "nowrap" not in label_rule and "ellipsis" not in label_rule

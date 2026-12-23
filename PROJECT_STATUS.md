@@ -23,6 +23,6 @@
 | 7 ekranlı ticari Türkçe arayüz (`ui/pilot_app.py`) + tek tıkla kaynak önizleme | **PASS** | `AppTest` + Playwright E2E 9/9 ekran + masaüstü (`1440px`) & mobil (`390px`) 0 taşma |
 | İzmir sentetik sanayi demosu (`Ege Hassas Makine ve Otomasyon A.Ş.`) | **PASS** | 6 departman belgesi + 3 rol hesabı + satış motoru ingest verisi canlı yüklendi |
 | Üretim dağıtım paketi (`docker-compose.prod.yml`, `Caddyfile`, kılavuz) | **PASS** | `docker compose config --quiet` geçer; üretim şifre/anahtar doğrulaması aktif |
-| Canlı Gemini API yanıt üretimi ve gerçek LLM kalite değerlendirmesi | **BLOCKED** | `GOOGLE_API_KEY` tanımlı değil (ücretli/kota API çağrısı yapılmadı); SDK sözleşme testleri **PASS** |
+| Canlı Gemini API yanıt üretimi ve gerçek LLM kalite değerlendirmesi | **PASS (kısmi)** | 2026-12-04 Docker uçtan uca testi (gerçek `gemini-embedding-001` + `gemini-3.5-flash`, 3 belge, 4 soru + analitik) ve 2026-12-05 RAGAS (12 soru: sadakat `0.95`, doğruluk `0.84`, bağlam `1.00`, red `2/2`) — `eval/results/ragas_2026-12-05.json`. Pilot dalındaki son güvenlik değişiklikleri ve 105 soruluk İzmir seti canlı modelle **henüz koşulmadı** |
 | Canlı WhatsApp Cloud API & Paraşüt harici bağlantıları | **BLOCKED** | Harici hesap/erişim bilgisi yok (iskelet ve birim testleri mevcut) |
 | Üretim domain üzerinde gerçek TLS/HTTPS yayını | **NOT RUN** | Sunucu/domain satın alma ve üretim deployment kapsam dışı |

@@ -12,7 +12,9 @@
 | Yeni güvenlik katmanı (`tests/test_security_guard.py`) | **PASS** | 4/4 PASS (PII/secret maskeleme, prompt-injection, XML kaçış engeli, çelişki tespiti) |
 | Yeni pilot API & Ekosistem sözleşmeleri (`tests/api/test_pilot_features_and_contracts.py` + `test_ingest_api.py`) | **PASS** | 10/10 PASS (migration `0004`, önizleme RLS, kullanım/maliyet/denetim RBAC, AjanFlow `RagSource`, B2B Sales `ingest`) |
 | Ticari Pilot UI + Eski B2B UI (`tests/test_pilot_ui.py` + `tests/test_ui_app.py`) | **PASS** | 17/17 PASS (7 ekran + eski 3 sekme geriye uyumluluğu) |
-| Gemini SDK sözleşme testleri (`tests/test_gemini_contract.py`) | **PASS** | Gerçek `google-genai` SDK + sahte `httpx` ile doğrulandı (canlı API çağrısı **BLOCKED**) |
+| Gemini SDK sözleşme testleri (`tests/test_gemini_contract.py`) | **PASS** | Gerçek `google-genai` SDK + sahte `httpx` ile doğrulandı |
+| Canlı Gemini uçtan uca (Docker, 2026-12-04) + RAGAS (2026-12-05) | **PASS** | Gerçek embedding + yanıt modeli; 12 soruda sadakat `0.95`, doğruluk `0.84`, bağlam `1.00`, red `2/2` (`eval/results/ragas_2026-12-05.json`) |
+| GitHub Actions tam paket (`faz2/pilot-entegrasyon`, 2026-12-23) | **PASS** | 674 geçti, 0 atlandı (PGlite zorunlu, `reportlab` kurulu) |
 
 ## 2. Gerçek Docker PostgreSQL 16 + pgvector + Redis 7 Doğrulamaları
 
