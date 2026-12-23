@@ -40,7 +40,7 @@
   <script>
     const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
     window.CONFIG = {
-      DEMO_URL: isLocal ? "http://localhost:8505" : "https://kurumsal-rag-pro.streamlit.app/", // Yerelde ticari pilot arayüzü, bulutta Streamlit Cloud
+      DEMO_URL: isLocal ? (location.port === "8096" ? "http://127.0.0.1:8516" : "http://localhost:8505") : "https://kurumsal-rag-pro.streamlit.app/", // Yerelde ticari pilot arayüzü, bulutta Streamlit Cloud
       CONTACT_EMAIL: "olgundagdelen46@gmail.com", // tekliflerin gideceği adres
       WHATSAPP: "905439322372", // ülke koduyla, + ve boşluk olmadan
       LINKEDIN_URL: "https://www.linkedin.com/in/olgun-dagdelen-906430376",

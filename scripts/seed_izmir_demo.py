@@ -73,10 +73,14 @@ def _ensure_user(client: httpx.Client, owner_hdr: dict[str, str], email: str, fu
 
 
 def main() -> None:
-    generate_all()
+    if any(not (OUT_DIR / name).is_file() for name, _ in IZMIR_DOC_SPECS):
+        generate_all()
     with httpx.Client(timeout=60.0) as client:
         health = client.get(f"{API_URL}/api/v1/health")
         health.raise_for_status()
+        components = health.json()["components"]
+        if components["llm"]["detail"] != "none" or components["embedding"]["detail"] != "hashing":
+            raise RuntimeError("Demo için yalnızca çevrimdışı API kullanılabilir.")
 
         token, api_key = _login_or_register(client)
         hdr = {"Authorization": f"Bearer {token}"}

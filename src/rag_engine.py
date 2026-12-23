@@ -338,9 +338,9 @@ def finalize_response(ctx: dict[str, Any], raw_answer: str, *, min_relevance: fl
     elif not refused and not valid:
         warnings.append("Yanıt geçerli kaynak atfı içermiyor; bilgiyi kaynak dokümandan doğrulayın.")
 
+    if any(sanitize_context_chunk(c.text)[1] for c in chunks):
+        warnings.append("Belgede gömülü talimat algılandı. İlgili parça model bağlamından çıkarıldı.")
     if not refused and chunks:
-        if any(sanitize_context_chunk(c.text)[1] for c in chunks):
-            warnings.append("Belge içeriğinde gömülü talimat girişimi tespit edilip etkisizleştirildi.")
         for conflict in detect_conflicting_chunks(chunks):
             warnings.append(conflict.message)
 

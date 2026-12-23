@@ -118,11 +118,11 @@ def test_document_preview_usage_audit_and_departments_with_rbac(client) -> None:
     assert client.get("/api/v1/company/audit", headers=hdr_b).json()["total"] == 0
 
 
-def test_ecosystem_ajanflow_rag_source_and_b2b_sales_ingest_contract(client) -> None:
+def test_ecosystem_ajanflow_rag_source_and_b2b_sales_ingest_contract(client, monkeypatch) -> None:
     """FAZ 4: ECOSYSTEM.md + AjanFlow RagSource (ADR-052/053) + b2b-sales-intelligence ingest sözleşmesi."""
     # 1. b2b-sales-intelligence ile contract dosyası birebir aynı mı kontrol et (salt okunur)
     rag_contract = Path(__file__).resolve().parent / "contract" / "rag_ingest_request.json"
-    b2b_contract = Path(r"C:\Users\dagde\b2b-sales-intelligence\tests\contract\rag_ingest_request.json")
+    b2b_contract = rag_contract.parents[4] / "b2b-sales-intelligence/tests/contract/rag_ingest_request.json"
     if b2b_contract.exists():
         assert rag_contract.read_text(encoding="utf-8") == b2b_contract.read_text(encoding="utf-8")
 
@@ -148,12 +148,15 @@ def test_ecosystem_ajanflow_rag_source_and_b2b_sales_ingest_contract(client) -> 
         "top_k": 5,
         "suggest": False,
     }
+    monkeypatch.setattr(client.app.state.container.rag, "llm", None)
+    monkeypatch.setattr(client.app.state.container.settings, "offline_extract", True)
     resp = client.post("/api/v1/chat/query", headers=hdr, json=ajanflow_req)
     assert resp.status_code == 200, resp.text
     body = resp.json()
     # AjanFlow _Answer sözleşme alanları: is_answered, departments, citations[{source, page, department, evidence}]
     assert isinstance(body["is_answered"], bool)
     assert set(body["departments"]) <= {payload["department"]}
+    assert body["is_answered"] and body["citations"]
     for c in body["citations"]:
         assert {"source", "page", "department", "evidence"} <= set(c.keys())
         assert c["department"] == payload["department"]

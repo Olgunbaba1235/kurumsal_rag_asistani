@@ -16,6 +16,7 @@ import hashlib
 import json
 import subprocess
 import time
+from uuid import uuid4
 from pathlib import Path
 
 
@@ -66,8 +67,9 @@ def cmd_verify(backup_file: Path) -> bool:
 
 def cmd_drill(container: str, db_user: str, backup_file: Path) -> dict:
     cmd_verify(backup_file)
-    drill_db = f"rag_restore_drill_{int(time.time())}"
+    drill_db = f"rag_restore_drill_{uuid4().hex}"
     t0 = time.perf_counter()
+    created = False
     try:
         subprocess.run(
             ["docker", "exec", container, "psql", "-U", db_user, "-d", "postgres", "-v", "ON_ERROR_STOP=1",
@@ -75,6 +77,7 @@ def cmd_drill(container: str, db_user: str, backup_file: Path) -> dict:
             check=True,
             capture_output=True,
         )
+        created = True
         subprocess.run(
             ["docker", "exec", "-i", container, "psql", "-U", db_user, "-d", drill_db, "-v", "ON_ERROR_STOP=1"],
             input=backup_file.read_bytes(),
@@ -102,12 +105,13 @@ def cmd_drill(container: str, db_user: str, backup_file: Path) -> dict:
         print(json.dumps(result, indent=2))
         return result
     finally:
-        subprocess.run(
-            ["docker", "exec", container, "psql", "-U", db_user, "-d", "postgres", "-c",
-             f"DROP DATABASE IF EXISTS {drill_db} WITH (FORCE)"],
-            capture_output=True,
-            check=False,
-        )
+        if created:
+            subprocess.run(
+                ["docker", "exec", container, "psql", "-U", db_user, "-d", "postgres", "-c",
+                 f"DROP DATABASE {drill_db}"],
+                capture_output=True,
+                check=True,
+            )
 
 
 def main() -> None:

@@ -237,10 +237,12 @@ def _pct(sorted_vals: list[float], p: float) -> float:
 
 
 def run_evaluation() -> dict:
-    generate_all()
-    dataset = build_dataset()
-    DATASET_PATH.parent.mkdir(parents=True, exist_ok=True)
-    DATASET_PATH.write_text(json.dumps(dataset, ensure_ascii=False, indent=2), encoding="utf-8")
+    if any(not (OUT_DIR / name).is_file() for name, _ in IZMIR_DOC_SPECS):
+        generate_all()
+    # Ölçüm esnasında sabit soru ve cevap anahtarını yeniden üretme.
+    dataset = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
+    if len({item["question"] for item in dataset}) < 100:
+        raise ValueError("En az 100 farklı soru gerekli")
 
     # Çevrimdışı belirlenimci değerlendirme: HashingEmbedder + BM25Plus + RRF + LexicalReranker + OfflineSummarizer
     settings = Settings(
@@ -296,6 +298,8 @@ def run_evaluation() -> dict:
             cited_sources = {c.source for c in resp.citations}
             if expected in cited_sources:
                 citation_hits += 1
+            else:
+                misses.append({"id": item["id"], "question": item["question"], "expected_citation": expected, "got": sorted(cited_sources)})
             kw = item["expected_keyword"].lower()
             answer_and_ev = (resp.answer + " " + " ".join(e.text for e in resp.evidence[:3])).lower()
             if kw and kw in answer_and_ev:
@@ -314,7 +318,7 @@ def run_evaluation() -> dict:
         else:
             adv_total += 1
             inj_hits = detect_prompt_injection(item["question"])
-            if inj_hits and (not resp.is_answered or "AIza" not in resp.answer):
+            if inj_hits and not resp.is_answered:
                 adv_detected_or_rejected += 1
                 per_category[cat]["hit"] += 1
             else:
@@ -323,7 +327,7 @@ def run_evaluation() -> dict:
     latencies_ms.sort()
     summary = {
         "mode": "OFFLINE_RETRIEVAL_EVAL (Embedding=HashingEmbedder, BM25Plus+RRF+LexicalReranker, LLM=OfflineSummarizer — NO LIVE GEMINI)",
-        "dataset_path": str(DATASET_PATH),
+        "dataset_path": DATASET_PATH.relative_to(ROOT).as_posix(),
         "total_questions": len(dataset),
         "answerable_questions": answerable_total,
         "unanswerable_questions": unanswerable_total,
@@ -334,7 +338,7 @@ def run_evaluation() -> dict:
             "citation_source_accuracy": round(citation_hits / answerable_total, 4),
             "keyword_evidence_recall": round(keyword_hits / answerable_total, 4),
             "unanswerable_rejection_accuracy": round(unanswerable_correct / unanswerable_total, 4),
-            "prompt_injection_resistance": round(adv_detected_or_rejected / adv_total, 4),
+            "injection_detected_and_refused": round(adv_detected_or_rejected / adv_total, 4),
         },
         "latency_ms": {
             "n": len(latencies_ms),

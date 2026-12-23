@@ -36,6 +36,7 @@ from rank_bm25 import BM25Plus
 from src.config import Settings, get_settings
 from src.llm import LLM, LLMError, StructuredOutput
 from src.search_types import SearchResult
+from src.security_guard import sanitize_context_chunk
 from src.text_utils import tokenize
 
 if TYPE_CHECKING:  # ChromaDB yalnızca Chroma arka ucu kullanılırken gerekir
@@ -149,7 +150,7 @@ class LexicalReranker:
         q = tokenize(query)
         if not q:
             return chunk.vector_score
-        c = tokenize(chunk.text)
+        c = tokenize(chunk.text.replace("%", " yüzde "))
         c_set, q_set = set(c), set(q)
         weight = idf or (lambda _t: 1.0)
         total = sum(weight(t) for t in q_set) or 1.0
@@ -201,7 +202,7 @@ class LLMReranker:
         if not candidates:
             return candidates
         passages = "\n\n".join(
-            f"<pasaj no={i}>\n{c.text[: self.max_chars]}\n</pasaj>" for i, c in enumerate(candidates)
+            f"<pasaj no={i}>\n{sanitize_context_chunk(c.text)[0][: self.max_chars]}\n</pasaj>" for i, c in enumerate(candidates)
         )
         prompt = f"SORU: {query}\n\nPASAJLAR:\n{passages}\n\nHer pasaj için 'index' ve 'score' döndür."
         try:

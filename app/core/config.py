@@ -68,6 +68,7 @@ class ApiSettings(Settings):
 
     # ------------------------------------------------------------ Sağlayıcılar
     embedding_provider: Literal["gemini", "hashing"] = Field(default="gemini", alias="EMBEDDING_PROVIDER")
+    offline_extract: bool = Field(default=False, alias="OFFLINE_EXTRACT")
     llm_provider: Literal["gemini", "none"] = Field(default="gemini", alias="LLM_PROVIDER")
 
     # ------------------------------------------------------------ Arama

@@ -9,3 +9,8 @@ tests
 scripts/quick_check.py
 .streamlit
 *.md
+
+.env.*
+backups
+*.log
+.pytest_tmp

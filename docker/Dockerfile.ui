@@ -1,0 +1,6 @@
+FROM python:3.13-slim
+WORKDIR /app
+RUN pip install --no-cache-dir 'streamlit>=1.57,<2' 'httpx>=0.27' pandas && useradd --create-home --uid 10001 appuser
+COPY ui/pilot_app.py ui/pilot_app.py
+USER appuser
+EXPOSE 8505

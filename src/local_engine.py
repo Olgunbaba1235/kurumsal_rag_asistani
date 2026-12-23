@@ -168,9 +168,7 @@ class OfflineSummarizer:
                 if overlap:
                     scored.append((overlap - 0.15 * rank, -len(scored), clean, label))
         if not scored:
-            label, text = blocks[0]
-            first = next((self._clean(s) for s in _SENT_RE.split(text) if len(self._clean(s)) >= 25), "")
-            return f"{first} [{label}]" if first else "Yüklenen kurumsal dokümanlarda bu bilgi yer almamaktadır."
+            return "Yüklenen kurumsal dokümanlarda bu bilgi yer almamaktadır."
 
         best = sorted(scored, reverse=True)[: self.max_sentences]
         lines = [f"- {sent.rstrip('.')}. [{label}]" for _, _, sent, label in best]

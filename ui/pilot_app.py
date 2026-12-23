@@ -20,6 +20,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+DEMO = os.getenv("RAG_DEMO") == "1"
 DEFAULT_API_URL = os.getenv("RAG_API_URL", "http://127.0.0.1:8025")
 FILE_TYPES = ["pdf", "docx", "xlsx", "txt", "md"]
 SCREENS = [
@@ -163,10 +164,11 @@ def _init_state() -> None:
     st.session_state.setdefault("pilot_pending_q", None)
 
 
-def _jump_to_preview(filename: str, page: int | None, excerpt: str, doc_id: str | None = None) -> None:
+def _jump_to_preview(filename: str, page: int | None, excerpt: str, doc_id: str | None = None, department: str | None = None) -> None:
     st.session_state["pilot_preview_target"] = {
         "filename": filename,
         "doc_id": doc_id,
+        "department": department,
         "page": page,
         "excerpt": excerpt,
     }
@@ -186,12 +188,12 @@ def render_login() -> None:
     with left:
         with st.container(border=True):
             st.subheader("Kurumsal Hesap ile Giriş")
-            api_url = st.text_input("Sunucu adresi", value=st.session_state["pilot_api_url"], key="login_api_url")
+            api_url = DEFAULT_API_URL
             st.session_state["pilot_api_url"] = api_url
             with st.form("pilot_login_form"):
-                slug = st.text_input("Şirket kodu", value="ege-hassas-makine")
-                email = st.text_input("Kurumsal e-posta", value="yonetici@egehassas.test")
-                password = st.text_input("Parola", type="password", value="EgeDemo2026!")
+                slug = st.text_input("Şirket kodu", value="ege-hassas-makine" if DEMO else "")
+                email = st.text_input("Kurumsal e-posta", value="yonetici@egehassas.test" if DEMO else "")
+                password = st.text_input("Parola", type="password", value="EgeDemo2026!" if DEMO else "")
                 submitted = st.form_submit_button("Giriş yap", type="primary", width="stretch")
             if submitted:
                 try:
@@ -232,6 +234,10 @@ def render_login() -> None:
                     except PilotApiError as exc:
                         st.error(str(exc), title="Bağlantı başarısız")
 
+    if not DEMO:
+        with right:
+            st.info("Şirket kodunuzu ve erişim yetkinizi kurum yöneticinizden alabilirsiniz.")
+        return
     with right:
         with st.container(border=True):
             st.subheader("İzmir Sanayi Demo Hesapları (Sentetik)")
@@ -330,7 +336,7 @@ def render_chat(api: PilotApiClient, allowed_depts: list[str]) -> None:
                             icon=":material/visibility:",
                             key=f"prev_btn_{idx}_{r_i}",
                             on_click=_jump_to_preview,
-                            args=(ref["source"], ref.get("page"), ref.get("evidence") or ""),
+                            args=(ref["source"], ref.get("page"), ref.get("evidence") or "", None, ref.get("department")),
                             width="stretch",
                         )
 
@@ -408,13 +414,14 @@ def render_documents(api: PilotApiClient, allowed_depts: list[str], role: str) -
 
     with st.container(border=True):
         c1, c2, c3 = st.columns([3, 1, 1], vertical_alignment="bottom")
-        chosen_name = c1.selectbox("İşlem yapılacak belge", [d["filename"] for d in items], key="doc_action_pick")
-        chosen = next(d for d in items if d["filename"] == chosen_name)
+        chosen = c1.selectbox("İşlem yapılacak belge", items, format_func=_doc_label, key="doc_action_pick")
+        chosen_name = chosen["filename"]
         if c2.button("Önizle", icon=":material/visibility:", width="stretch"):
             _jump_to_preview(chosen["filename"], 1, "", chosen["id"])
             st.rerun()
         if role in ("admin", "manager"):
-            if c3.button("Sil", icon=":material/delete:", width="stretch"):
+            confirmed = st.checkbox(f"{_doc_label(chosen)} belgesini silmeyi onaylıyorum", key=f"delete_{chosen['id']}")
+            if c3.button("Sil", icon=":material/delete:", width="stretch", disabled=not confirmed) and confirmed:
                 try:
                     api.delete_document(chosen["id"])
                     st.success(f"'{chosen_name}' silindi.")
@@ -424,6 +431,10 @@ def render_documents(api: PilotApiClient, allowed_depts: list[str], role: str) -
 
 
 # --------------------------------------------------------------------------- 3. Kaynak Önizleme
+def _doc_label(doc: dict) -> str:
+    return f"{doc['filename']} · {doc['department']}"
+
+
 def render_preview(api: PilotApiClient) -> None:
     st.header("Kaynak Önizleme")
     st.caption("Cevapların dayandığı belge sayfasını ve birebir metin parçasını doğrulayın.")
@@ -439,11 +450,14 @@ def render_preview(api: PilotApiClient) -> None:
         return
 
     target = st.session_state.get("pilot_preview_target") or {}
-    names = [d["filename"] for d in items]
-    default_idx = names.index(target["filename"]) if target.get("filename") in names else 0
-
-    chosen_name = st.selectbox("Belge seçin", names, index=default_idx, key="preview_doc_select")
-    chosen = next(d for d in items if d["filename"] == chosen_name)
+    match = next((d for d in items if d["id"] == target.get("doc_id") or (
+        not target.get("doc_id") and d["filename"] == target.get("filename")
+        and d["department"] == target.get("department")
+    )), None)
+    if target and not match:
+        st.warning("Kaynak artık erişilebilir değil. Güncel belgeyi seçin.")
+    chosen = st.selectbox("Belge seçin", items, index=items.index(match) if match else 0,
+                          format_func=_doc_label, key="preview_doc_select")
 
     try:
         prev = api.preview_document(chosen["id"])
@@ -458,7 +472,7 @@ def render_preview(api: PilotApiClient) -> None:
     m3.metric("Sayfa", doc["page_count"])
     m4.metric("Parça", doc["chunk_count"])
 
-    if target.get("filename") == chosen_name and target.get("excerpt"):
+    if chosen == match and target.get("excerpt"):
         with st.container(border=True):
             st.info(
                 target["excerpt"],
@@ -466,14 +480,17 @@ def render_preview(api: PilotApiClient) -> None:
             )
 
     pages = prev.get("pages") or []
+    if not pages:
+        st.info("Bu belge için henüz önizleme yok.")
+        return
     available_pages = sorted({p["page"] or 1 for p in pages})
-    default_page = target.get("page") if target.get("filename") == chosen_name and target.get("page") in available_pages else available_pages[0]
+    default_page = target.get("page") if chosen == match and target.get("page") in available_pages else available_pages[0]
     selected_page = st.selectbox("Sayfa / Sekme", available_pages, index=available_pages.index(default_page), key="preview_page_select")
 
     for chunk in [p for p in pages if (p["page"] or 1) == selected_page]:
         with st.container(border=True):
             st.caption(f"Sayfa {chunk['page'] or 1} · Parça #{chunk['chunk_index'] + 1}")
-            st.markdown(chunk["text"])
+            st.text(chunk["text"])
 
 
 # --------------------------------------------------------------------------- 4. Departmanlar
@@ -729,8 +746,7 @@ def main() -> None:
                     api.logout()
                 except PilotApiError:
                     pass
-            st.session_state["pilot_auth"] = None
-            st.session_state["pilot_messages"] = []
+            st.session_state.clear()
             st.session_state["pilot_screen"] = "chat"
             st.rerun()
 

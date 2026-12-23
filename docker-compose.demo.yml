@@ -1,0 +1,15 @@
+services:
+  caddy:
+    profiles: [external]
+  api:
+    ports: ["127.0.0.1:8036:8000"]
+    environment:
+      GOOGLE_API_KEY: ""
+      EMBEDDING_PROVIDER: hashing
+      LLM_PROVIDER: none
+      OFFLINE_EXTRACT: "true"
+      MIN_RELEVANCE: "0.30"
+  ui:
+    ports: ["127.0.0.1:8516:8505"]
+    environment:
+      RAG_DEMO: "1"
