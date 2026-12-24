@@ -9,6 +9,8 @@ Kullanıcıyla Türkçe çalışılır.
   `uvicorn app.main:create_app --factory` (modül düzeyinde `app` nesnesi YOK, bilinçli).
 - `src/` — arka uçtan bağımsız RAG çekirdeği (belge işleme, hibrit arama, katı bağlam, atıf/güven). API ve
   Streamlit ortak kullanır. `src/` ChromaDB'yi yalnızca `src/vector_store.py` içinde import eder.
+- `src/ocr.py` — taranmış PDF sayfaları (Tesseract alt süreci, `tur+eng`). Metni olmayan ya da kısa damga + sayfayı kaplayan görüntü
+  içeren sayfalar okunur; güveni düşük sayfa indekslenmez, `documents.skipped_page_count`'a yazılır (migration 0005). PDFium kilitli kullanılır.
 - `migrations/` — Alembic: `0001` belgeler + RLS, `0002` satış analitiği tabloları + `rag_readonly` rolü.
 - Multi-Agent: `app/services/orchestrator_service.py` (`MultiAgentOrchestrator`) niyeti (DOCUMENT_ONLY/SQL_ONLY/HYBRID)
   belirler, RAG + Text-to-SQL'i `asyncio.gather` ile paralel çalıştırır, sonucu B2B raporuna sentezler

@@ -48,6 +48,15 @@ class Settings(BaseSettings):
     sample_docs_dir: Path = Field(default=Path("data/sample_docs"), alias="SAMPLE_DOCS_DIR")
     max_file_size_mb: int = Field(default=25, ge=1, alias="MAX_FILE_SIZE_MB")
 
+    # ------------------------------------------------------------ OCR (taranmış PDF)
+    # Tesseract sunucuda kuruluysa kullanılır; kurulu değilse taranmış sayfalar "okunamadı" diye raporlanır.
+    ocr_enabled: bool = Field(default=True, alias="OCR_ENABLED")
+    ocr_languages: str = Field(default="tur+eng", pattern=r"^[a-z_]{3,20}(\+[a-z_]{3,20})*$", alias="OCR_LANGUAGES")
+    ocr_dpi: int = Field(default=300, ge=100, le=400, alias="OCR_DPI")
+    # Sayfa başına birkaç saniye sürer: tek belge sunucuyu uzun süre meşgul etmesin
+    ocr_max_pages: int = Field(default=60, ge=1, le=1000, alias="OCR_MAX_PAGES")
+    ocr_page_timeout_seconds: float = Field(default=60.0, ge=5.0, le=600.0, alias="OCR_PAGE_TIMEOUT_SECONDS")
+
     # ------------------------------------------------------------ Chunking
     chunk_size: int = Field(default=1000, ge=200, alias="CHUNK_SIZE")
     chunk_overlap: int = Field(default=200, ge=0, alias="CHUNK_OVERLAP")

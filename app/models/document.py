@@ -61,6 +61,9 @@ class Document(TimestampMixin, Base):
     error: Mapped[str | None] = mapped_column(Text)
     page_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     chunk_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    # Taranmış sayfalar: OCR ile okunan ve okunamadığı için indekse girmeyen sayfa sayısı
+    ocr_page_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default=text("0"))
+    skipped_page_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default=text("0"))
 
 
 class DocumentChunk(Base):

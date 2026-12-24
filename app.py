@@ -276,6 +276,9 @@ def sidebar() -> tuple[str, list[str]]:
                 try:
                     doc, added = ws.add_bytes(f.name, f.getvalue(), dept)
                     st.toast(f"✅ {doc.filename}: {len(doc.chunks)} parça" if added else f"♻️ {f.name} zaten indeksli")
+                    if doc.skipped_pages:
+                        st.warning(f"{f.name}: {len(doc.skipped_pages)} taranmış sayfa okunamadı ve aramaya girmedi. "
+                                   "Daha net bir taramayla yeniden yükleyin.")
                 except (DocumentProcessingError, ValueError) as exc:
                     st.error(f"{f.name}: {exc}")
                 except Exception:  # noqa: BLE001 — bozuk/beklenmedik dosya uygulamayı düşürmesin

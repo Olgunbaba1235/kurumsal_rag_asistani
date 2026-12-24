@@ -8,6 +8,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+# Taranmış PDF'ler için OCR (sunucuda çalışır, belge dışarı gönderilmez)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-tur \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements-api.txt .
 RUN pip install -r requirements-api.txt
 
