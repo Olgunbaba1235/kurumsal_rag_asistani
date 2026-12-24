@@ -405,6 +405,7 @@ def render_documents(api: PilotApiClient, allowed_depts: list[str], role: str) -
             "Tür": d["file_type"].upper(),
             "Durum": "Hazır" if d["status"] == "ready" else ("İşleniyor" if d["status"] == "processing" else "Hatalı"),
             "Sayfa": d["page_count"],
+            "Okunamayan": d.get("skipped_page_count", 0),
             "Parça": d["chunk_count"],
             "Boyut (KB)": round(d["size_bytes"] / 1024, 1),
         }
@@ -471,6 +472,12 @@ def render_preview(api: PilotApiClient) -> None:
     m2.metric("Dosya Türü", doc["file_type"].upper())
     m3.metric("Sayfa", doc["page_count"])
     m4.metric("Parça", doc["chunk_count"])
+    if doc.get("skipped_page_count"):
+        st.warning(f"{doc['skipped_page_count']} taranmış sayfa okunamadı ve aramaya girmedi. "
+                   "Daha net bir taramayla yeniden yükleyin.")
+    if doc.get("ocr_page_count"):
+        st.info(f"{doc['ocr_page_count']} sayfa taranmış görüntüden okundu. "
+                "Önemli sayı ve adları belgenin aslıyla karşılaştırın.")
 
     if chosen == match and target.get("excerpt"):
         with st.container(border=True):

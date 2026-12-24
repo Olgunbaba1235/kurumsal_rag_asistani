@@ -15,6 +15,8 @@ pydantic-settings>=2.3
 # --- Belge yükleme (PDF / DOCX / XLSX) ---
 pdfplumber>=0.11
 pypdf>=5.0
+pypdfium2>=4.30  # taranmış sayfaları görüntüye çevirir (OCR); pdfplumber ile zaten gelir
+pillow>=10.0
 python-docx>=1.1
 openpyxl>=3.1
 

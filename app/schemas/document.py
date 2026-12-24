@@ -19,6 +19,8 @@ class DocumentOut(ORMModel):
     error: str | None = None
     page_count: int
     chunk_count: int
+    ocr_page_count: int = Field(default=0, description="Taranmış görüntüden okunan sayfa sayısı")
+    skipped_page_count: int = Field(default=0, description="Okunamadığı için aramaya girmeyen sayfa sayısı")
     created_at: dt.datetime
     updated_at: dt.datetime
 

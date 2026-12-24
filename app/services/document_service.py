@@ -92,7 +92,8 @@ class DocumentService:
                     Document.status == DocumentStatus.READY,
                 )
             )
-            if existing is not None and existing.content_hash == content_hash:
+            # Eksik sayfası kalan belge yeniden yüklenince tekrar işlenir (ör. OCR sonradan kuruldu)
+            if existing is not None and existing.content_hash == content_hash and not existing.skipped_page_count:
                 return existing, True
 
             doc = Document(
@@ -165,6 +166,8 @@ class DocumentService:
                         error=None,
                         page_count=processed.page_count,
                         chunk_count=len(rows),
+                        ocr_page_count=len(processed.ocr_pages),
+                        skipped_page_count=len(processed.skipped_pages),
                         updated_at=func.now(),
                     )
                 )

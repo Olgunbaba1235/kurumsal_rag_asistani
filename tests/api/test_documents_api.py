@@ -4,6 +4,7 @@ import io
 import time
 import uuid
 
+import pytest
 from openpyxl import Workbook
 from sqlalchemy import text
 
@@ -141,3 +142,29 @@ def test_list_filter_and_pagination(client, tenant_a):
     assert [d["filename"] for d in r["items"]] == ["Finans_Harcama_Proseduru.md"] and r["total"] == 1
     r = client.get("/api/v1/documents", params={"limit": 1}, headers=h(tenant_a)).json()
     assert len(r["items"]) == 1 and r["total"] == 2
+
+
+def test_scanned_pages_are_reported_and_reprocessed_once_ocr_exists(client, monkeypatch):
+    """OCR yokken eksik kalan belge, OCR kurulduktan sonra aynı dosya yeniden yüklenince tamamlanır."""
+    from src import ocr
+    from tests.test_ocr import FONT, LINES, TEXT_PAGE, pdf, scan
+
+    if FONT is None or not ocr.is_available(ocr.OcrOptions()):
+        pytest.skip("Tesseract + Türkçe dil verisi gerekli")
+    t = create_tenant(client, "tarama-co", "Tarama Co")
+    data = pdf(TEXT_PAGE, scan(LINES))
+
+    with monkeypatch.context() as m:
+        m.setattr(ocr, "_installed_languages", lambda: frozenset())
+        first = upload(client, t["api_key"], "sozlesme.pdf", data, "Genel").json()
+    assert first["outcome"] == "indexed"
+    assert (first["document"]["ocr_page_count"], first["document"]["skipped_page_count"]) == (0, 1)
+
+    second = upload(client, t["api_key"], "sozlesme.pdf", data, "Genel").json()
+    assert second["outcome"] == "indexed"
+    assert (second["document"]["ocr_page_count"], second["document"]["skipped_page_count"]) == (1, 0)
+    assert upload(client, t["api_key"], "sozlesme.pdf", data, "Genel").json()["outcome"] == "duplicate"
+
+    r = client.post("/api/v1/chat/query", json={"question": "Kilometre başına yakıt gideri ne kadar?"}, headers=h(t))
+    assert r.status_code == 200, r.text
+    assert any(c["source"] == "sozlesme.pdf" and c["page"] == 2 for c in r.json()["citations"])

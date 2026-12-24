@@ -5,6 +5,7 @@ Akış
 1. **Yükleme** — her format sayfa sayfa *Markdown metne* dönüştürülür:
    * PDF  : pdfplumber ile metin + tablolar (tablolar Markdown tabloya çevrilir,
             sayfadaki konumlarına göre sıralanır). Hata halinde pypdf'e düşülür.
+            Taranmış sayfalar OCR ile okunur (`src/ocr.py`); okunamayanlar sayılır.
    * DOCX : gövde sırayla dolaşılır (paragraf ve tablolar iç içe), başlıklar
             `#` ile işaretlenir, sayfa sonları sayılarak sayfa numarası tahmin edilir.
    * XLSX : her çalışma sayfası (sekme) bir "sayfa"dır; boş satırlarla ayrılmış
@@ -36,6 +37,7 @@ from pathlib import Path
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
+from src import ocr
 from src.config import Settings, get_settings
 
 logger = logging.getLogger(__name__)
@@ -58,6 +60,9 @@ class PageContent:
     page: int
     text: str
     sheet_name: str | None = None
+    # PDF: metin katmanı yok ya da sayfayı bir görüntü kaplıyor → OCR gerekir
+    needs_ocr: bool = False
+    from_ocr: bool = False
 
 
 @dataclass(slots=True)
@@ -82,6 +87,8 @@ class ProcessedDocument:
     department: str
     page_count: int
     chunks: list[DocumentChunk] = field(default_factory=list)
+    ocr_pages: list[int] = field(default_factory=list)
+    skipped_pages: list[int] = field(default_factory=list)
 
 
 # =============================================================== Yardımcılar
@@ -147,6 +154,21 @@ def _load_pdf(data: bytes) -> list[PageContent]:
         return _load_pdf_pypdf(data)
 
 
+_SCAN_MAX_TEXT = 200  # tarayıcı uygulaması filigranı / KEP damgası bundan uzun olmaz
+_SCAN_IMAGE_RATIO = 0.5
+
+
+def _looks_scanned(page, text: str) -> bool:  # noqa: ANN001 — pdfplumber.page.Page
+    """Metni olmayan sayfa ya da kısa bir metin (filigran, damga) + sayfayı kaplayan görüntü."""
+    if not text:
+        return True
+    if len(text) > _SCAN_MAX_TEXT:
+        return False
+    area = float(page.width) * float(page.height)
+    covered = max((abs(i["x1"] - i["x0"]) * abs(i["bottom"] - i["top"]) for i in page.images), default=0.0)
+    return area > 0 and covered / area >= _SCAN_IMAGE_RATIO
+
+
 _SOFT_WRAP_NEXT_RE = re.compile(r"^[a-zçğıöşü0-9%(\"“'‘]")
 
 
@@ -185,8 +207,8 @@ def _load_pdf_plumber(data: bytes) -> list[PageContent]:
                 cursor = max(cursor, t_bottom)
             if cursor < bottom:
                 parts.append(_unwrap_lines(page.crop((x0, cursor, x1, bottom)).extract_text() or ""))
-            text = "\n\n".join(p for p in (s.strip() for s in parts) if p)
-            pages.append(PageContent(page=number, text=_normalize_text(text)))
+            text = _normalize_text("\n\n".join(p for p in (s.strip() for s in parts) if p))
+            pages.append(PageContent(page=number, text=text, needs_ocr=_looks_scanned(page, text)))
     return pages
 
 
@@ -197,10 +219,8 @@ def _load_pdf_pypdf(data: bytes) -> list[PageContent]:
         reader = PdfReader(io.BytesIO(data))
         if reader.is_encrypted:
             reader.decrypt("")
-        return [
-            PageContent(page=i, text=_normalize_text(_unwrap_lines(p.extract_text() or "")))
-            for i, p in enumerate(reader.pages, start=1)
-        ]
+        texts = [_normalize_text(_unwrap_lines(p.extract_text() or "")) for p in reader.pages]
+        return [PageContent(page=i, text=t, needs_ocr=not t) for i, t in enumerate(texts, start=1)]
     except Exception as exc:  # noqa: BLE001
         raise DocumentProcessingError(f"PDF okunamadı: {exc}") from exc
 
@@ -324,8 +344,32 @@ LOADERS: dict[str, Callable[[bytes], list[PageContent]]] = {
 SUPPORTED_EXTENSIONS: tuple[str, ...] = tuple(LOADERS)
 
 
-def load_pages(filename: str, data: bytes) -> list[PageContent]:
-    """Dosyayı okuyup içi dolu sayfaları döndürür."""
+def _apply_ocr(data: bytes, pages: list[PageContent], settings: Settings) -> list[int]:
+    """Taranmış sayfaları yerinde doldurur. Dönen: içeriği okunamadığı için eksik kalan sayfalar."""
+    pending = [p for p in pages if p.needs_ocr]
+    if not pending:
+        return []
+    options = ocr.OcrOptions(settings.ocr_languages, settings.ocr_dpi, settings.ocr_page_timeout_seconds)
+    if not settings.ocr_enabled or not ocr.is_available(options):
+        return [p.page for p in pending if not ocr.is_blank(data, p.page)]
+    skipped: list[int] = []
+    for order, page in enumerate(pending):
+        if order >= settings.ocr_max_pages:
+            if not ocr.is_blank(data, page.page):
+                skipped.append(page.page)
+            continue
+        text = ocr.read_page(data, page.page, options)
+        if text is None:
+            skipped.append(page.page)
+            continue
+        text = _normalize_text(_unwrap_lines(text))
+        if len(text) > len(page.text):  # filigran/damga OCR metninin içinde zaten var
+            page.text, page.from_ocr = text, True
+    return skipped
+
+
+def read_document(filename: str, data: bytes, settings: Settings) -> tuple[list[PageContent], list[int]]:
+    """Dosyayı okur. Dönen: (içi dolu sayfalar, okunamayan sayfa numaraları)."""
     ext = Path(filename).suffix.lower()
     loader = LOADERS.get(ext)
     if loader is None:
@@ -334,11 +378,22 @@ def load_pages(filename: str, data: bytes) -> list[PageContent]:
         )
     if not data:
         raise DocumentProcessingError(f"'{filename}' boş bir dosya.")
-    pages = [p for p in loader(data) if p.text]
+    all_pages = loader(data)
+    skipped = _apply_ocr(data, all_pages, settings)
+    pages = [p for p in all_pages if p.text]
     if not pages:
-        hint = " (taranmış/görsel bir PDF olabilir)" if ext == ".pdf" else " (dosya yalnızca boşluk içeriyor)"
+        hint = (
+            " (taranmış/görsel PDF okunamadı; daha net taranmış ya da metin içeren bir PDF yükleyin)"
+            if ext == ".pdf"
+            else " (dosya yalnızca boşluk içeriyor)"
+        )
         raise DocumentProcessingError(f"'{filename}' içinden metin çıkarılamadı{hint}.")
-    return pages
+    return pages, skipped
+
+
+def load_pages(filename: str, data: bytes, settings: Settings | None = None) -> list[PageContent]:
+    """Dosyayı okuyup içi dolu sayfaları döndürür."""
+    return read_document(filename, data, settings or get_settings())[0]
 
 
 # =============================================================== Bloklama
@@ -486,7 +541,7 @@ def process_document(
 
     name = Path(filename).name
     file_type = Path(name).suffix.lower().lstrip(".")
-    pages = load_pages(name, data)
+    pages, skipped_pages = read_document(name, data, settings)
     doc_id = compute_doc_id(data)
     chunker = SmartChunker(settings.chunk_size, settings.chunk_overlap)
     chunks = chunker.chunk(pages, source=name, department=department, doc_id=doc_id, file_type=file_type)
@@ -494,7 +549,12 @@ def process_document(
         raise DocumentProcessingError(f"'{name}' içinden anlamlı metin parçası çıkarılamadı.")
 
     logger.info("%s → %d sayfa, %d parça (%s)", name, len(pages), len(chunks), department)
-    return ProcessedDocument(name, doc_id, file_type, department, len(pages), chunks)
+    if skipped_pages:
+        logger.warning("%s: %d taranmış sayfa okunamadı: %s", name, len(skipped_pages), skipped_pages[:20])
+    return ProcessedDocument(
+        name, doc_id, file_type, department, len(pages), chunks,
+        ocr_pages=[p.page for p in pages if p.from_ocr], skipped_pages=skipped_pages,
+    )
 
 
 def process_file(path: str | Path, department: str, settings: Settings | None = None) -> ProcessedDocument:
