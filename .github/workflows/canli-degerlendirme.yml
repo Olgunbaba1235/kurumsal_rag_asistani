@@ -1,0 +1,118 @@
+# Canlı değerlendirme — kullanıcının bilgisayarı gerekmez.
+# GitHub'da: Actions → "Canlı değerlendirme" → Run workflow.
+# Gerekli: depo sırrı GOOGLE_API_KEY (Settings → Secrets and variables → Actions). Sır kayıtlarda maskelenir.
+# Yaptığı: docker compose (PostgreSQL 16 + pgvector + Redis + API, yanıtlar flash-lite) → 105 soruluk İzmir seti
+# (scripts/eval_live.py) → pilot arayüz ekran görüntüleri → sonuçları `eval/canli-<run>` dalına yazar.
+# Yalnızca SENTETİK demo belgeleri gönderilir (ücretsiz Gemini katmanında içerik Google tarafından kullanılabilir).
+name: Canlı değerlendirme
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "En çok kaç soru (0 = 105'in hepsi)"
+        default: "0"
+      resume_branch:
+        description: "Yarım kalan koşuyu sürdür: önceki sonuç dalı (ör. eval/canli-123), boş = yeni koşu"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: canli-degerlendirme
+  cancel-in-progress: false
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Anahtar kontrolü
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: |
+          if [ -z "$GOOGLE_API_KEY" ]; then
+            echo "::error::GOOGLE_API_KEY depo sırrı tanımlı değil (Settings → Secrets and variables → Actions → New repository secret)."
+            exit 1
+          fi
+
+      - name: Ortam dosyası (.env — commit edilmez)
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: |
+          {
+            echo "GOOGLE_API_KEY=$GOOGLE_API_KEY"
+            echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)"
+            echo "APP_DB_PASSWORD=$(openssl rand -hex 24)"
+            echo "ADMIN_API_KEY=$(openssl rand -hex 24)"
+            echo "API_PORT=8000"
+            echo "API_WORKERS=1"
+            echo "UPSTREAM_RETRY_BASE_SECONDS=5"
+          } > .env
+
+      - name: Docker (PostgreSQL 16 + pgvector + Redis + API)
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.eval.yml up -d --build
+          for i in $(seq 1 60); do
+            curl -fs http://localhost:8000/api/v1/health >/dev/null && break
+            sleep 5
+          done
+          curl -fs http://localhost:8000/api/v1/health
+          docker compose exec -T api alembic current
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Araçlar
+        run: |
+          pip install "httpx>=0.27" "streamlit>=1.57,<2" pandas "playwright>=1.49"
+          python -m playwright install --with-deps chromium
+
+      - name: Önceki sonuç (devam)
+        if: inputs.resume_branch != ''
+        run: |
+          git fetch --depth=1 origin "${{ inputs.resume_branch }}"
+          git checkout FETCH_HEAD -- eval/results/izmir_live.json
+
+      - name: 105 soru (canlı Gemini)
+        run: |
+          extra=""
+          [ -f eval/results/izmir_live.json ] && extra="--resume eval/results/izmir_live.json"
+          python scripts/eval_live.py --api http://localhost:8000/api/v1 --out eval/results/izmir_live.json \
+            --llm-label gemini-3.5-flash-lite --limit "${{ inputs.limit }}" $extra
+
+      - name: Pilot arayüz ekran görüntüleri
+        continue-on-error: true
+        env:
+          RAG_DEMO: "1"
+          RAG_API_URL: http://127.0.0.1:8000
+        run: |
+          nohup streamlit run ui/pilot_app.py --server.port 8505 --server.headless true \
+            --browser.gatherUsageStats false > streamlit.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs http://localhost:8505/_stcore/health >/dev/null && break; sleep 2; done
+          python scripts/screenshots_pilot.py --url http://localhost:8505 --out docs/img
+
+      - name: API günlüğü
+        if: always()
+        run: docker compose logs api --no-color > api.log 2>&1 || true
+
+      - name: Sonuçları dala yaz
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "eval/canli-${{ github.run_id }}"
+          git add eval/results/izmir_live.json eval/results/izmir_live.md docs/img/pilot_*.png 2>/dev/null || true
+          mkdir -p eval/logs && cp api.log streamlit.log eval/logs/ 2>/dev/null || true
+          grep -l "AIza" eval/logs/* 2>/dev/null | xargs -r rm -f
+          git add eval/logs 2>/dev/null || true
+          git status --short
+          git diff --cached --quiet && { echo "Yazılacak sonuç yok."; exit 0; }
+          git commit -m "Canlı değerlendirme sonuçları (run ${{ github.run_id }})"
+          git push origin "eval/canli-${{ github.run_id }}"
+          echo "Sonuç dalı: eval/canli-${{ github.run_id }}" >> "$GITHUB_STEP_SUMMARY"
+          [ -f eval/results/izmir_live.md ] && cat eval/results/izmir_live.md >> "$GITHUB_STEP_SUMMARY" || true
