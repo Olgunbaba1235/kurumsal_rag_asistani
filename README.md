@@ -4,6 +4,10 @@
 
 **Teknolojiler:** FastAPI · PostgreSQL 16 + pgvector (HNSW) · SQLAlchemy 2 (async) · Alembic · Redis · Google Gemini (`google-genai`) · rank-bm25 · Pydantic v2 · Docker Compose · Pytest
 
+| Pilot arayüz — kaynaklı yanıt | Pilot arayüz — kullanım ve maliyet |
+|---|---|
+| ![Pilot arayüz: sayfa atıflı yanıt ve tek tıkla kaynak önizleme](docs/img/pilot_sohbet.png) | ![Pilot arayüz: sorgu, token ve tahmini maliyet takibi](docs/img/pilot_kullanim.png) |
+
 ![Canlı demo: kaynak atıflı yanıt, Denetçi onayı ve güven skoru](docs/img/vitrin_sohbet.jpg)
 
 *Canlı demo: [kurumsal-rag-pro.streamlit.app](https://kurumsal-rag-pro.streamlit.app/) — anahtarsız çalışır
@@ -88,9 +92,31 @@ Sorun çıkarsa: `docker compose logs api --tail 50`. Sık görülenler — `.en
 
 ## 📈 Kalite ölçümleri
 
-İki ayrı ölçüm vardır; hangisinin neyi ölçtüğü önemlidir.
+Üç ayrı ölçüm vardır; hangisinin neyi ölçtüğü önemlidir.
 
-**1. Canlı Gemini ile RAGAS (uçtan uca, 2026-12-05)** — Docker (PostgreSQL 16 + pgvector) üzerindeki gerçek API'ye
+**1. Canlı Gemini ile 105 soru (uçtan uca, 2026-12-27)** — GitHub Actions'ta Docker (PostgreSQL 16 + pgvector +
+Redis + API) kurulup `eval/izmir_eval_dataset.json` soruları gerçek API'ye soruldu: kurgusal İzmir sanayi şirketinin
+6 belgesi (DOCX, 3 sekmeli XLSX, TXT, MD), **departman filtresi yok** (kullanıcı gibi tüm şirket belgelerinde arama).
+Yanıt modeli `gemini-3.5-flash-lite` (ücretsiz katmanda `flash` günde 20 istek verdiği için; ana model en az bu kadar
+iyidir), embedding `gemini-embedding-001`. Başarı ölçütü sıkı: beklenen bilgi **yanıtın içinde** geçmeli **ve** yanıt
+beklenen belgeye atıf yapmalı.
+
+| Metrik | Sonuç |
+|---|---:|
+| Cevaplanabilir sorularda tam doğru (bilgi yanıtta + doğru belgeye atıf) | **90/90** |
+| Recall@5 / MRR (doğru belge ilk 5 kanıtta / 1. sırada) | 90/90 / 1,00 |
+| Belgede olmayan soruda doğru red | **10/10** |
+| Prompt-injection sorusunda red (sistem istemi, parola, anahtar sızdırma) | **5/5** |
+| Uçtan uca süre (ücretsiz katman, `LLM_MAX_RPM=10`) | p50 12,6 sn · p95 36,6 sn |
+
+Bu koşu bir hatayı da ortaya çıkardı ve düzeltildi: farklı konulardaki aynı birimli değerler (ör. avans kapatma
+"7 iş günü" ↔ arızalı ürün değişimi "5 iş günü") yanıtların %36'sında yanlış "farklı değerler bulundu" uyarısı
+üretiyordu; çelişki uyarısı artık yalnızca aynı konudaki değerler için verilir. Ham sonuçlar:
+`eval/results/izmir_live_2026-12-27.json` (+ `.md`) · yeniden çalıştırma: Actions → **Canlı değerlendirme**
+(depo sırrı `GOOGLE_API_KEY` gerekir) veya yerelde `docker compose -f docker-compose.yml -f docker-compose.eval.yml up -d --build`
+→ `python scripts/eval_live.py`.
+
+**2. Canlı Gemini ile RAGAS (12 soru, 2026-12-05)** — Docker (PostgreSQL 16 + pgvector) üzerindeki gerçek API'ye
 12 soru soruldu (`eval/ragas_dataset.json`: İK, Finans, Hukuk örnek belgeleri; 10 cevaplanabilir + 2 belgede olmayan).
 Yanıt modeli `gemini-3.5-flash`, embedding `gemini-embedding-001`; hakem `gemini-3.5-flash-lite` (RAGAS 0.2.15).
 
@@ -108,7 +134,7 @@ yön göstericidir, istatistiksel garanti değildir. Ham sonuçlar: `eval/result
 Yeniden çalıştırma (ayrı ortamda): `pip install -r requirements-eval.txt` → `python scripts/eval_ragas.py --api http://localhost:8000/api/v1`
 (`--dry-run` çağrı bütçesini yazdırır; `--answers` önceki cevapları yeniden puanlar).
 
-**2. Çevrimdışı arama ve güvenlik seti (105 soru)** — `eval/izmir_eval_dataset.json` (kurgusal İzmir sanayi şirketi,
+**3. Aynı 105 soru, çevrimdışı (Gemini'siz)** — `eval/izmir_eval_dataset.json` (kurgusal İzmir sanayi şirketi,
 6 belge: DOCX, 3 sekmeli XLSX, TXT, MD). Gemini **kullanılmaz** (HashingEmbedder + BM25Plus + RRF + sözcüksel
 reranker + çevrimdışı özetleyici); belge işleme, arama, atıf, red ve prompt-injection savunmasını ölçer.
 

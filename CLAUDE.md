@@ -54,7 +54,10 @@ Doğrulanmamış / bilinen açıklar:
   PostgreSQL 18'i üzerinde.
 - Gemini canlı doğrulandı: 2026-12-04 Docker e2e ve 2026-12-05 RAGAS (12 soru; sadakat 0,95, doğruluk 0,84, bağlam 1,00,
   red 2/2 → `eval/results/ragas_2026-12-05.json`, betik `scripts/eval_ragas.py`, ayrı ortam `requirements-eval.txt`:
-  ragas 0.2.x LangChain 0.3 hattı ister). `MIN_RELEVANCE=0.30` canlı modelle 105 soruluk sette kalibre edilmedi.
+  ragas 0.2.x LangChain 0.3 hattı ister). 105 soruluk İzmir seti 2026-12-27'de canlı (flash-lite, departman filtresiz)
+  105/105 → `eval/results/izmir_live_2026-12-27.json`. Tekrar: Actions → "Canlı değerlendirme" (`canli-degerlendirme.yml`,
+  depo sırrı `GOOGLE_API_KEY`; sonuçlar `eval/canli-<run>` dalına; `resume_branch` ile kota sonrası devam) ya da
+  `docker-compose.eval.yml` + `scripts/eval_live.py`. Çelişki uyarısı aynı konu şartı ister (`security_guard`).
   Ücretsiz katmanda yanıt ~37 sn; gerçek müşteri verisi ücretsiz anahtarla işlenmemeli (Google içeriği kullanabilir).
 - `app.py` = vitrin arayüzü: `src/local_engine.py` (bellek içi depo + `HybridRetriever` + `RAGEngine`; anahtar yoksa
   `OfflineSummarizer` yalnızca bağlam cümlelerini atıfla aktarır), `ui/showcase_theme.py` (CSS, HTML kartlar — tüm
@@ -198,9 +201,8 @@ Doğrulanmamış / bilinen açıklar:
 
 ## Sıradaki adım
 
-1. `faz2/pilot-entegrasyon` (pilot işi 5e063bf + commit edilmemiş pilot düzeltmeleri + `faz2/ragas-eval` + belge
-   güncellemeleri) CI'da yeşil → kullanıcı onayıyla main'e. `faz3/entegrasyonlar` ayrı, birleştirilmedi.
-2. Ücretli Gemini anahtarıyla 105 soruluk İzmir setinin canlı koşusu, yanıt süresinin ücretli katmanda ölçümü,
+1. Pilot entegrasyonu ve canlı değerlendirme main'de (2026-12-27). `faz3/entegrasyonlar` ayrı, birleştirilmedi.
+2. Ücretli Gemini anahtarıyla ana modelin (flash) 105 soruda ölçümü, yanıt süresinin ücretli katmanda ölçümü,
    "Bunu mu sormak istediniz?" öneri kalitesi. B2B arayüz (`/agent/query`) henüz öneri göstermiyor.
 3. Sonraki faz adayları: SSE akışlı sohbet · kuyruk tabanlı ingestion (Arq) ·
    kullanıcı düzeyinde departman yetkileri (SSO/OIDC).

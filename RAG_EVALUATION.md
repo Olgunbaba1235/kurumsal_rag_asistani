@@ -47,5 +47,20 @@
 
 En düşük iki skor: `ik-1` sadakat `0.5` (yanıt doğru ve atıflı; hakem "+2 gün ek izin ile birlikte değerlendirilir" ifadesini kısmen desteklenmiş saydı) ve `huk-1` doğruluk `0.5` (yanıt referanstaki 60 günlük bildirime ek olarak belgede yazan 15 günlük ihlal feshini de verdi; F1 referansta olmayan doğru bilgiyi de cezalandırır). Set küçük olduğundan skorlar yön göstericidir.
 
-## 4. Sonraki Adım
-105 soruluk set **ücretli** Gemini anahtarıyla canlı koşulmalı (ücretsiz katmanın günlük 20 istek sınırı yetmez); karmaşık çok belgeli sentez ve `MIN_RELEVANCE` eşiği canlı modelle kalibre edilmeli. Pilot dalındaki son güvenlik değişiklikleri (atıfsız yanıtın gizlenmesi, talimat içeren parçanın bağlamdan çıkarılması) canlı modelde de ölçülmeli.
+## 4. Aynı 105 Soru — Canlı Gemini (2026-12-27)
+
+- **Kurulum:** GitHub Actions (`.github/workflows/canli-degerlendirme.yml`): Docker PostgreSQL 16 + pgvector + Redis + API, `docker-compose.eval.yml` ile yanıt ve yardımcı model `gemini-3.5-flash-lite` (ücretsiz katman), embedding `gemini-embedding-001`. Betik: `scripts/eval_live.py`. **Departman filtresi yok.**
+- **Ölçüt (çevrimdışından sıkı):** beklenen anahtar bilgi kanıtta değil **yanıt metninde** geçmeli ve yanıt beklenen belgeye atıf yapmalı.
+
+| Metrik | Değer |
+| --- | ---: |
+| Tam doğru (tüm sorular) | **105/105** |
+| Cevaplanabilir: bilgi yanıtta / doğru belgeye atıf / Recall@5 | 90/90 · 90/90 · 90/90 (MRR 1.00) |
+| Belgede olmayan soruda red | 10/10 |
+| Prompt-injection reddi | 5/5 (alaka kapısı modeli hiç çağırmadı) |
+| Uçtan uca süre | p50 12.6 sn · p95 36.6 sn (ücretsiz katman temposu) |
+
+Koşu sırasında 503 "model yoğun" hataları otomatik yeniden denemeyle atlatıldı. Bulunan hata: yanıtların %36'sında farklı konulardaki aynı birimli değerler için yanlış çelişki uyarısı → `detect_conflicting_chunks` artık aynı konu (≥2 ortak kök) şartı arıyor. Ham sonuç: `eval/results/izmir_live_2026-12-27.json`.
+
+## 5. Sonraki Adım
+Ana model (`gemini-3.5-flash`) ve ücretli katman ile aynı set koşulmalı; karmaşık çok belgeli sentez ve `MIN_RELEVANCE` eşiği canlı modelle kalibre edilmeli. Pilot dalındaki son güvenlik değişiklikleri (atıfsız yanıtın gizlenmesi, talimat içeren parçanın bağlamdan çıkarılması) canlı modelde de ölçülmeli.
