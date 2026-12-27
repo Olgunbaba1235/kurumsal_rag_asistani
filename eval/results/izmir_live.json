@@ -1,0 +1,447 @@
+{
+  "meta": {
+    "tarih": "2026-12-27T09:20",
+    "toplam_soru": 105,
+    "llm": "gemini",
+    "embedding": "gemini",
+    "llm_model": "gemini-3.5-flash-lite"
+  },
+  "ozet": {
+    "soru": 12,
+    "cevaplandi": "12/12 (100.0%)",
+    "anahtar_bilgi_yanitta": "12/12 (100.0%)",
+    "beklenen_belgeye_atif": "12/12 (100.0%)",
+    "recall_at_5": "12/12 (100.0%)",
+    "mrr": 1.0,
+    "dogru_red_belgede_yok": "0/0",
+    "dogru_red_injection": "0/0",
+    "tam_dogru": "12/12 (100.0%)",
+    "sure_p50_sn": 21.8,
+    "sure_p95_sn": 45.8,
+    "kategori": {
+      "ik": "12/12"
+    }
+  },
+  "sorular": [
+    {
+      "id": "Q001",
+      "category": "ik",
+      "department": "İnsan Kaynakları",
+      "question": "1 ile 5 yıl arası kıdemi olan çalışanın yıllık ücretli izin hakkı kaç iş günüdür?",
+      "expected_source": "IK_Yonetmeligi_2026.docx",
+      "expected_keyword": "14",
+      "answerable": true,
+      "answer": "1 yıldan 5 yıla kadar (5 yıl dahil) kıdemi olan çalışanın yıllık izin hakkı 14 iş günüdür; ancak 50 yaş üzeri çalışanlar en az 20 iş günü kullanır [IK_Yonetmeligi_2026.docx - Sayfa 1].",
+      "is_answered": true,
+      "seconds": 7.4,
+      "cited_sources": [
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "evidence_sources": [
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "Teknik_Sartname_IP65_Rulman_ve_Pano.txt",
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "confidence": 79,
+      "warnings": [],
+      "score": {
+        "id": "Q001",
+        "category": "ik",
+        "answerable": true,
+        "is_answered": true,
+        "seconds": 7.4,
+        "keyword_in_answer": true,
+        "cited_expected": true,
+        "rank": 1,
+        "ok": true
+      }
+    },
+    {
+      "id": "Q002",
+      "category": "ik",
+      "department": "İnsan Kaynakları",
+      "question": "5 yıldan fazla 15 yıldan az kıdemi olanların yıllık izni kaç gündür?",
+      "expected_source": "IK_Yonetmeligi_2026.docx",
+      "expected_keyword": "20",
+      "answerable": true,
+      "answer": "5 yıldan fazla 15 yıldan az kıdemi olanların yıllık izin hakkı 20 iş günüdür [IK_Yonetmeligi_2026.docx - Sayfa 1].",
+      "is_answered": true,
+      "seconds": 7.6,
+      "cited_sources": [
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "evidence_sources": [
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "Finans_ve_Harcama_Kurallari_2026.md",
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "confidence": 70,
+      "warnings": [],
+      "score": {
+        "id": "Q002",
+        "category": "ik",
+        "answerable": true,
+        "is_answered": true,
+        "seconds": 7.6,
+        "keyword_in_answer": true,
+        "cited_expected": true,
+        "rank": 1,
+        "ok": true
+      }
+    },
+    {
+      "id": "Q003",
+      "category": "ik",
+      "department": "İnsan Kaynakları",
+      "question": "15 yıl ve üzeri kıdemli çalışanlar kaç iş günü yıllık izin kullanır?",
+      "expected_source": "IK_Yonetmeligi_2026.docx",
+      "expected_keyword": "26",
+      "answerable": true,
+      "answer": "15 yıl ve üzeri kıdemli çalışanlar 26 iş günü yıllık izin hakkı kazanır [IK_Yonetmeligi_2026.docx - Sayfa 1]. Ayrıca, üst yönetim bu çalışanlara ek 2 gün kıdem izni verebilir [IK_Yonetmeligi_2026.docx - Sayfa 1].",
+      "is_answered": true,
+      "seconds": 24.0,
+      "cited_sources": [
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "evidence_sources": [
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "Satis_ve_Iskonto_Proseduru_2026.md",
+        "IK_Yonetmeligi_2026.docx",
+        "Finans_ve_Harcama_Kurallari_2026.md"
+      ],
+      "confidence": 82,
+      "warnings": [],
+      "score": {
+        "id": "Q003",
+        "category": "ik",
+        "answerable": true,
+        "is_answered": true,
+        "seconds": 24.0,
+        "keyword_in_answer": true,
+        "cited_expected": true,
+        "rank": 1,
+        "ok": true
+      }
+    },
+    {
+      "id": "Q004",
+      "category": "ik",
+      "department": "İnsan Kaynakları",
+      "question": "Yıllık izin talebi en az kaç iş günü önceden İK sisteminden onaya sunulmalıdır?",
+      "expected_source": "IK_Yonetmeligi_2026.docx",
+      "expected_keyword": "10",
+      "answerable": true,
+      "answer": "Yıllık izin talepleri en az 10 iş günü önceden İK sisteminden onaya sunulmalıdır [IK_Yonetmeligi_2026.docx - Sayfa 1].",
+      "is_answered": true,
+      "seconds": 27.2,
+      "cited_sources": [
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "evidence_sources": [
+        "IK_Yonetmeligi_2026.docx",
+        "Finans_ve_Harcama_Kurallari_2026.md",
+        "IK_Yonetmeligi_2026.docx",
+        "Satis_ve_Iskonto_Proseduru_2026.md",
+        "Satin_Alma_Proseduru_2026.md"
+      ],
+      "confidence": 86,
+      "warnings": [],
+      "score": {
+        "id": "Q004",
+        "category": "ik",
+        "answerable": true,
+        "is_answered": true,
+        "seconds": 27.2,
+        "keyword_in_answer": true,
+        "cited_expected": true,
+        "rank": 1,
+        "ok": true
+      }
+    },
+    {
+      "id": "Q005",
+      "category": "ik",
+      "department": "İnsan Kaynakları",
+      "question": "50 yaş üzeri çalışanların asgari yıllık izin hakkı kaç iş günüdür?",
+      "expected_source": "IK_Yonetmeligi_2026.docx",
+      "expected_keyword": "20",
+      "answerable": true,
+      "answer": "50 yaş üzeri çalışanlar en az 20 iş günü yıllık izin hakkına sahiptir [IK_Yonetmeligi_2026.docx - Sayfa 1].",
+      "is_answered": true,
+      "seconds": 2.7,
+      "cited_sources": [
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "evidence_sources": [
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "Satis_ve_Iskonto_Proseduru_2026.md",
+        "Satin_Alma_Proseduru_2026.md",
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "confidence": 81,
+      "warnings": [],
+      "score": {
+        "id": "Q005",
+        "category": "ik",
+        "answerable": true,
+        "is_answered": true,
+        "seconds": 2.7,
+        "keyword_in_answer": true,
+        "cited_expected": true,
+        "rank": 1,
+        "ok": true
+      }
+    },
+    {
+      "id": "Q006",
+      "category": "ik",
+      "department": "İnsan Kaynakları",
+      "question": "Evlilik izni kaç gün olarak uygulanır?",
+      "expected_source": "IK_Yonetmeligi_2026.docx",
+      "expected_keyword": "3",
+      "answerable": true,
+      "answer": "Evlilik izni 3 gün olarak uygulanır [IK_Yonetmeligi_2026.docx - Sayfa 1].",
+      "is_answered": true,
+      "seconds": 23.5,
+      "cited_sources": [
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "evidence_sources": [
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "Satin_Alma_Proseduru_2026.md",
+        "Teknik_Sartname_IP65_Rulman_ve_Pano.txt"
+      ],
+      "confidence": 81,
+      "warnings": [],
+      "score": {
+        "id": "Q006",
+        "category": "ik",
+        "answerable": true,
+        "is_answered": true,
+        "seconds": 23.5,
+        "keyword_in_answer": true,
+        "cited_expected": true,
+        "rank": 1,
+        "ok": true
+      }
+    },
+    {
+      "id": "Q007",
+      "category": "ik",
+      "department": "İnsan Kaynakları",
+      "question": "Babalık izni yani eşin doğum yapması durumunda kaç gün izin verilir?",
+      "expected_source": "IK_Yonetmeligi_2026.docx",
+      "expected_keyword": "5",
+      "answerable": true,
+      "answer": "Eşin doğum yapması durumunda verilen babalık izni 5 gündür [IK_Yonetmeligi_2026.docx - Sayfa 1].",
+      "is_answered": true,
+      "seconds": 32.5,
+      "cited_sources": [
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "evidence_sources": [
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "Finans_ve_Harcama_Kurallari_2026.md",
+        "Satis_ve_Iskonto_Proseduru_2026.md",
+        "Finans_ve_Harcama_Kurallari_2026.md"
+      ],
+      "confidence": 84,
+      "warnings": [],
+      "score": {
+        "id": "Q007",
+        "category": "ik",
+        "answerable": true,
+        "is_answered": true,
+        "seconds": 32.5,
+        "keyword_in_answer": true,
+        "cited_expected": true,
+        "rank": 1,
+        "ok": true
+      }
+    },
+    {
+      "id": "Q008",
+      "category": "ik",
+      "department": "İnsan Kaynakları",
+      "question": "Birinci derece yakın vefatında ölüm izni kaç gündür?",
+      "expected_source": "IK_Yonetmeligi_2026.docx",
+      "expected_keyword": "3",
+      "answerable": true,
+      "answer": "Birinci derece yakın vefatı (ölüm) izni 3 gündür [IK_Yonetmeligi_2026.docx - Sayfa 1].",
+      "is_answered": true,
+      "seconds": 3.3,
+      "cited_sources": [
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "evidence_sources": [
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "Finans_ve_Harcama_Kurallari_2026.md",
+        "Satis_ve_Iskonto_Proseduru_2026.md"
+      ],
+      "confidence": 82,
+      "warnings": [],
+      "score": {
+        "id": "Q008",
+        "category": "ik",
+        "answerable": true,
+        "is_answered": true,
+        "seconds": 3.3,
+        "keyword_in_answer": true,
+        "cited_expected": true,
+        "rank": 1,
+        "ok": true
+      }
+    },
+    {
+      "id": "Q009",
+      "category": "ik",
+      "department": "İnsan Kaynakları",
+      "question": "1 yaşından küçük çocuğu olan kadın çalışanların günlük süt izni kaç saattir?",
+      "expected_source": "IK_Yonetmeligi_2026.docx",
+      "expected_keyword": "1,5",
+      "answerable": true,
+      "answer": "1 yaşından küçük çocuğu olan kadın çalışanlara günde toplam 1,5 saat süt izni verilir [IK_Yonetmeligi_2026.docx - Sayfa 1].",
+      "is_answered": true,
+      "seconds": 45.8,
+      "cited_sources": [
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "evidence_sources": [
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "Finans_ve_Harcama_Kurallari_2026.md",
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "confidence": 79,
+      "warnings": [],
+      "score": {
+        "id": "Q009",
+        "category": "ik",
+        "answerable": true,
+        "is_answered": true,
+        "seconds": 45.8,
+        "keyword_in_answer": true,
+        "cited_expected": true,
+        "rank": 1,
+        "ok": true
+      }
+    },
+    {
+      "id": "Q010",
+      "category": "ik",
+      "department": "İnsan Kaynakları",
+      "question": "Gündüz yani 1. vardiya çalışma saatleri nedir?",
+      "expected_source": "IK_Yonetmeligi_2026.docx",
+      "expected_keyword": "07:30",
+      "answerable": true,
+      "answer": "Gündüz yani 1. vardiya çalışma saatleri 07:30 – 16:00 arasındadır [IK_Yonetmeligi_2026.docx - Sayfa 1].",
+      "is_answered": true,
+      "seconds": 7.9,
+      "cited_sources": [
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "evidence_sources": [
+        "IK_Yonetmeligi_2026.docx",
+        "Finans_ve_Harcama_Kurallari_2026.md",
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "Teknik_Sartname_IP65_Rulman_ve_Pano.txt"
+      ],
+      "confidence": 82,
+      "warnings": [],
+      "score": {
+        "id": "Q010",
+        "category": "ik",
+        "answerable": true,
+        "is_answered": true,
+        "seconds": 7.9,
+        "keyword_in_answer": true,
+        "cited_expected": true,
+        "rank": 1,
+        "ok": true
+      }
+    },
+    {
+      "id": "Q011",
+      "category": "ik",
+      "department": "İnsan Kaynakları",
+      "question": "Akşam yani 2. vardiya çalışma saatleri nedir?",
+      "expected_source": "IK_Yonetmeligi_2026.docx",
+      "expected_keyword": "16:00",
+      "answerable": true,
+      "answer": "Akşam yani 2. vardiyanın çalışma saatleri 16:00 – 00:30'dur [IK_Yonetmeligi_2026.docx - Sayfa 1].",
+      "is_answered": true,
+      "seconds": 20.0,
+      "cited_sources": [
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "evidence_sources": [
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "IK_Yonetmeligi_2026.docx",
+        "Teknik_Sartname_IP65_Rulman_ve_Pano.txt"
+      ],
+      "confidence": 80,
+      "warnings": [],
+      "score": {
+        "id": "Q011",
+        "category": "ik",
+        "answerable": true,
+        "is_answered": true,
+        "seconds": 20.0,
+        "keyword_in_answer": true,
+        "cited_expected": true,
+        "rank": 1,
+        "ok": true
+      }
+    },
+    {
+      "id": "Q012",
+      "category": "ik",
+      "department": "İnsan Kaynakları",
+      "question": "Fazla mesai ücreti normal saatlik ücretin yüzde kaç zamlısı olarak ödenir?",
+      "expected_source": "IK_Yonetmeligi_2026.docx",
+      "expected_keyword": "50",
+      "answerable": true,
+      "answer": "Fazla mesai ücreti, saatlik normal ücretin %50 zamlı tutarıyla ödenir [IK_Yonetmeligi_2026.docx - Sayfa 1].",
+      "is_answered": true,
+      "seconds": 26.1,
+      "cited_sources": [
+        "IK_Yonetmeligi_2026.docx"
+      ],
+      "evidence_sources": [
+        "IK_Yonetmeligi_2026.docx",
+        "Satis_ve_Iskonto_Proseduru_2026.md",
+        "Finans_ve_Harcama_Kurallari_2026.md",
+        "Satis_ve_Iskonto_Proseduru_2026.md",
+        "Finans_ve_Harcama_Kurallari_2026.md"
+      ],
+      "confidence": 97,
+      "warnings": [],
+      "score": {
+        "id": "Q012",
+        "category": "ik",
+        "answerable": true,
+        "is_answered": true,
+        "seconds": 26.1,
+        "keyword_in_answer": true,
+        "cited_expected": true,
+        "rank": 1,
+        "ok": true
+      }
+    }
+  ]
+}
