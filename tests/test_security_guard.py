@@ -86,3 +86,31 @@ def test_offline_no_overlap_does_not_quote_random_sentence():
     from src.rag_engine import NO_INFO_ANSWER
     prompt = '<parça etiket="[A.pdf - Sayfa 1]">\nİzin talepleri bölüm yöneticisine yazılı olarak iletilir.\n</parça>\nSORU: Galaksi sıcaklığı nedir?'
     assert OfflineSummarizer().answer(prompt) == NO_INFO_ANSWER
+
+
+def test_conflict_requires_same_topic_not_just_same_unit() -> None:
+    # Canlı 105 soruluk koşuda yanıtların %36'sında görülen yanlış alarm: farklı konulardaki "iş günü" değerleri
+    @dataclass
+    class _Chunk:
+        source: str
+        text: str
+
+    unrelated = [
+        _Chunk("Finans_ve_Harcama_Kurallari_2026.md",
+               "Personel iş avansı üst sınırı 15.000 TL olup görevin bitiminden itibaren 7 iş günü içinde kapatılmalıdır."),
+        _Chunk("Satis_ve_Iskonto_Proseduru_2026.md",
+               "Garanti süresi içinde arızalı olduğu onaylanan ürünler 5 iş günü içinde birebir yenisiyle değiştirilir."),
+        _Chunk("Teknik_Sartname.txt", "Tedarikçi reddedilen partileri 48 saat içinde depodan geri almalıdır."),
+        _Chunk("IK_Yonetmeligi_2026.docx", "Fazla çalışma yerine her saat için 1,5 saat serbest zaman kullanılabilir."),
+    ]
+    assert detect_conflicting_chunks(unrelated) == []
+
+    # Aynı belgenin iki sürümü, aynı konu → uyarı korunur; aynı kaynak içindeki farklı değerler uyarı değildir
+    versions = [
+        _Chunk("Harcama_2025.pdf", "Yurt içi günlük harcırah tutarı 900 TL olarak ödenir."),
+        _Chunk("Harcama_2026.pdf", "Yurt içi günlük harcırah tutarı 1.200 TL olarak ödenir."),
+        _Chunk("Harcama_2026.pdf", "Yurt dışı günlük harcırah 120 EUR, otel limiti 180 EUR."),
+    ]
+    notices = detect_conflicting_chunks(versions)
+    assert len(notices) == 1 and set(notices[0].values) == {"900", "1200"}
+    assert notices[0].sources == ("Harcama_2025.pdf", "Harcama_2026.pdf")

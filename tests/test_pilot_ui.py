@@ -144,3 +144,11 @@ def test_pilot_ui_login_and_all_seven_screens_render_cleanly(mock_pilot_api) -> 
         at.session_state["pilot_screen"] = screen_key
         at.run()
         assert not at.exception, f"Screen {screen_key} raised: {at.exception}"
+
+
+def test_pilot_upload_area_is_turkish():
+    # Pilot ekran görüntüsünde yükleme alanı "Upload / 25MB per file" diye İngilizce görünüyordu
+    src = (Path(__file__).resolve().parents[1] / "ui" / "pilot_app.py").read_text(encoding="utf-8")
+    assert "uploader_css(25, FILE_TYPES)" in src
+    dockerfile = (Path(__file__).resolve().parents[1] / "docker" / "Dockerfile.ui").read_text(encoding="utf-8")
+    assert "ui/showcase_theme.py" in dockerfile

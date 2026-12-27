@@ -20,6 +20,8 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from ui.showcase_theme import uploader_css  # noqa: E402 — yükleme alanının Türkçe metinleri (yalnızca stdlib)
+
 DEMO = os.getenv("RAG_DEMO") == "1"
 DEFAULT_API_URL = os.getenv("RAG_API_URL", "http://127.0.0.1:8025")
 FILE_TYPES = ["pdf", "docx", "xlsx", "txt", "md"]
@@ -369,6 +371,7 @@ def render_documents(api: PilotApiClient, allowed_depts: list[str], role: str) -
         with st.container(border=True):
             st.subheader("Yeni Belge Yükle veya Güncelle")
             st.caption("Aynı dosya adıyla yeni içerik yüklendiğinde eski sürüm atomik olarak güncellenir.")
+            st.markdown(uploader_css(25, FILE_TYPES), unsafe_allow_html=True)
             with st.form("pilot_upload_form", clear_on_submit=True):
                 files = st.file_uploader("Belge seçin (en fazla 25 MB)", type=FILE_TYPES, accept_multiple_files=True)
                 dept = st.selectbox("Hedef departman", options=allowed_depts)

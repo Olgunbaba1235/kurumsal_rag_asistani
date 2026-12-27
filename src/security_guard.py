@@ -13,6 +13,8 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from src.text_utils import tokenize
+
 # ------------------------------------------------------------------ Hassas veri maskeleme
 _API_KEY_RE = re.compile(
     r"\b(?:AIza[0-9A-Za-z_-]{20,}|sk-[0-9A-Za-z_-]{16,}|(?:rag|rs|ri)_[0-9A-Za-z._-]{12,})\b"
@@ -99,37 +101,62 @@ class ConflictNotice:
     message: str
 
 
+_CONTEXT_CHARS = 90  # sayıdan önceki bağlam penceresi (yaklaşık bir cümle parçası)
+_CONTEXT_WORDS = 6
+_MIN_SHARED = 2  # aynı konudan söz edildiğini kabul etmek için ortak kök sayısı
+
+
+def _context_stems(text: str, start: int) -> frozenset[str]:
+    """Sayının hemen önündeki içerik sözcüklerinin kökleri (konu imzası)."""
+    words = [t for t in tokenize(text[max(0, start - _CONTEXT_CHARS):start]) if not t[0].isdigit() and len(t) >= 3]
+    return frozenset(words[-_CONTEXT_WORDS:])
+
+
+def _same_topic(a: frozenset[str], b: frozenset[str]) -> bool:
+    shared = len(a & b)
+    return shared >= _MIN_SHARED and shared * 2 >= min(len(a), len(b))
+
+
 def detect_conflicting_chunks(chunks: Sequence[object]) -> list[ConflictNotice]:
-    """Farklı kaynak dokümanlarda aynı birimle çelişen sayısal değerler varsa uyarı üretir."""
-    by_unit: dict[str, dict[str, set[str]]] = {}
+    """Farklı kaynak dokümanlarda AYNI KONUDA aynı birimle çelişen sayısal değerler varsa uyarı üretir.
+
+    Yalnızca birim eşleşmesi yetmez: "avans 7 iş günü içinde kapatılır" ile "arızalı ürün 5 iş günü içinde
+    değiştirilir" çelişki değildir. İki değer, önlerindeki içerik sözcükleri aynı konuyu gösteriyorsa
+    (ör. "standart ödeme vadesi 30 gün" / "standart ödeme vadesi 45 gün") çelişki sayılır.
+    """
+    mentions: list[tuple[str, str, str, frozenset[str]]] = []
     for c in chunks:
         source = getattr(c, "source", "") or ""
         text = getattr(c, "text", "") or ""
         if not source or not text:
             continue
-        for num, unit in _MONEY_OR_DAYS_RE.findall(text):
+        for m in _MONEY_OR_DAYS_RE.finditer(text):
+            num, unit = m.group(1), m.group(2)
             u = re.sub(r"\s+", " ", unit.lower()).strip()
             norm_num = num.replace(".", "").replace(",", ".") if "." in num and len(num.rsplit(".", 1)[-1]) == 3 else num
-            by_unit.setdefault(u, {}).setdefault(source, set()).add(norm_num)
+            mentions.append((u, source, norm_num, _context_stems(text, m.start())))
+
+    grouped: dict[str, tuple[set[str], set[str]]] = {}
+    for i, (unit, src_a, val_a, ctx_a) in enumerate(mentions):
+        for unit_b, src_b, val_b, ctx_b in mentions[i + 1:]:
+            if unit_b != unit or src_b == src_a or val_b == val_a or not _same_topic(ctx_a, ctx_b):
+                continue
+            sources, values = grouped.setdefault(unit, (set(), set()))
+            sources.update((src_a, src_b))
+            values.update((val_a, val_b))
 
     notices: list[ConflictNotice] = []
-    for unit, src_map in by_unit.items():
-        if len(src_map) < 2:
-            continue
-        # Her kaynakta tek bir baskın değer varsa ve farklı kaynaklar uyuşmuyorsa olası çelişki
-        single_vals = {s: next(iter(vals)) for s, vals in src_map.items() if len(vals) == 1}
-        distinct = sorted(set(single_vals.values()))
-        if len(single_vals) >= 2 and len(distinct) >= 2:
-            sources = tuple(sorted(single_vals.keys()))
-            notices.append(
-                ConflictNotice(
-                    unit=unit,
-                    sources=sources,
-                    values=tuple(distinct),
-                    message=(
-                        f"Farklı kaynaklarda '{unit}' biriminde farklı değerler bulundu "
-                        f"({', '.join(sources)}: {', '.join(distinct)}). Güncel sürümü doğrulayın."
-                    ),
-                )
+    for unit, (src_set, val_set) in grouped.items():
+        sources, distinct = tuple(sorted(src_set)), tuple(sorted(val_set))
+        notices.append(
+            ConflictNotice(
+                unit=unit,
+                sources=sources,
+                values=distinct,
+                message=(
+                    f"Farklı kaynaklarda '{unit}' biriminde farklı değerler bulundu "
+                    f"({', '.join(sources)}: {', '.join(distinct)}). Güncel sürümü doğrulayın."
+                ),
             )
+        )
     return notices
