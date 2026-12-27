@@ -1,0 +1,1173 @@
+api-1  | INFO:     Started server process [10]
+api-1  | INFO:     Waiting for application startup.
+api-1  | 2026-12-27 08:32:27 | INFO    | app.main | Kurumsal RAG API v1.0.0 başladı (env=production, embedding=gemini, llm=gemini)
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | 2026-12-27 08:32:30 | INFO    | app.main | GET /api/v1/health → 200 (6 ms) [db16221fc24746a3b030b037173cfa30]
+api-1  | INFO:     172.18.0.1:51760 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:32:30 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [35d899b9621448c0a081d70f1737af55]
+api-1  | INFO:     172.18.0.1:51776 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:49032 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:32:30 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [808ebe993117488ca4da044cd6f2058b]
+api-1  | 2026-12-27 08:32:45 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [97429b8eca2547a1b76ac39fd6ed0ce8]
+api-1  | INFO:     127.0.0.1:34748 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:38654 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:33:00 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [c850ce5568ec43028321b0d10868bbf5]
+api-1  | 2026-12-27 08:33:11 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [15f7639e5ef5491cb569359a38a61cec]
+api-1  | INFO:     172.18.0.1:35988 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:33:11 | INFO    | app.services.auth_service | Başarısız giriş [tenant=ege-hassas-makine, neden=unknown_user]
+api-1  | 2026-12-27 08:33:11 | INFO    | app.main | POST /api/v1/auth/login → 401 (110 ms) [d8d30105525946e588732340fbb476f3]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/auth/login HTTP/1.1" 401 Unauthorized
+api-1  | 2026-12-27 08:33:11 | INFO    | app.services.auth_service | Yeni şirket kaydı [tenant=ege-hassas-makine, user:9a3b0f04-c1f5-4116-ba96-c487c2a1c154]
+api-1  | 2026-12-27 08:33:11 | INFO    | app.main | POST /api/v1/auth/register → 201 (111 ms) [1a17b91b6f2341caae6a53ca19425e17]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/auth/register HTTP/1.1" 201 Created
+api-1  | 2026-12-27 08:33:11 | INFO    | src.document_loader | IK_Yonetmeligi_2026.docx → 1 sayfa, 4 parça (İnsan Kaynakları)
+api-1  | 2026-12-27 08:33:11 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:11 | INFO    | app.services.document_service | [ege-hassas-makine] İnsan Kaynakları/IK_Yonetmeligi_2026.docx → 4 parça indekslendi
+api-1  | 2026-12-27 08:33:11 | INFO    | app.main | POST /api/v1/documents/upload → 201 (373 ms) [8c0d1989ff394e8687e89d7436cee61f]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/documents/upload?wait=true HTTP/1.1" 201 Created
+api-1  | 2026-12-27 08:33:11 | INFO    | src.document_loader | Satin_Alma_Proseduru_2026.md → 1 sayfa, 3 parça (Satın Alma)
+api-1  | 2026-12-27 08:33:11 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:11 | INFO    | app.services.document_service | [ege-hassas-makine] Satın Alma/Satin_Alma_Proseduru_2026.md → 3 parça indekslendi
+api-1  | 2026-12-27 08:33:12 | INFO    | app.main | POST /api/v1/documents/upload → 201 (276 ms) [c5653633964c48bd9cfa551a397d0490]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/documents/upload?wait=true HTTP/1.1" 201 Created
+api-1  | 2026-12-27 08:33:12 | INFO    | src.document_loader | Urun_Katalogu_CNC_Otomasyon_2026.xlsx → 3 sayfa, 3 parça (Ürün Kataloğu)
+api-1  | 2026-12-27 08:33:12 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:12 | INFO    | app.services.document_service | [ege-hassas-makine] Ürün Kataloğu/Urun_Katalogu_CNC_Otomasyon_2026.xlsx → 3 parça indekslendi
+api-1  | 2026-12-27 08:33:12 | INFO    | app.main | POST /api/v1/documents/upload → 201 (317 ms) [3499da7483b94395b72f08038d3b1578]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/documents/upload?wait=true HTTP/1.1" 201 Created
+api-1  | 2026-12-27 08:33:12 | INFO    | src.document_loader | Teknik_Sartname_IP65_Rulman_ve_Pano.txt → 1 sayfa, 2 parça (Teknik Şartname)
+api-1  | 2026-12-27 08:33:12 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:12 | INFO    | app.services.document_service | [ege-hassas-makine] Teknik Şartname/Teknik_Sartname_IP65_Rulman_ve_Pano.txt → 2 parça indekslendi
+api-1  | 2026-12-27 08:33:12 | INFO    | app.main | POST /api/v1/documents/upload → 201 (236 ms) [c9df620d9d5d4bffb19f9f67c4a07c7f]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/documents/upload?wait=true HTTP/1.1" 201 Created
+api-1  | 2026-12-27 08:33:12 | INFO    | src.document_loader | Finans_ve_Harcama_Kurallari_2026.md → 1 sayfa, 2 parça (Finans)
+api-1  | 2026-12-27 08:33:12 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:12 | INFO    | app.services.document_service | [ege-hassas-makine] Finans/Finans_ve_Harcama_Kurallari_2026.md → 2 parça indekslendi
+api-1  | 2026-12-27 08:33:12 | INFO    | app.main | POST /api/v1/documents/upload → 201 (259 ms) [6a4352e53bb846759b4f9c6a0499d128]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/documents/upload?wait=true HTTP/1.1" 201 Created
+api-1  | 2026-12-27 08:33:12 | INFO    | src.document_loader | Satis_ve_Iskonto_Proseduru_2026.md → 1 sayfa, 2 parça (Satış)
+api-1  | 2026-12-27 08:33:13 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:13 | INFO    | app.services.document_service | [ege-hassas-makine] Satış/Satis_ve_Iskonto_Proseduru_2026.md → 2 parça indekslendi
+api-1  | 2026-12-27 08:33:13 | INFO    | app.main | POST /api/v1/documents/upload → 201 (234 ms) [e9be2ba05fcd49278a7998b53a7c4145]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/documents/upload?wait=true HTTP/1.1" 201 Created
+api-1  | 2026-12-27 08:33:14 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:14 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:14 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:14 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:16 | INFO    | app.main | GET /api/v1/health → 200 (7 ms) [1f8d2980625446508f0342ef941ac331]
+api-1  | INFO:     127.0.0.1:41820 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:33:17 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:18 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:19 | INFO    | app.main | POST /api/v1/chat/query → 200 (6081 ms) [f951e2e27e8141b8ac74609caf1c55cb]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:33:24 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:24 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:24 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:24 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:27 | INFO    | app.main | POST /api/v1/chat/query → 200 (6435 ms) [cc6aaee1460741c1a3f80ad422e6d1d1]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:33:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 08:33:30 | WARNING | src.llm | LLM geçici hata (503), 1.2s sonra tekrar (1/2)…
+api-1  | 2026-12-27 08:33:31 | INFO    | app.main | GET /api/v1/health → 200 (6 ms) [377a7f895a25422daa6c8461e19e127b]
+api-1  | INFO:     127.0.0.1:51300 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:33:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:35 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:33:36 | INFO    | app.main | POST /api/v1/chat/query → 200 (7194 ms) [854aadf7c88741ea8c3ca59e79919e21]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:33:46 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [7d24a58713054cf0b5ceacafef85aba2]
+api-1  | INFO:     127.0.0.1:51152 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:34:00 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:00 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:00 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:00 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:01 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [95f9720ac72f4daa9831388de5080b95]
+api-1  | INFO:     127.0.0.1:50712 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:34:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:16 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [49cd073041444f2ba006c1456d810867]
+api-1  | INFO:     127.0.0.1:44852 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:34:18 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:18 | INFO    | app.main | POST /api/v1/chat/query → 200 (39754 ms) [73a4938b57924bb781446b312093e194]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:34:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:28 | INFO    | app.main | POST /api/v1/chat/query → 200 (7576 ms) [2179091f7f104891b3927660a471143a]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:34:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:32 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [ffe30f46eaf640fd8ef2bbe016b50e4d]
+api-1  | INFO:     127.0.0.1:36628 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:34:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:34 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:34 | INFO    | app.main | POST /api/v1/chat/query → 200 (4047 ms) [8fd2633e3ae74e69a16328d0f290d120]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:34:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:34:47 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [4197aa5cd49041988799365d34e9ec55]
+api-1  | INFO:     127.0.0.1:58726 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:34:59 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:02 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [7b626f75bd5442a681fee45fa8235505]
+api-1  | INFO:     127.0.0.1:52264 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:35:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:15 | INFO    | app.main | POST /api/v1/chat/query → 200 (39379 ms) [5da9ba68af3640578fe2e1991fb438c2]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:35:17 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [34eb83034a384d45a6091f9edb2e0242]
+api-1  | INFO:     127.0.0.1:39344 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:35:19 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:25 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:25 | INFO    | app.main | POST /api/v1/chat/query → 200 (8126 ms) [be7ecbfd691b4755ad17eb6d3c3cd3f0]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:35:28 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:33 | INFO    | app.main | POST /api/v1/chat/query → 200 (5360 ms) [06d12b0c2d264aa5b03d6075ebb904a9]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:35:33 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [9014b20e56ca4305884e009f863647c8]
+api-1  | INFO:     127.0.0.1:55406 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:35:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:38 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:48 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [7debee72226d4a2e9021f2ae598506ba]
+api-1  | INFO:     127.0.0.1:41468 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:35:57 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:35:57 | INFO    | app.main | POST /api/v1/chat/query → 200 (22849 ms) [3220174db8ff4cd79e56494dc46bfae0]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:36:03 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [d3dc6f7122b84fd2ab178ae180516144]
+api-1  | INFO:     127.0.0.1:35660 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:36:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 08:36:16 | WARNING | src.llm | LLM geçici hata (503), 1.1s sonra tekrar (1/2)…
+api-1  | 2026-12-27 08:36:18 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:18 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:18 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:18 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:18 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [f0858b4021ab4cb281f1b352de29d608]
+api-1  | INFO:     127.0.0.1:56518 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:36:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:24 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 08:36:24 | WARNING | src.llm | LLM akışı geçici hata (503), 1.1s sonra tekrar…
+api-1  | 2026-12-27 08:36:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:29 | INFO    | app.main | POST /api/v1/chat/query → 200 (29781 ms) [65e7334669ce4888b289c6d175b12f90]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:36:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:33 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [0b5014b9db4447f29ddb761928e3f053]
+api-1  | INFO:     127.0.0.1:60494 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:36:34 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:37 | INFO    | app.main | POST /api/v1/chat/query → 200 (5449 ms) [bd00395e0f5b4cf28e7e575253d056b6]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:36:39 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:39 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:36:49 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [4ec1a724f4844fd0886b44eca547e0f4]
+api-1  | INFO:     127.0.0.1:59278 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:36:59 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:04 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [a5e1b0c6d3f041fa995281ec2a664440]
+api-1  | INFO:     127.0.0.1:41504 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:37:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:16 | INFO    | app.main | POST /api/v1/chat/query → 200 (37173 ms) [3b233618cdb94138ba2eadee686fa9fb]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:37:19 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [37bd53a5949144cab3851fa33fb4ffaa]
+api-1  | INFO:     127.0.0.1:51474 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:37:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:28 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:28 | INFO    | app.main | POST /api/v1/chat/query → 200 (10319 ms) [c71ebb7e768e43abb44e379a482a79e5]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:37:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:34 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:34 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [1b8fa79ea5c3442a8dc9f4171b6c40a4]
+api-1  | INFO:     127.0.0.1:53820 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:37:35 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:35 | INFO    | app.main | POST /api/v1/chat/query → 200 (4919 ms) [c2847c2e438447ca84f4640e3b363fdc]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:37:38 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:38 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:38 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:38 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:50 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [7918ec2f1f8a440a84f9122772d524a6]
+api-1  | INFO:     127.0.0.1:49570 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:37:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:37:58 | INFO    | app.main | POST /api/v1/chat/query → 200 (20919 ms) [9a7a688b56c54278bc2cb034ace5142c]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:38:05 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [1cc102fe4cc147c480ddc6478a98211b]
+api-1  | INFO:     127.0.0.1:44784 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:38:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:17 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:17 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:17 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:20 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [c8ea16461cb64d40b32e6ff292b1866b]
+api-1  | INFO:     127.0.0.1:35358 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:38:25 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:26 | INFO    | app.main | POST /api/v1/chat/query → 200 (25559 ms) [8051e2c1edc54183a6c8baaf838f8e19]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:38:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:34 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:34 | INFO    | app.main | POST /api/v1/chat/query → 200 (6433 ms) [95bdf552cd274ded8a9e3710e93676c2]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:38:35 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [e763a8669a404d4789525a913c4f1127]
+api-1  | INFO:     127.0.0.1:40730 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:38:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:39 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:38:40 | INFO    | app.main | POST /api/v1/chat/query → 200 (4099 ms) [97d369104a5346628fa33f88f5f0416f]
+api-1  | 2026-12-27 08:38:51 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [4e8c04b67e6449ad8f3631ddb087d2f9]
+api-1  | INFO:     127.0.0.1:48504 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:38:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:38:59 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:06 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [d633e80a178a4d4ca6d027a991e5616f]
+api-1  | INFO:     127.0.0.1:54108 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:39:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:18 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:19 | INFO    | app.main | POST /api/v1/chat/query → 200 (36575 ms) [53b41b957bbe4bd7b84d022586534f5f]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:39:21 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [01b1aa700e254e2aa0e0d47387282108]
+api-1  | INFO:     127.0.0.1:43412 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:39:25 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:25 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:31 | INFO    | app.main | POST /api/v1/chat/query → 200 (10447 ms) [ce6dad12b0f943e98ed03c31a89d6dd4]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:39:35 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:35 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:35 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:35 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:36 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [44753f0d0d6c4e19830c682f871f4fcc]
+api-1  | INFO:     127.0.0.1:37608 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:39:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:38 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:38 | INFO    | app.main | POST /api/v1/chat/query → 200 (4543 ms) [81efefaffcbc42fc80656fc41c7736ce]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:39:41 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:41 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:39:52 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [60e9f63bea3a4558925876f06e214bdd]
+api-1  | INFO:     127.0.0.1:40060 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:39:59 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:07 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [fb667b016c4540fcb628cbbf81721016]
+api-1  | INFO:     127.0.0.1:43568 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:40:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:16 | INFO    | app.main | POST /api/v1/chat/query → 200 (36831 ms) [c11a25baf746443dbd5bc425a5fff5d8]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:40:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:22 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [265d16a8ee3b4dc7a0b88de90d716a9e]
+api-1  | INFO:     127.0.0.1:49082 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:40:25 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:29 | INFO    | app.main | POST /api/v1/chat/query → 200 (10337 ms) [00b74760690947518c6988eaac4dbff9]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:40:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:33 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:33 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:33 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:35 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:37 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [49233690d45b43e5ab5a251257579093]
+api-1  | INFO:     127.0.0.1:50414 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:40:38 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:38 | INFO    | app.main | POST /api/v1/chat/query → 200 (7627 ms) [89f4b59f55d8401bb336f8d9b5a48b7a]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:40:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:44 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:52 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [e2e8b763bdf24c7c98d0adc56251cc78]
+api-1  | INFO:     127.0.0.1:41002 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:40:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:40:58 | INFO    | app.main | POST /api/v1/chat/query → 200 (17787 ms) [8755989e9e724e9fbc89a83b3dd5b898]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:41:08 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [af0b558bb2a04837917e953bf6c44e1e]
+api-1  | INFO:     127.0.0.1:46844 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:41:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:23 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [dfe078b86df44b728c563e09cec872ed]
+api-1  | INFO:     127.0.0.1:42868 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:41:24 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:24 | INFO    | app.main | POST /api/v1/chat/query → 200 (23895 ms) [5ed8ef26146e4185bad7760ac2b45705]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:41:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:35 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:35 | INFO    | app.main | POST /api/v1/chat/query → 200 (8701 ms) [5f81b50c371f4760944cf9ede38fbee1]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:41:38 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 08:41:38 | WARNING | src.llm | LLM geçici hata (503), 1.0s sonra tekrar (1/2)…
+api-1  | INFO:     127.0.0.1:52504 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:41:38 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [718e167f1b094cf89baee4e39e92a928]
+api-1  | 2026-12-27 08:41:44 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:44 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:45 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:45 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:53 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [4cffb06a42a24c2da1568fa57a14ca11]
+api-1  | INFO:     127.0.0.1:34866 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:41:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:41:58 | INFO    | app.main | POST /api/v1/chat/query → 200 (21420 ms) [01e897b98bc64edc82c1939f08bfccf2]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:42:09 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [ca515ce55a294db4849108ac9380de2e]
+api-1  | INFO:     127.0.0.1:44282 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:42:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:24 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:24 | INFO    | app.main | POST /api/v1/chat/query → 200 (23540 ms) [1fc850994a4648a8968e9d6678798aac]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:42:24 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [1667e95117624625a26e203f37a87780]
+api-1  | INFO:     127.0.0.1:57450 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:42:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:33 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:35 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:35 | INFO    | app.main | POST /api/v1/chat/query → 200 (9275 ms) [e6b6c6a4d3414a039e83c6f266fbe0a8]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:42:39 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:39 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:39 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [9082c1d643294777b0b5af6fd6e182e6]
+api-1  | INFO:     127.0.0.1:53480 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:42:39 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:39 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:45 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:42:45 | INFO    | app.main | POST /api/v1/chat/query → 200 (8396 ms) [21f598e86a8a4524aeaf75767fdafa8c]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:42:54 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [89ffec5dcb284175b84cd5927a9d333c]
+api-1  | INFO:     127.0.0.1:44284 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:42:57 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 08:42:57 | WARNING | src.llm | LLM geçici hata (503), 1.1s sonra tekrar (1/2)…
+api-1  | 2026-12-27 08:43:10 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [2b4c36a5d9ba414b940792d93c5656de]
+api-1  | INFO:     127.0.0.1:37178 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:43:17 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:17 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:18 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:18 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:25 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:25 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [537a1d76e3b54a13a1679599e267201a]
+api-1  | INFO:     127.0.0.1:47128 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:43:25 | INFO    | app.main | POST /api/v1/chat/query → 200 (37587 ms) [40d5eb59a89544fd9f81e347d0973318]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:43:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 08:43:29 | WARNING | src.llm | LLM geçici hata (503), 1.2s sonra tekrar (1/2)…
+api-1  | 2026-12-27 08:43:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:34 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:40 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [10fa612edbb1459fbbb588325dbc47d7]
+api-1  | INFO:     127.0.0.1:35534 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:43:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:40 | INFO    | app.main | POST /api/v1/chat/query → 200 (13231 ms) [a12d9cc729414201bce0f63528484973]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:43:45 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:45 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:55 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [dd8c7e05e7564e73b29a691b64b561da]
+api-1  | INFO:     127.0.0.1:33336 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:43:57 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:43:57 | INFO    | app.main | POST /api/v1/chat/query → 200 (15040 ms) [ec98c9e2135c43ab8c76a55b56d75cc9]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:44:10 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [60c47f6e657c4b93a0c579b7d6915fec]
+api-1  | INFO:     127.0.0.1:56740 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:44:18 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:18 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:18 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:18 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:26 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [0c7a2650fd5e40ce8e24b28cd4c77d63]
+api-1  | INFO:     127.0.0.1:44848 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:44:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:28 | INFO    | app.main | POST /api/v1/chat/query → 200 (28168 ms) [0a296bcac4a34e6f9e5c2c7090ba26a6]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:44:33 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:33 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:33 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:34 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:38 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:39 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:39 | INFO    | app.main | POST /api/v1/chat/query → 200 (9214 ms) [983f45ab03bb435097d9ebfca6673f4e]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:44:41 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [0691e21a1a7c4f539455422f9df34dfb]
+api-1  | INFO:     127.0.0.1:41388 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:44:44 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:44 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:44 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:44 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:49 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:52 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:44:52 | INFO    | app.main | POST /api/v1/chat/query → 200 (11121 ms) [dc7fc99ef0ec455db0260a0f234ca2be]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:44:56 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [294a50744e224a40a8857d83201e972c]
+api-1  | INFO:     127.0.0.1:52416 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:45:00 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:01 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:01 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:01 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:11 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [c4417bfd651a421484993736fbd973a6]
+api-1  | INFO:     127.0.0.1:52824 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:45:19 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:23 | INFO    | app.main | POST /api/v1/chat/query → 200 (28938 ms) [f48db124b56940d0b9e3e3ef3bf0c9ed]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:45:27 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [e036920ae14447c9b662868b17f7b6e1]
+api-1  | INFO:     127.0.0.1:32836 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:45:28 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:28 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:29 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:34 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:37 | INFO    | app.main | POST /api/v1/chat/query → 200 (12052 ms) [58fd71295dd1445f9778e40ed2d69cbf]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:45:39 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:42 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [ade7e560a3b1418ca1d7ea4d22b13857]
+api-1  | INFO:     127.0.0.1:40294 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:45:45 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:46 | INFO    | app.main | POST /api/v1/chat/query → 200 (6915 ms) [babed05060ce424eb57669ace8bc0834]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:45:53 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:54 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:54 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:45:54 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | INFO:     127.0.0.1:37388 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:45:57 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [ba0b2d6019a0474899d8b89619bdcdee]
+api-1  | 2026-12-27 08:46:01 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:12 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [e694a579ef6e4bb891b98433735275b6]
+api-1  | INFO:     127.0.0.1:56116 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:46:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:15 | INFO    | app.main | POST /api/v1/chat/query → 200 (27430 ms) [160431e0b3de49a5a6504b3bb388703d]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:46:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:23 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:27 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [8bf6b3d07ae04ec2938c1787e7b80a89]
+api-1  | INFO:     127.0.0.1:60680 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:46:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:31 | INFO    | app.main | POST /api/v1/chat/query → 200 (13561 ms) [603343a7c86645658d087a20aca56bab]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:46:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:41 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:41 | INFO    | app.main | POST /api/v1/chat/query → 200 (8551 ms) [5b53ce3e67714ae2b482b24a77de6ff1]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:46:43 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [6dacbf99cfc14caa8b0079b44039b8fe]
+api-1  | INFO:     127.0.0.1:46958 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:46:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:57 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:46:57 | INFO    | app.main | POST /api/v1/chat/query → 200 (13985 ms) [abd2ccd934fa4d10b28697a145f40529]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:46:58 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [46eb00f672c44a39b51c661a0ced73b7]
+api-1  | INFO:     127.0.0.1:41154 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:47:13 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [871be028608f470baf9076057593f5db]
+api-1  | INFO:     127.0.0.1:37268 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:47:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:25 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:25 | INFO    | app.main | POST /api/v1/chat/query → 200 (26003 ms) [d318b04acaff4f2789e8cb75e14332ad]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:47:28 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [49bc4cc2d02d47bdbee96a8cbf54a6a4]
+api-1  | INFO:     127.0.0.1:55370 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:47:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:35 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:39 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:47:39 | INFO    | app.main | POST /api/v1/chat/query → 200 (12075 ms) [da98405cdf994364adb112e2b3465753]
+api-1  | 2026-12-27 08:47:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:44 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [a85503829d9b494fb657bec4586e4e2d]
+api-1  | INFO:     127.0.0.1:33930 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:47:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:50 | INFO    | app.main | POST /api/v1/chat/query → 200 (8644 ms) [505a63c6cde14eccbf4cb0bedd987ccc]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:47:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:47:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | INFO:     127.0.0.1:59868 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:47:59 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [7d3c3fb1116c46009b6e20073325af10]
+api-1  | 2026-12-27 08:48:14 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [d5fb062166ac4a3d920c28d2190f5030]
+api-1  | INFO:     127.0.0.1:53378 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:48:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:21 | INFO    | app.main | POST /api/v1/chat/query → 200 (28663 ms) [fbdc21b6d5964f3e9f672285a77693c3]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:48:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:29 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [488b84285b19437baab45ddf54e0a176]
+api-1  | INFO:     127.0.0.1:43850 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:48:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:35 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:35 | INFO    | app.main | POST /api/v1/chat/query → 200 (12655 ms) [ee9fd93117c1456ba7df111b6dc33c75]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:48:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:44 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:45 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [e74ea9539042402b88d67642e809837d]
+api-1  | INFO:     127.0.0.1:54868 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:48:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:47 | INFO    | app.main | POST /api/v1/chat/query → 200 (10086 ms) [8fc20f9fe8c8476a8dd6fcb015352494]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:48:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:52 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:48:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:00 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [d19ca7c56e0b4b388954d56057f0fe64]
+api-1  | INFO:     127.0.0.1:37564 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:49:15 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [00fc453402124a2ca1d932dc619c90fd]
+api-1  | INFO:     127.0.0.1:54572 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:49:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:16 | INFO    | app.main | POST /api/v1/chat/query → 200 (26338 ms) [ca57b957b3c14943be429366d1170ade]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:49:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 08:49:20 | WARNING | src.llm | LLM geçici hata (503), 1.2s sonra tekrar (1/2)…
+api-1  | 2026-12-27 08:49:25 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 08:49:25 | WARNING | src.llm | LLM geçici hata (503), 2.2s sonra tekrar (2/2)…
+api-1  | 2026-12-27 08:49:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:30 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [8c1ecb7910364dc98a9b3dc25c2381d4]
+api-1  | INFO:     127.0.0.1:56106 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:49:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:40 | INFO    | app.main | POST /api/v1/chat/query → 200 (22389 ms) [c3d93e0acce942af91850e7393ab7d29]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:49:43 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:43 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:43 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:43 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:45 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [01050609454b4dd28d30e0af1e1116f3]
+api-1  | INFO:     127.0.0.1:42988 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:49:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:50 | INFO    | app.main | POST /api/v1/chat/query → 200 (8240 ms) [76479600adfd4694af3e592daea0a59f]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:49:59 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:59 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:59 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:49:59 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:01 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [f024f831e76246dea4b1b4e0c5c96ed2]
+api-1  | INFO:     127.0.0.1:48186 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:50:16 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [41275a2c00814eef9c5906aa447368ed]
+api-1  | INFO:     127.0.0.1:40540 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:50:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:21 | INFO    | app.main | POST /api/v1/chat/query → 200 (28310 ms) [0b4d06749df248d7b03d3aee22e68732]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:50:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:31 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [79d1106d91a94023afb20c160d081d12]
+api-1  | INFO:     127.0.0.1:55266 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:50:33 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:34 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:35 | INFO    | app.main | POST /api/v1/chat/query → 200 (12008 ms) [93bec923fe534c7fa829bd8b2a9dc7d5]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:50:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:41 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:46 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [2b3716ffed4b4897a8f7bb08560086ed]
+api-1  | INFO:     127.0.0.1:48338 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:50:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:47 | INFO    | app.main | POST /api/v1/chat/query → 200 (10245 ms) [e1ee6d4d24294575a961c75b11e9fcc6]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:50:53 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:53 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:53 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:54 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:50:59 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:02 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [ed8b9103439b41b084fa3b7f22c162c5]
+api-1  | INFO:     127.0.0.1:50942 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:51:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:15 | INFO    | app.main | POST /api/v1/chat/query → 200 (26119 ms) [e90a63f0ea7d4e1e984da77847a2ec8b]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:51:17 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [b8489e9b2e96451497ab2bb916bd6b02]
+api-1  | INFO:     127.0.0.1:44672 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:51:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:32 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [807af0f150f046c7a55568915be0831e]
+api-1  | INFO:     127.0.0.1:55688 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:51:33 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:33 | INFO    | app.main | POST /api/v1/chat/query → 200 (16014 ms) [b430c956c92a47b6b76facdfbee83309]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:51:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:43 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:43 | INFO    | app.main | POST /api/v1/chat/query → 200 (7756 ms) [dee25b2f1baa4e8890e6c80f23d0b1d2]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:51:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:47 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [d0fdeac935084a498417aa410e71d895]
+api-1  | INFO:     127.0.0.1:44558 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:51:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:57 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:51:57 | INFO    | app.main | POST /api/v1/chat/query → 200 (12559 ms) [d0d169a36ae04c42ab00132bdc5384da]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:52:03 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [8d945e8f9780408b91414cb2d750cd89]
+api-1  | INFO:     127.0.0.1:57564 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:52:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:18 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [7fa96b87510d41f896cb3deb2b111617]
+api-1  | INFO:     127.0.0.1:43168 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:52:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:26 | INFO    | app.main | POST /api/v1/chat/query → 200 (26337 ms) [49972bcc01c442b88b33f736f4c12055]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:52:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:33 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [0bc76329f113491cb1b4cd3fd032b2e0]
+api-1  | INFO:     127.0.0.1:42014 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:52:38 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:40 | INFO    | app.main | POST /api/v1/chat/query → 200 (12142 ms) [e349f3db167246a2a8b9d891e5bf7ece]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:52:44 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:44 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:44 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:44 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:48 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:48 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [87484ed32e434799b46c218072cd5dcd]
+api-1  | INFO:     127.0.0.1:48648 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:52:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:50 | INFO    | app.main | POST /api/v1/chat/query → 200 (8442 ms) [b34a4c73ea4345d1ac7af5491579748f]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:52:57 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:52:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:03 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [c22e49dd028a455d83c8334f1dcb2ae2]
+api-1  | INFO:     127.0.0.1:46064 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:53:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:19 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [67a54fd89a0e4b24b33df9e9c9746895]
+api-1  | INFO:     127.0.0.1:40098 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:53:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:21 | INFO    | app.main | POST /api/v1/chat/query → 200 (28867 ms) [ee7cd32166a04022b5f42ecff65511a4]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:53:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:34 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [d8cf0377d2364f6494b3b35da58f1360]
+api-1  | INFO:     127.0.0.1:50174 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:53:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:36 | INFO    | app.main | POST /api/v1/chat/query → 200 (12661 ms) [52582301375542aca6abfee49b778b5f]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:53:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:41 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:41 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:41 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:43 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 08:53:43 | WARNING | src.llm | LLM geçici hata (503), 1.1s sonra tekrar (1/2)…
+api-1  | 2026-12-27 08:53:48 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | INFO:     127.0.0.1:39480 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:53:49 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [66cd8000cb2a4114baaec9a52af37491]
+api-1  | 2026-12-27 08:53:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:51 | INFO    | app.main | POST /api/v1/chat/query → 200 (12830 ms) [d1d9311624ca46b0b8637c65b22ef95d]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:53:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:53:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:04 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [f4d9c6a9d79446dca326b8482c5c55a9]
+api-1  | INFO:     127.0.0.1:34220 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:54:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:20 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [d0e28ee4afb64a038fd27ad4241d243b]
+api-1  | INFO:     127.0.0.1:33396 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:54:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:21 | INFO    | app.main | POST /api/v1/chat/query → 200 (27875 ms) [2a836ca8c4124a75b59bf1281dafd420]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:54:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:35 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [cf286e5fd58b49a39c55c3e8ad643ef3]
+api-1  | INFO:     127.0.0.1:38484 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:54:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:37 | INFO    | app.main | POST /api/v1/chat/query → 200 (14109 ms) [9af6d1b9331347b7971435159c3ac1ff]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:54:39 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 08:54:39 | WARNING | src.llm | LLM geçici hata (503), 1.2s sonra tekrar (1/2)…
+api-1  | 2026-12-27 08:54:43 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:43 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:43 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:43 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:50 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [3325505fbe9943519fe4ff57cc9178dc]
+api-1  | INFO:     127.0.0.1:56562 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:54:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:50 | INFO    | app.main | POST /api/v1/chat/query → 200 (11389 ms) [2df94ee773ba4f9698b1fe9dd7c5c492]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:54:57 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:57 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:54:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:05 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [085064bae8f747f0b72e51f974ef6417]
+api-1  | INFO:     127.0.0.1:40028 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:55:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:21 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [b2898231e364477791437518971b89b8]
+api-1  | INFO:     127.0.0.1:34080 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:55:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:21 | INFO    | app.main | POST /api/v1/chat/query → 200 (28984 ms) [399c2961b61e41ddaf0ba70427ba5025]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:55:25 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:36 | INFO    | app.main | POST /api/v1/chat/query → 200 (12422 ms) [af72a012117e43cdaca18002279efc9d]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:57886 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:55:36 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [01d2907c06a04d17af2c358257ef85ff]
+api-1  | 2026-12-27 08:55:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:44 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:47 | INFO    | app.main | POST /api/v1/chat/query → 200 (9062 ms) [0454c7bc5f7b4b7db2a5faabfeaacf2e]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:55:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:51 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [4f37b5de4aac4c28a96b434d4dff2aea]
+api-1  | INFO:     127.0.0.1:49796 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:55:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:55:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:06 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [6e4865aa14f34d5985f82a0028c3e3db]
+api-1  | INFO:     127.0.0.1:59044 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:56:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:16 | INFO    | app.main | POST /api/v1/chat/query → 200 (26887 ms) [8ee9d06461494aae8288997d042f0de6]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:56:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:21 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [b126a8d46aae4a00a5ee021fb7128596]
+api-1  | INFO:     127.0.0.1:39192 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:56:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:30 | INFO    | app.main | POST /api/v1/chat/query → 200 (12492 ms) [95577c67369b4b1d98f0feeaf6f81cd5]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:56:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:37 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [3e5127e3570743a8a835752c8b0b2554]
+api-1  | INFO:     127.0.0.1:58786 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:56:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:43 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:43 | INFO    | app.main | POST /api/v1/chat/query → 200 (11246 ms) [79adba559e824b7babdf4f2b756f9afd]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:56:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:52 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:52 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [c75fc33d518e464284446f0607a77fbd]
+api-1  | INFO:     127.0.0.1:42616 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:56:59 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:56:59 | INFO    | app.main | POST /api/v1/chat/query → 200 (13430 ms) [534c5646a89946f598cb3bcacbd9f126]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:57:07 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [c8a1609526924dcfafc4f40351ee36d9]
+api-1  | INFO:     127.0.0.1:56306 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:57:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:22 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [d5d5400df79944398cffad7c9c2d8d88]
+api-1  | INFO:     127.0.0.1:35738 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:57:27 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:27 | INFO    | app.main | POST /api/v1/chat/query → 200 (26290 ms) [9b8ad53cebac4e7a895676a119163e6b]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:57:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:33 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | INFO:     127.0.0.1:60540 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:57:38 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [111baa355c414db3a1822b0b61b32bc2]
+api-1  | 2026-12-27 08:57:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:42 | INFO    | app.main | POST /api/v1/chat/query → 200 (13275 ms) [49d0bce9978543f589e869ad1a932244]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:57:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:48 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:50 | INFO    | app.main | POST /api/v1/chat/query → 200 (5891 ms) [3ad6eec9c0394fe7b4fca745f6f7993b]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:37988 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:57:53 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [a051eaf8e317471181e8606013881b97]
+api-1  | 2026-12-27 08:57:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:57:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:08 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [6df59ad89422439c9a1450d2c1967b4d]
+api-1  | INFO:     127.0.0.1:45672 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:58:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:20 | INFO    | app.main | POST /api/v1/chat/query → 200 (27650 ms) [59dbcaba1d324748b2055cec019044a0]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:58:23 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [90723e92e6e2418fa7d01c8375e355a1]
+api-1  | INFO:     127.0.0.1:43080 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:58:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:36 | INFO    | app.main | POST /api/v1/chat/query → 200 (14110 ms) [7d120e69129e41bb85fca598e93133dd]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:58:38 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [0c4b1a79fcdb4bcc8a9150ce4da85368]
+api-1  | INFO:     127.0.0.1:42696 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:58:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:41 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:48 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:48 | INFO    | app.main | POST /api/v1/chat/query → 200 (9984 ms) [eed078e20af446129697ef792990fe8f]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:58:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:58:54 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [c1b37c8d2f8d4635a94f183c333e22c3]
+api-1  | INFO:     127.0.0.1:57854 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:59:00 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:09 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [3047041227504e718c5d0f4d993bf7ce]
+api-1  | INFO:     127.0.0.1:39738 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:59:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:16 | INFO    | app.main | POST /api/v1/chat/query → 200 (25830 ms) [6f31255b36254829b0e3f7aca3c2e518]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:59:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:24 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [27d688dad3874225ab58eb2df5c22cc8]
+api-1  | INFO:     127.0.0.1:52864 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:59:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:31 | INFO    | app.main | POST /api/v1/chat/query → 200 (12640 ms) [c3a255328773491eb44bc167cd271142]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:59:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:39 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [04dd064225bf45afb0eed551c4902729]
+api-1  | INFO:     127.0.0.1:57568 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:59:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:46 | INFO    | app.main | POST /api/v1/chat/query → 200 (13449 ms) [7c8bd4e88e7b4f879a48b31c0156056b]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 08:59:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:53 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 08:59:55 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [cc8e485edc7941d48697daaac30ae80e]
+api-1  | INFO:     127.0.0.1:56708 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:00:00 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:01 | INFO    | app.main | POST /api/v1/chat/query → 200 (12568 ms) [80b8298793ed40b887856042e0996b5b]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:00:10 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [01b9ebc06cbc4e81801411a76b8efe90]
+api-1  | INFO:     127.0.0.1:49774 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:00:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:17 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:17 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:25 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [fba4a0c7ade54c8a995d797bf482adfd]
+api-1  | INFO:     127.0.0.1:45332 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:00:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:26 | INFO    | app.main | POST /api/v1/chat/query → 200 (23502 ms) [1a9adc36321c43cf9937cd11d8bb1a33]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:00:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:40 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:40 | INFO    | app.main | POST /api/v1/chat/query → 200 (11877 ms) [565dd53ea2964783855df658c4edb7d8]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:00:40 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [aec3e43cf16d4445b8ff1ca8239a3769]
+api-1  | INFO:     127.0.0.1:36642 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:00:45 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:45 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:00:48 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 09:00:48 | WARNING | src.llm | LLM geçici hata (503), 1.2s sonra tekrar (1/2)…
+api-1  | 2026-12-27 09:00:53 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 09:00:53 | WARNING | src.llm | LLM geçici hata (503), 2.1s sonra tekrar (2/2)…
+api-1  | 2026-12-27 09:00:56 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [cc7cc84fdbe745b4b248c3ba021bb650]
+api-1  | INFO:     127.0.0.1:51314 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:00:59 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 09:00:59 | WARNING | src.hybrid_retriever | LLM reranking başarısız (LLM hatası (503): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}); sözcüksel reranker kullanılıyor.
+api-1  | 2026-12-27 09:01:11 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [5358a9587a374715bf573b2d4a894de6]
+api-1  | INFO:     127.0.0.1:36912 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:01:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:15 | INFO    | app.main | POST /api/v1/chat/query → 200 (33485 ms) [56573a06c75a4e3b804eccd947760bbe]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:01:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:20 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:26 | INFO    | app.main | POST /api/v1/chat/query → 200 (8461 ms) [a111ed25d94b4cdabe370206cf94a1b7]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:01:26 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [d45b71d4a44d454d92fc283b2276601c]
+api-1  | INFO:     127.0.0.1:51478 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:01:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:38 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:38 | INFO    | app.main | POST /api/v1/chat/query → 200 (10254 ms) [30e52d0a141e45c3a7b844d1e5a70bfc]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:01:41 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [148ee5418b01453cb0f4432adc53efab]
+api-1  | INFO:     127.0.0.1:40682 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:01:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:42 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:47 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:47 | INFO    | app.main | POST /api/v1/chat/query → 200 (6616 ms) [f8199f6e0a254f1cb0aed5491dd521c6]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:01:49 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:53 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:53 | INFO    | app.main | POST /api/v1/chat/query → 200 (4228 ms) [906577f769ca4689983cfd8639977407]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:01:56 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [0d9ff2328792404a9b1ffd8790791376]
+api-1  | INFO:     127.0.0.1:44166 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:01:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:59 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:01:59 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:12 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [066122cc36164c72ad358df761ebbd15]
+api-1  | INFO:     127.0.0.1:44416 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:02:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:16 | INFO    | app.main | POST /api/v1/chat/query → 200 (20655 ms) [fa21a99aac7e41ad9ac9cfbb2894cd25]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:02:22 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:22 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:22 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:22 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:26 | INFO    | app.main | POST /api/v1/chat/query → 200 (8195 ms) [c4369cce9bdd4a628cb64b02e7d8d15b]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:02:27 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [319034b197884f4f98305c8082b4ad43]
+api-1  | INFO:     127.0.0.1:59490 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:02:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:32 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:37 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:37 | INFO    | app.main | POST /api/v1/chat/query → 200 (8697 ms) [e4edcf5c8b174f0681abd446b0dcb8e7]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:02:41 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:41 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:41 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:41 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:42 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [647418f280df4e0a84469b321f059d4d]
+api-1  | INFO:     127.0.0.1:51046 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:02:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:46 | INFO    | app.main | POST /api/v1/chat/query → 200 (7479 ms) [870a0d9e1ede42eaaa8e63702a0989d9]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:02:49 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:52 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:52 | INFO    | app.main | POST /api/v1/chat/query → 200 (4114 ms) [e7f1517084054e0a917bf01365975e56]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:02:57 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:57 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [0bc27f6c15d543228f3b5a2127e7091f]
+api-1  | INFO:     127.0.0.1:46072 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:02:57 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:02:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:03:13 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [52409634922c46c28007676d0780a653]
+api-1  | INFO:     127.0.0.1:35426 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:03:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:03:16 | INFO    | app.main | POST /api/v1/chat/query → 200 (21508 ms) [e8f5b84d46614e86b4c22d46a3f73eff]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:03:22 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:03:22 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:03:26 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 09:03:26 | WARNING | src.llm | LLM geçici hata (503), 1.2s sonra tekrar (1/2)…
+api-1  | 2026-12-27 09:03:28 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [74f808ffd44a45eea3115ebff5855bde]
+api-1  | INFO:     127.0.0.1:37690 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:03:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:03:31 | INFO    | app.main | POST /api/v1/chat/query → 200 (13044 ms) [d1df7fc0c75f4b7b83b62b03aefd557d]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:03:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:03:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:03:43 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 09:03:43 | WARNING | src.llm | LLM geçici hata (503), 1.1s sonra tekrar (1/2)…
+api-1  | 2026-12-27 09:03:43 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [06e4b86b92d24cda83c4c4bf6587a6de]
+api-1  | INFO:     127.0.0.1:58216 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:03:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:03:46 | INFO    | app.main | POST /api/v1/chat/query → 200 (13084 ms) [10a2e5ae4f5e4113bc2613bb278a0207]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:03:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:03:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:03:50 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:03:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:03:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+api-1  | 2026-12-27 09:03:51 | WARNING | src.llm | LLM geçici hata (503), 1.2s sonra tekrar (1/2)…
+api-1  | 2026-12-27 09:03:58 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:03:58 | INFO    | app.main | POST /api/v1/chat/query → 200 (10486 ms) [b36ff48b73a54ddbbd13d6f34deacbf4]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:03:58 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [e1e8d5b54f224708a703039451217e86]
+api-1  | INFO:     127.0.0.1:50628 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:04:14 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [ced20928d64440d485db7d04332bd941]
+api-1  | INFO:     127.0.0.1:55232 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:04:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:15 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:16 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:21 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:25 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:25 | INFO    | app.main | POST /api/v1/chat/query → 200 (25059 ms) [7db97e7828ff433698f85b8aec9ef168]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:04:29 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [fb811aec26834dafabbb446747528d43]
+api-1  | INFO:     127.0.0.1:37390 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:04:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:30 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:31 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:36 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:36 | INFO    | app.main | POST /api/v1/chat/query → 200 (8887 ms) [a5b707527e4247ac8e1bb584c1279955]
+api-1  | INFO:     172.18.0.1:35988 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:04:42 | INFO    | app.services.auth_service | Giriş [tenant=ege-hassas-makine, user:9a3b0f04-c1f5-4116-ba96-c487c2a1c154]
+api-1  | 2026-12-27 09:04:42 | INFO    | app.main | POST /api/v1/auth/login → 200 (103 ms) [c88214036c384a1ba7fe5ea4fc7df2ae]
+api-1  | INFO:     172.18.0.1:55310 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:04:44 | INFO    | app.main | GET /api/v1/health → 200 (2 ms) [c1cd491b917b4b4ea7d9581c7c8ae7c9]
+api-1  | INFO:     127.0.0.1:59980 - "GET /api/v1/health HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:04:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:46 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:48 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:51 | INFO    | httpx2 | HTTP Request: POST https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 200 OK"
+api-1  | 2026-12-27 09:04:51 | INFO    | app.main | POST /api/v1/chat/query → 200 (6496 ms) [6a2124a4a0be43c8b97c46987b3d6b2b]
+api-1  | INFO:     172.18.0.1:55324 - "POST /api/v1/chat/query HTTP/1.1" 200 OK
+api-1  | INFO:     172.18.0.1:48042 - "GET /api/v1/documents?limit=200 HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:04:55 | INFO    | app.main | GET /api/v1/documents → 200 (21 ms) [c1d09e8e08df4edcaad9479f01db5a97]
+api-1  | 2026-12-27 09:04:57 | INFO    | app.main | GET /api/v1/company/usage → 200 (21 ms) [49efb45f83b747659b9a0ac1c423aca0]
+api-1  | INFO:     172.18.0.1:48058 - "GET /api/v1/company/usage?days=30 HTTP/1.1" 200 OK
+api-1  | 2026-12-27 09:04:57 | INFO    | app.main | GET /api/v1/company/audit → 200 (12 ms) [cc00bd30f5da43068f683da255854435]
+api-1  | INFO:     172.18.0.1:48066 - "GET /api/v1/company/audit?limit=30 HTTP/1.1" 200 OK
