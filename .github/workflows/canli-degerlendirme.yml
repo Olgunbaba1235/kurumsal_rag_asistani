@@ -38,13 +38,28 @@ jobs:
             echo "::error::GOOGLE_API_KEY depo sırrı tanımlı değil (Settings → Secrets and variables → Actions → New repository secret)."
             exit 1
           fi
+          # Yapıştırırken gelen boşluk, tırnak veya "GOOGLE_API_KEY=" öneki temizlenir (değer ekrana yazılmaz)
+          key=$(printf '%s' "$GOOGLE_API_KEY" | tr -d '\r\n\t "'"'"'' | sed 's/^GOOGLE_API_KEY=//')
+          echo "Anahtar uzunluğu: ${#key}, 'AIza' ile başlıyor: $([ "${key#AIza}" != "$key" ] && echo evet || echo hayır)"
+          code=$(curl -s -o /tmp/models.json -w '%{http_code}' -H "x-goog-api-key: $key" \
+                 "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200")
+          echo "Gemini model listesi: HTTP $code"
+          if [ "$code" != "200" ]; then
+            python3 -c "import json;e=json.load(open('/tmp/models.json')).get('error',{});print('Hata:',e.get('status'),'-',e.get('message','')[:200])" || true
+            echo "::error::Gemini anahtarı reddedildi (HTTP $code). Sırrın değeri yalnızca anahtar olmalı (AIza… ile başlar)."
+            exit 1
+          fi
+          for m in gemini-3.5-flash-lite gemini-embedding-001; do
+            grep -q "\"models/$m\"" /tmp/models.json && echo "Model erişilebilir: $m" || { echo "::error::Model listede yok: $m"; exit 1; }
+          done
+          echo "CLEAN_KEY_OK=1" >> "$GITHUB_ENV"
 
       - name: Ortam dosyası (.env — commit edilmez)
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
         run: |
           {
-            echo "GOOGLE_API_KEY=$GOOGLE_API_KEY"
+            echo "GOOGLE_API_KEY=$(printf '%s' "$GOOGLE_API_KEY" | tr -d '\r\n\t "'"'"'' | sed 's/^GOOGLE_API_KEY=//')"
             echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)"
             echo "APP_DB_PASSWORD=$(openssl rand -hex 24)"
             echo "ADMIN_API_KEY=$(openssl rand -hex 24)"
@@ -106,10 +121,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git checkout -b "eval/canli-${{ github.run_id }}"
-          git add eval/results/izmir_live.json eval/results/izmir_live.md docs/img/pilot_*.png 2>/dev/null || true
+          for f in eval/results/izmir_live.json eval/results/izmir_live.md docs/img/pilot_*.png; do
+            [ -f "$f" ] && git add "$f"
+          done
           mkdir -p eval/logs && cp api.log streamlit.log eval/logs/ 2>/dev/null || true
           grep -l "AIza" eval/logs/* 2>/dev/null | xargs -r rm -f
-          git add eval/logs 2>/dev/null || true
+          git add -f eval/logs 2>/dev/null || true
           git status --short
           git diff --cached --quiet && { echo "Yazılacak sonuç yok."; exit 0; }
           git commit -m "Canlı değerlendirme sonuçları (run ${{ github.run_id }})"
