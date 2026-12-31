@@ -26,7 +26,7 @@ Kendi örnek dokümanlarınızla 15 dakikalık bir deneme yapmak ister misiniz?
 Saygılarımla,
 Olgun Dağdelen  
 Kurumsal RAG Asistanı  
-E-posta: olgundagdelen46@gmail.com · WhatsApp: +90 543 932 23 72  
+E-posta: olgundagdelen46@gmail.com  
 LinkedIn: https://www.linkedin.com/in/olgun-dagdelen-906430376
 
 *Bu tür e-postaları almak istemiyorsanız yanıtlamanız yeterli; listeden çıkarırım.*
@@ -50,7 +50,7 @@ Bu ay ofisinize özel kısa bir gösterim planlayalım mı?
 Saygılarımla,
 Olgun Dağdelen  
 Kurumsal RAG Asistanı  
-E-posta: olgundagdelen46@gmail.com · WhatsApp: +90 543 932 23 72  
+E-posta: olgundagdelen46@gmail.com  
 LinkedIn: https://www.linkedin.com/in/olgun-dagdelen-906430376
 
 *Bu tür e-postaları almak istemiyorsanız yanıtlamanız yeterli; listeden çıkarırım.*
@@ -74,7 +74,7 @@ Gelecek hafta 15 dakikanız olur mu? Kendi yönetmeliğinizle canlı deneyebilir
 Saygılarımla,
 Olgun Dağdelen  
 Kurumsal RAG Asistanı  
-E-posta: olgundagdelen46@gmail.com · WhatsApp: +90 543 932 23 72  
+E-posta: olgundagdelen46@gmail.com  
 LinkedIn: https://www.linkedin.com/in/olgun-dagdelen-906430376
 
 *Bu tür e-postaları almak istemiyorsanız yanıtlamanız yeterli; listeden çıkarırım.*
@@ -91,5 +91,5 @@ Uygun değilse sorun değil; doğru kişi başkasıysa yönlendirmeniz çok yard
 
 Olgun Dağdelen  
 Kurumsal RAG Asistanı  
-E-posta: olgundagdelen46@gmail.com · WhatsApp: +90 543 932 23 72  
+E-posta: olgundagdelen46@gmail.com  
 LinkedIn: https://www.linkedin.com/in/olgun-dagdelen-906430376
